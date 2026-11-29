@@ -67,7 +67,7 @@
 #section[Academic Positions]
 #entries(
   ("2021–present", [*Associate Professor*, Department of Economics, Bandırma Onyedi Eylül University]),
-  ("2025–present", [*Deputy Director*, Graduate School, Bandırma Onyedi Eylül University]),
+  ("2025–present", [*Vice Director*, Graduate School, Bandırma Onyedi Eylül University]),
   ("2015–2017", [*Postdoctoral Researcher*, Department of Economics, The New School for Social Research, New York (with Prof. Anwar Shaikh); TÜBİTAK International Postdoctoral Research Fellowship]),
   ("2016–2017", [*Adjunct Professor*, Economics and Finance, Peter J. Tobin College of Business, St. John's University, New York]),
   ("2016", [*Adjunct Professor*, Henry George School of Social Science, New York]),
@@ -247,7 +247,7 @@ Applied panel and time-series econometrics · Energy and environmental economics
 #section[Academic Service]
 #sub[Administrative]
 #entries(
-  ("2025–present", [Deputy Director, Graduate School, Bandırma Onyedi Eylül University]),
+  ("2025–present", [Vice Director, Graduate School, Bandırma Onyedi Eylül University]),
   ("2023–present", [Erasmus Coordinator, Department of Economics and Graduate School]),
   ("2018–2022", [Deputy Head, Department of Econometrics]),
   ("2013–2021", [Erasmus Coordinator, Department of Econometrics; Farabi and Mevlana Coordinator (2013–2015)]),
