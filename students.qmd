@@ -16,6 +16,8 @@ Projects in Econometrics and Research Methods must use public data from a docume
   - [OECD Data Explorer](https://data-explorer.oecd.org), [IMF Data](https://data.imf.org) and [Eurostat](https://ec.europa.eu/eurostat/data/database).
   - [FRED](https://fred.stlouisfed.org): US and international macro series, easy to download and plot.
   - [Our World in Data](https://ourworldindata.org): energy, emissions, health and inequality, with sources documented for every chart.
+  - [World Inequality Database (WID)](https://wid.world): income and wealth shares, top incomes and inequality series by country.
+  - [IEA Data and Statistics](https://www.iea.org/data-and-statistics): energy supply, consumption, prices and emissions by country.
 
 **Before you estimate anything,** record for every series: the exact source and series name, units, base year (for real variables), frequency, sample period and the date you downloaded it. Then plot it. Most problems in applied work are data problems.
 
