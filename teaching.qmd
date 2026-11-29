@@ -5,7 +5,7 @@ title: "Teaching"
 All courses are taught in English at Bandırma Onyedi Eylül University. Lecture slides are shared with enrolled students on Google Classroom. Data sources, library links, citation and writing guidance are on the [Student Resources](students.qmd) page.
 
 ::: {.callout-tip appearance="simple"}
-**Office hours:** Fridays, 10:30–12:30
+**Office hours:** Fridays, 13:30–15:30
 :::
 
 ## Fall 2026–27

@@ -73,4 +73,4 @@ Whatever you use, keep the files that reproduce every number in your report, and
 - **Never report an estimate without its standard error,** and never interpret a coefficient without its units.
 - **Start the project early.** Choose the question and download the data in the first weeks.
 - **Solve new problems, not only worked examples.** The [practice questions](teaching.qmd) and interactive lessons are there for this.
-- **Ask early.** These subjects are cumulative. Office hours: Fridays, 10:30–12:30, office C315.
+- **Ask early.** These subjects are cumulative. Office hours: Fridays, 13:30–15:30, office C315.
