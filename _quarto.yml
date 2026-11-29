@@ -45,3 +45,7 @@ format:
     filters:
       - newtab.lua
     include-after-body: newtab.html
+    include-in-header:
+      text: |
+        <meta name="google-site-verification" content="-E9LsUVQGln-4KP1NhuhBqGKp86B-vkd8upRdFwar14" />
+
