@@ -612,13 +612,18 @@ ul.task-list li input[type="checkbox"] {
 
 </main> <!-- /main -->
 <script>
-/* Dış bağlantılar (profiller, DOI), PDF/BibTeX dosyaları ve simülatörler yeni sekmede açılır. */
+/* Dış bağlantılar (profiller, DOI), PDF/BibTeX dosyaları ve simülatörler yeni sekmede açılır.
+   Sitenin kendi sayfaları aynı sekmede kalır: Quarto menü bağlantılarını tam adrese çevirdiği için
+   "https://" ile başlamak dış bağlantı sayılmaz; yalnızca başka bir alan adı dış bağlantıdır. */
 document.addEventListener("DOMContentLoaded", function () {
   document.querySelectorAll("a[href]").forEach(function (a) {
     var h = a.getAttribute("href") || "";
-    if (/^https?:\/\//i.test(h) || /\.(pdf|bib)(#|$)/i.test(h) || /sim\/[^\/]+\.html/i.test(h)) {
+    var external = /^https?:$/i.test(a.protocol) && a.hostname !== location.hostname;
+    if (external || /\.(pdf|bib)(#|$)/i.test(h) || /sim\/[^\/]+\.html/i.test(h)) {
       a.setAttribute("target", "_blank");
       a.setAttribute("rel", "noopener");
+    } else if (a.getAttribute("target") === "_blank") {
+      a.removeAttribute("target");
     }
   });
 });
