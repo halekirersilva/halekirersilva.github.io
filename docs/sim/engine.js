@@ -216,7 +216,7 @@
     el.querySelectorAll(".opt").forEach((b) => (b.onclick = () => mark(+b.dataset.q, +b.dataset.o === Q[+b.dataset.q].a, +b.dataset.o)));
     el.querySelectorAll("input.num").forEach((inp) => {
       inp.oninput = () => ((A[+inp.dataset.i] || (A[+inp.dataset.i] = { n: 0 })).raw = inp.value);
-      inp.onkeydown = (e) => e.key === "Enter" && el.querySelector(`[data-chk="${inp.dataset.i}"]`).click();
+      inp.onkeydown = (e) => { if (e.key === "Enter") el.querySelector(`[data-chk="${inp.dataset.i}"]`).click(); };
     });
     el.querySelectorAll("[data-chk]").forEach((b) => (b.onclick = () => {
       const i = +b.dataset.chk, q = Q[i], v = parseNum((A[i] || {}).raw);
