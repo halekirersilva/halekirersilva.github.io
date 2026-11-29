@@ -249,7 +249,7 @@ Applied panel and time-series econometrics · Energy and environmental economics
 #entries(
   ("2025–present", [Vice Director, Graduate School, Bandırma Onyedi Eylül University]),
   ("2023–present", [Erasmus Coordinator, Department of Economics and Graduate School]),
-  ("2018–2022", [Deputy Head, Department of Econometrics]),
+  ("2018–2022", [Vice Chair, Department of Econometrics]),
   ("2013–2021", [Erasmus Coordinator, Department of Econometrics; Farabi and Mevlana Coordinator (2013–2015)]),
 )
 #sub[Editorial]
