@@ -6,6 +6,7 @@ project:
 
 website:
   title: "Hale Kırer Silva Lecuna"
+  site-url: "https://halekirersilva.github.io"
   description: "Associate Professor of Economics — applied econometrics, energy, environment and inequality."
   page-navigation: true
   navbar:
