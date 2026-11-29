@@ -50,7 +50,7 @@ Every table and figure is numbered, titled, sourced and referred to in the text.
 **Formats used in my courses**
 
 - Research Methods articles follow the [BANÜSAD writing rules](https://dergipark.org.tr/tr/pub/banusad/writing-rules).
-- Theses and term projects follow the Graduate School's thesis writing guide and the social sciences (APA) template, available from the [Graduate School](https://lee.bandirma.edu.tr) website. Download the current version each time; the guide is revised.
+- **Writing a thesis or term project at BANÜ?** Use the Graduate School's [Thesis Writing Guides page (Tez Yazım Kılavuzları)](https://lee.bandirma.edu.tr/tr/lee/s/Tez-Yazim-Kilavuzu-21283). It has the writing guide (*Tez / Dönem Projesi Yazım Kılavuzu*), the spine example (*Sırtlık Örneği*) and the templates. Economics students use the **Health and Social Sciences template (APA)**, not the engineering (IEEE) one. Download the files from that page each time you start a new draft; they are revised, and a copy kept from an earlier year may be out of date.
 
 ## Software
 
