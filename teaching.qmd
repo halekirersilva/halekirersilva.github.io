@@ -4,7 +4,7 @@ title: "Teaching"
 
 All courses are taught in English at Bandırma Onyedi Eylül University. Lecture slides are shared with enrolled students on Google Classroom. Data sources, library links, citation and writing guidance are on the [Student Resources](students.qmd) page.
 
-::: {.callout-tip appearance="simple"}
+::: {.callout-tip appearance="simple" icon=false}
 **Office hours:** Fridays, 13:30–15:30
 :::
 
@@ -12,21 +12,21 @@ All courses are taught in English at Bandırma Onyedi Eylül University. Lecture
 
 ### Undergraduate
 
-::: course-card
+::: {.course-card .c-intro}
 ### [Introduction to Economics I](teaching/intro-econ-1.qmd)
 [ECO1101 · Microeconomics principles]{.code}<br>
 Scarcity, markets, elasticity, consumer choice, costs, market structures and resource markets.
 Handwritten lecture notes, practice questions, syllabus and [interactive lessons](sim/intro-econ-1.html).
 :::
 
-::: course-card
+::: {.course-card .c-micro}
 ### [Microeconomics I](teaching/micro-1.qmd)
 [ECO2107]{.code}<br>
 Marginal analysis, supply and demand, efficiency and taxes, externalities, elasticity, health care, firms and international trade.
 Handwritten lecture notes, practice questions, syllabus and [interactive lessons](sim/micro-1.html).
 :::
 
-::: course-card
+::: {.course-card .c-metrics}
 ### Econometrics I
 [ECO3116]{.code}<br>
 Two-variable and multiple regression, OLS and its assumptions, inference, dummy variables, multicollinearity, heteroscedasticity, autocorrelation and model specification, with an applied research project.

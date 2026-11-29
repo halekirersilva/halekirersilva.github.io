@@ -3,10 +3,12 @@ title: "Introduction to Economics I"
 subtitle: "ECO1101 · Microeconomics principles · Fall 2026–27"
 ---
 
+::: {.course-band .c-intro}
 **Textbook:** McConnell, C. R., Brue, S. L. & Flynn, S. M. (2018). *Microeconomics: Principles, Problems, and Policies* (21st ed.). McGraw-Hill.
 Lecture slides are shared with enrolled students on Google Classroom.
 
 [Syllabus (PDF)](../files/teaching/intro1/Intro_Econ_I_Syllabus_2026-27.pdf){.btn .btn-sm .btn-outline-primary} [Interactive lessons](../sim/intro-econ-1.html){.btn .btn-sm .btn-primary}
+:::
 
 Weekly **lecture notes** are handwritten summaries with definitions, diagrams and worked problems; **practice questions** follow the question types of the quizzes and exams, with an answer key on the last page; the **interactive lessons** let you explore each model and check your answers.
 

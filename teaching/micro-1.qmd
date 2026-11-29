@@ -3,10 +3,12 @@ title: "Microeconomics I"
 subtitle: "ECO2107 · Fall 2026–27"
 ---
 
+::: {.course-band .c-micro}
 **Textbook:** Hubbard, R. G. & O'Brien, A. P. (2019). *Microeconomics* (7th ed.). Pearson.
 Lecture slides are shared with enrolled students on Google Classroom.
 
 [Syllabus (PDF)](../files/teaching/micro1/Micro_I_Syllabus_2026-27.pdf){.btn .btn-sm .btn-outline-primary} [Interactive lessons](../sim/micro-1.html){.btn .btn-sm .btn-primary}
+:::
 
 Weekly **lecture notes** are handwritten summaries with definitions, diagrams and worked problems; **practice questions** follow the question types of the quizzes and exams, with an answer key on the last page; the **interactive lessons** let you explore each model and check your answers.
 
