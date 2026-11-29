@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Hale Kırer Silva Lecuna">
+<title>Introduction to Economics I: Interactive Lessons</title>
+<link rel="stylesheet" href="sim.css">
+</head>
+<body>
+<main id="app" aria-live="polite"><noscript>These interactive lessons need JavaScript.</noscript></main>
+<script src="engine.js"></script>
+<script src="lessons-a.js"></script>
+<script src="lessons-b.js"></script>
+<script src="lessons-c.js"></script>
+<script>
+Sim.start({
+  code: "ECO1101", title: "Introduction to Economics I", term: "Fall 2026–27", back: "../teaching/intro-econ-1.html",
+  note: "Lessons follow the course syllabus. Numbers in the examples are illustrative.",
+  lessons: [
+    { week: "1", key: "ppf" }, { week: "2", key: "circular" }, { week: "3", key: "sd" },
+    { week: "4", key: "elast" }, { week: "5", key: "utility" }, { week: "6", key: "costs" },
+    { week: "7", key: "pcsr" }, { week: "8", key: "pclr" }, { week: "9", key: "monopoly" },
+    { week: "10", key: "oligopoly" }, { week: "11", key: "mrp" }, { week: "12", key: "wage" },
+    { week: "13", key: "rent" }, { week: "14", key: "compadv" }, { week: "14", key: "tariff" }]
+});
+</script>
+</body>
+</html>

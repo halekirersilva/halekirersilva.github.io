@@ -1,0 +1,37 @@
+---
+title: "Teaching"
+---
+
+All courses are taught in English at Bandırma Onyedi Eylül University. Lecture slides are shared with enrolled students on Google Classroom.
+
+::: {.callout-tip appearance="simple"}
+**Office hours:** Fridays, 10:30–12:30
+:::
+
+## Fall 2026–27
+
+### Undergraduate
+
+::: course-card
+### [Introduction to Economics I](teaching/intro-econ-1.qmd)
+[ECO1101 · Microeconomics principles]{.code}<br>
+Scarcity, markets, elasticity, consumer choice, costs, market structures and resource markets.
+Handwritten lecture notes, practice questions, syllabus and [interactive lessons](sim/intro-econ-1.html).
+:::
+
+::: course-card
+### [Microeconomics I](teaching/micro-1.qmd)
+[ECO2107]{.code}<br>
+Marginal analysis, supply and demand, efficiency and taxes, externalities, elasticity, health care, firms and international trade.
+Handwritten lecture notes, practice questions, syllabus and [interactive lessons](sim/micro-1.html).
+:::
+
+[Also teaching this term: Econometrics I · Mathematical Economics I · Research Methods in Social Sciences and Publishing Ethics (graduate).]{.also-teaching}
+
+## Spring 2026–27
+
+- Introduction to Economics II
+- Microeconomics II
+- Econometrics II
+- Mathematical Economics II
+- Time Series Analysis (graduate)

@@ -1,0 +1,66 @@
+---
+title: "Curriculum Vitae"
+---
+
+[Download full CV (PDF)](files/cv.pdf){.btn .btn-outline-primary}
+
+**Researcher IDs:** ORCID [0000-0002-1879-3315](https://orcid.org/0000-0002-1879-3315) · Web of Science ResearcherID [LIF-0945-2024](https://www.webofscience.com/wos/author/record/LIF-0945-2024) · Scopus Author ID [60005097800](https://www.scopus.com/authid/detail.uri?authorId=60005097800) · [YÖK Akademik](https://akademik.yok.gov.tr/academician-details?authorGuidId=C95BE586F879550F) · [Google Scholar](https://scholar.google.com/citations?user=BPRIsYwAAAAJ&hl=en)
+
+## Academic positions
+
+| | |
+|:--|:--|
+| 2021–present | **Associate Professor**, Department of Economics, Bandırma Onyedi Eylül University |
+| 2025–present | **Deputy Director**, Graduate School, Bandırma Onyedi Eylül University |
+| 2015–2017 | **Postdoctoral Researcher**, The New School for Social Research, New York (with Prof. Anwar Shaikh; TÜBİTAK fellowship) |
+| 2016–2017 | **Adjunct Professor**, Peter J. Tobin College of Business, St. John's University, New York |
+| 2016 | **Adjunct Professor**, Henry George School of Social Science, New York |
+| 2012–2021 | **Assistant Professor**, Department of Econometrics, Balıkesir University / Bandırma Onyedi Eylül University |
+| 2012 | **Assistant Professor**, Department of Economics, Istanbul Kültür University |
+| 2005–2012 | **Research and Teaching Assistant**, Department of Economics, Istanbul Kültür University |
+
+## Education
+
+| | |
+|:--|:--|
+| 2011 | **PhD in Economics**, Yıldız Technical University<br>*Dissertation:* An econophysics approach to the personal income distribution in Turkey and Germany. Supervisor: Prof. Ercan Eren |
+| 2009–2010 | **Exchange PhD Student**, Quantitative Economics, University of Kiel, Germany (Erasmus) |
+| 2007 | **MA in Economic Theory**, Marmara University<br>*Thesis:* Data envelopment analysis and an application to the insurance sector. Supervisor: Prof. Murat Çokgezen |
+| 2005 | **BA in Economics**, Istanbul Kültür University — ranked first in class |
+| 2005 | **BSc in Mathematics and Computer Science** (double major), Istanbul Kültür University — ranked first in class |
+
+## Fellowships and grants
+
+- TÜBİTAK International Postdoctoral Research Fellowship, The New School for Social Research, 2015–2016
+- TÜBİTAK research project on statistical equilibrium analysis of the Turkish labor market, 2015–2016 (researcher)
+- Erasmus Scholarship, University of Kiel, 2009–2010
+- TÜBİTAK Doctoral Scholarship, 2007–2011
+
+## Visiting teaching
+
+University of Foggia, Italy (2025) · Bydgoszcz University of Science and Technology, Poland (2018) · VŠB – Technical University of Ostrava, Czech Republic (2014)
+
+## Academic service
+
+- **Editor**, *Bandırma Onyedi Eylül Üniversitesi Sosyal Bilimler Araştırmaları Dergisi* (2025–present); *Yönetim ve Ekonomi Araştırmaları Dergisi* (2017–2020)
+- **Referee** for *Bulletin of Economic Theory and Analysis*, *The Journal of International Scientific Researches*, *Yıldız Social Science Review* and others
+- **Erasmus Coordinator**, Department of Economics and Graduate School (2023–present); Department of Econometrics (2013–2021)
+- **Deputy Head**, Department of Econometrics (2018–2022)
+- **Organizing Committee**, Annual Conference of the Verein für Socialpolitik, Kiel (2010)
+
+## Memberships
+
+COST Action CA24163 – CROSS-CASCADE (2026–) · Turkish Economic Association (2012–)
+
+## Supervision
+
+Nine completed master's theses (2021–2026) on energy and the environment, labor markets, finance and development. See the [full CV](files/cv.pdf).
+
+## Languages and software
+
+Turkish (native) · English (advanced) · Spanish (upper intermediate) · German (elementary)<br>
+R · Python · EViews · Stata · LaTeX
+
+## Publications
+
+See the [Research](publications.qmd) page.

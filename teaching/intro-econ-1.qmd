@@ -1,0 +1,30 @@
+---
+title: "Introduction to Economics I"
+subtitle: "ECO1101 · Microeconomics principles · Fall 2026–27"
+---
+
+**Textbook:** McConnell, C. R., Brue, S. L. & Flynn, S. M. (2018). *Microeconomics: Principles, Problems, and Policies* (21st ed.). McGraw-Hill.
+Lecture slides are shared with enrolled students on Google Classroom.
+
+[Syllabus (PDF)](../files/teaching/intro1/Intro_Econ_I_Syllabus_2026-27.pdf){.btn .btn-sm .btn-outline-primary} [Interactive lessons](../sim/intro-econ-1.html){.btn .btn-sm .btn-primary}
+
+Weekly **lecture notes** are handwritten summaries with definitions, diagrams and worked problems; **practice questions** follow the question types of the quizzes and exams, with an answer key on the last page; the **interactive lessons** let you explore each model and check your answers.
+
+| Week | Topic | Ch. | Lecture notes | Practice | Interactive | Assessment |
+|:----:|:------|:---:|:-------------:|:--------:|:-----------:|:-----------|
+| 1  | Limits, alternatives and choices | 1 | [Week 1](../files/teaching/intro1/lecture-notes/Intro_Econ_I_W01_Lecture_Notes.pdf) | [Week 1](../files/teaching/intro1/practice/Intro_Econ_I_W01_Practice.pdf) | [Lesson 1](../sim/intro-econ-1.html#/lesson/1) | |
+| 2  | The market system and the circular flow | 2 | [Week 2](../files/teaching/intro1/lecture-notes/Intro_Econ_I_W02_Lecture_Notes.pdf) | [Week 2](../files/teaching/intro1/practice/Intro_Econ_I_W02_Practice.pdf) | [Lesson 2](../sim/intro-econ-1.html#/lesson/2) | |
+| 3  | Demand, supply and market equilibrium | 3 | [Week 3](../files/teaching/intro1/lecture-notes/Intro_Econ_I_W03_Lecture_Notes.pdf) | [Week 3](../files/teaching/intro1/practice/Intro_Econ_I_W03_Practice.pdf) | [Lesson 3](../sim/intro-econ-1.html#/lesson/3) | |
+| 4  | Elasticity: price, income and cross elasticity | 6 | [Week 4](../files/teaching/intro1/lecture-notes/Intro_Econ_I_W04_Lecture_Notes.pdf) | [Week 4](../files/teaching/intro1/practice/Intro_Econ_I_W04_Practice.pdf) | [Lesson 4](../sim/intro-econ-1.html#/lesson/4) | Quiz 1 |
+| 5  | Utility maximization and consumer choice | 7 | [Week 5](../files/teaching/intro1/lecture-notes/Intro_Econ_I_W05_Lecture_Notes.pdf) | [Week 5](../files/teaching/intro1/practice/Intro_Econ_I_W05_Practice.pdf) | [Lesson 5](../sim/intro-econ-1.html#/lesson/5) | |
+| 6  | Businesses and the costs of production | 9 | [Week 6](../files/teaching/intro1/lecture-notes/Intro_Econ_I_W06_Lecture_Notes.pdf) | [Week 6](../files/teaching/intro1/practice/Intro_Econ_I_W06_Practice.pdf) | [Lesson 6](../sim/intro-econ-1.html#/lesson/6) | |
+| 7  | Pure competition: the short run | 10 | [Week 7](../files/teaching/intro1/lecture-notes/Intro_Econ_I_W07_Lecture_Notes.pdf) | [Week 7](../files/teaching/intro1/practice/Intro_Econ_I_W07_Practice.pdf) | [Lesson 7](../sim/intro-econ-1.html#/lesson/7) | |
+| —  | *Midterm exam week* | 1–10 | | | | Midterm |
+| 8  | Pure competition: the long run | 11 | [Week 8](../files/teaching/intro1/lecture-notes/Intro_Econ_I_W08_Lecture_Notes.pdf) | [Week 8](../files/teaching/intro1/practice/Intro_Econ_I_W08_Practice.pdf) | [Lesson 8](../sim/intro-econ-1.html#/lesson/8) | |
+| 9  | Pure monopoly | 12 | [Week 9](../files/teaching/intro1/lecture-notes/Intro_Econ_I_W09_Lecture_Notes.pdf) | [Week 9](../files/teaching/intro1/practice/Intro_Econ_I_W09_Practice.pdf) | [Lesson 9](../sim/intro-econ-1.html#/lesson/9) | |
+| 10 | Monopolistic competition and oligopoly | 13–14 | [Week 10](../files/teaching/intro1/lecture-notes/Intro_Econ_I_W10_Lecture_Notes.pdf) | [Week 10](../files/teaching/intro1/practice/Intro_Econ_I_W10_Practice.pdf) | [Lesson 10](../sim/intro-econ-1.html#/lesson/10) | |
+| 11 | The demand for resources | 16 | [Week 11](../files/teaching/intro1/lecture-notes/Intro_Econ_I_W11_Lecture_Notes.pdf) | [Week 11](../files/teaching/intro1/practice/Intro_Econ_I_W11_Practice.pdf) | [Lesson 11](../sim/intro-econ-1.html#/lesson/11) | Quiz 2 |
+| 12 | Wage determination | 17 | [Week 12](../files/teaching/intro1/lecture-notes/Intro_Econ_I_W12_Lecture_Notes.pdf) | [Week 12](../files/teaching/intro1/practice/Intro_Econ_I_W12_Practice.pdf) | [Lesson 12](../sim/intro-econ-1.html#/lesson/12) | |
+| 13 | Rent, interest and profit | 18 | [Week 13](../files/teaching/intro1/lecture-notes/Intro_Econ_I_W13_Lecture_Notes.pdf) | [Week 13](../files/teaching/intro1/practice/Intro_Econ_I_W13_Practice.pdf) | [Lesson 13](../sim/intro-econ-1.html#/lesson/13) | |
+| 14 | International trade; course review | 40 | [Week 14](../files/teaching/intro1/lecture-notes/Intro_Econ_I_W14_Lecture_Notes.pdf) | [Week 14](../files/teaching/intro1/practice/Intro_Econ_I_W14_Practice.pdf) | [Lessons 14–15](../sim/intro-econ-1.html#/lesson/14) | |
+| —  | *Final exam week* | All | | | | Final |

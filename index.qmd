@@ -1,0 +1,42 @@
+---
+title: "Hale Kırer Silva Lecuna"
+subtitle: "Associate Professor of Economics"
+about:
+  template: trestles
+  image: images/profile.jpg
+  image-shape: round
+  image-width: 14em
+  links:
+    - icon: envelope
+      text: Email
+      href: "mailto:hkirer@bandirma.edu.tr"
+    - icon: mortarboard
+      text: Google Scholar
+      href: "https://scholar.google.com/citations?user=BPRIsYwAAAAJ&hl=en"
+    - text: ORCID
+      href: "https://orcid.org/0000-0002-1879-3315"
+    - icon: file-earmark-text
+      text: CV
+      href: cv.qmd
+---
+
+I am an Associate Professor in the Department of Economics at **Bandırma Onyedi Eylül University**, Türkiye, where I also serve as Deputy Director of the Graduate School. I received my PhD in Economics from Yıldız Technical University (2011), including an exchange year at the University of Kiel, and was a visiting scholar at The New School for Social Research and an adjunct professor at St. John's University in New York (2015–2017).
+
+My research combines **applied panel and time-series econometrics** with **complexity and econophysics** approaches to study energy and the environment, income distribution and inequality, labor markets and banking efficiency. Recent work examines ecological footprint, CO₂ emissions, energy poverty, water quality and female labor force participation.
+
+I teach econometrics, microeconomics, mathematical economics, time series analysis and research methods, all in English. Course materials and original interactive lessons are available on the [Teaching](teaching.qmd) page. Office hours: Fridays, 10:30–12:30.
+
+[**Research profiles:** [Web of Science](https://www.webofscience.com/wos/author/record/LIF-0945-2024) · [Scopus](https://www.scopus.com/authid/detail.uri?authorId=60005097800) · [YÖK Akademik](https://akademik.yok.gov.tr/academician-details?authorGuidId=C95BE586F879550F) · [ResearchGate](https://www.researchgate.net/profile/Hale-Kirer-Silva-Lecuna) · [LinkedIn](https://www.linkedin.com/in/hkirer/)]{.profiles}
+
+## Research interests
+
+- Energy and environmental economics: ecological footprint, CO₂ emissions, energy poverty
+- Income distribution, inequality and poverty
+- Econophysics and complexity economics
+- Efficiency and productivity analysis (DEA, Malmquist indices)
+- Banking and finance
+- Labor markets and gender
+
+## Methods and tools
+
+Panel data (ARDL, GMM, fixed effects) · Time series · Data envelopment analysis · R · Python · EViews

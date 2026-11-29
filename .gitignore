@@ -1,0 +1,9 @@
+.quarto/
+/_site/
+.DS_Store
+
+/.quarto/
+**/*.quarto_ipynb
+CLAUDE.md
+_drafts/
+.Rhistory

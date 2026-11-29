@@ -1,0 +1,46 @@
+project:
+  type: website
+  output-dir: docs
+  resources:
+    - "sim/*"
+
+website:
+  title: "Hale Kırer Silva Lecuna"
+  description: "Associate Professor of Economics — applied econometrics, energy, environment and inequality."
+  page-navigation: true
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: publications.qmd
+        text: Research
+      - href: teaching.qmd
+        text: Teaching
+      - href: cv.qmd
+        text: CV
+    right:
+      - icon: envelope
+        href: "mailto:hkirer@bandirma.edu.tr"
+        aria-label: Email
+      - icon: mortarboard
+        href: "https://scholar.google.com/citations?user=BPRIsYwAAAAJ&hl=en"
+        aria-label: Google Scholar
+      - icon: linkedin
+        href: "https://www.linkedin.com/in/hkirer/"
+        aria-label: LinkedIn
+  page-footer:
+    left: "© 2026 Hale Kırer Silva Lecuna"
+    right: "Built with [Quarto](https://quarto.org)"
+
+format:
+  html:
+    theme:
+      light: [cosmo, styles.scss]
+      dark: [cosmo, styles.scss, styles-dark.scss]
+    toc: false
+    smooth-scroll: true
+    lang: en-US
+    link-external-newwindow: true
+    filters:
+      - newtab.lua
+    include-after-body: newtab.html

@@ -1,0 +1,245 @@
+/* Course simulators — engine
+   Hale Kırer Silva Lecuna, Bandırma Onyedi Eylül University
+   Plain JavaScript, no libraries. Lessons register themselves in Sim.LIB. */
+(function (root) {
+  "use strict";
+  const LIB = {};
+  const isNum = (x) => typeof x === "number" && isFinite(x);
+
+  /* ---------- formatting ---------- */
+  function fmt(x, d = 2) {
+    if (!isNum(x)) return "–";
+    const r = Math.round(x * 10 ** d) / 10 ** d;
+    return (Object.is(r, -0) ? 0 : r).toLocaleString("en-US", { maximumFractionDigits: d });
+  }
+  const pct = (x, d = 1) => (isNum(x) ? fmt(x * 100, d) + "%" : "–");
+  const tl = (x, d = 2) => (isNum(x) ? fmt(x, d) + " TL" : "–");
+
+  /* ---------- plotting ---------- */
+  function niceStep(span, target = 6) {
+    const raw = span / target, p = 10 ** Math.floor(Math.log10(raw)), f = raw / p;
+    return (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * p;
+  }
+  let uid = 0;
+  function plot(o) {
+    const id = "cp" + ++uid;
+    const W = o.w || 560, H = o.h || 380, m = { l: 58, r: 20, t: 18, b: 48 };
+    const x0 = o.xmin || 0, y0 = o.ymin || 0, x1 = o.xmax, y1 = o.ymax;
+    const X = (x) => m.l + ((x - x0) / (x1 - x0)) * (W - m.l - m.r);
+    const Y = (y) => H - m.b - ((y - y0) / (y1 - y0)) * (H - m.t - m.b);
+    const P = (pts) => pts.map(([x, y]) => `${X(x).toFixed(1)},${Y(y).toFixed(1)}`).join(" ");
+    const out = [], top = [];
+    const api = {
+      X, Y,
+      line(xa, ya, xb, yb, cls = "k1") { out.push(`<line x1="${X(xa)}" y1="${Y(ya)}" x2="${X(xb)}" y2="${Y(yb)}" class="${cls}"/>`); return api; },
+      curve(f, a, b, cls = "k1", n = 160) {
+        let seg = [], segs = [];
+        for (let i = 0; i <= n; i++) {
+          const x = a + ((b - a) * i) / n, y = f(x);
+          if (isNum(y) && y >= y0 - 1e-9 && y <= y1 + 1e-9) seg.push([x, y]);
+          else if (seg.length) { segs.push(seg); seg = []; }
+        }
+        if (seg.length) segs.push(seg);
+        segs.forEach((s) => s.length > 1 && out.push(`<polyline points="${P(s)}" class="${cls}" fill="none"/>`));
+        return api;
+      },
+      path(pts, cls = "k1") { out.push(`<polyline points="${P(pts)}" class="${cls}" fill="none"/>`); return api; },
+      area(pts, cls = "a1") { if (pts.length > 2) out.unshift(`<polygon points="${P(pts)}" class="${cls}"/>`); return api; },
+      rect(xa, ya, xb, yb, cls = "a1") {
+        const xs = [X(xa), X(xb)].sort((a, b) => a - b), ys = [Y(ya), Y(yb)].sort((a, b) => a - b);
+        out.unshift(`<rect x="${xs[0]}" y="${ys[0]}" width="${xs[1] - xs[0]}" height="${ys[1] - ys[0]}" class="${cls}"/>`); return api;
+      },
+      guide(x, y) { out.push(`<polyline points="${P([[x0, y], [x, y], [x, y0]])}" class="gd" fill="none"/>`); return api; },
+      hline(y, cls = "k4", label) { out.push(`<line x1="${X(x0)}" x2="${X(x1)}" y1="${Y(y)}" y2="${Y(y)}" class="${cls}"/>`); if (label) api.text(x1, y, label, "lb e", -4, -6); return api; },
+      vline(x, cls = "k4", label) { out.push(`<line x1="${X(x)}" x2="${X(x)}" y1="${Y(y0)}" y2="${Y(y1)}" class="${cls}"/>`); if (label) api.text(x, y1, label, "lb", 4, 14); return api; },
+      dot(x, y, label, cls = "dt") { const tip = `${label ? String(label).replace(/<[^>]+>/g, "") + ": " : ""}(${fmt(x, 2)}, ${fmt(y, 2)})`; top.push(`<g class="hit"><circle cx="${X(x)}" cy="${Y(y)}" r="12" fill="transparent"/><circle cx="${X(x)}" cy="${Y(y)}" r="5.5" class="${cls}"/><title>${tip}</title></g>`); if (label) top.push(`<text x="${X(x) + 8}" y="${Y(y) - 8}" class="lb b">${label}</text>`); return api; },
+      text(x, y, s, cls = "lb", dx = 0, dy = 0) { top.push(`<text x="${X(x) + dx}" y="${Y(y) + dy}" class="${cls}">${s}</text>`); return api; },
+      raw(s) { top.push(s); return api; },
+      svg(title, legend) {
+        const ax = [], sx = o.xstep || niceStep(x1 - x0), sy = o.ystep || niceStep(y1 - y0);
+        for (let v = Math.ceil(x0 / sx) * sx; v <= x1 + 1e-9; v += sx) ax.push(`<line x1="${X(v)}" x2="${X(v)}" y1="${Y(y0)}" y2="${Y(y0) + 5}" class="ax"/><text x="${X(v)}" y="${Y(y0) + 19}" class="tk" text-anchor="middle">${fmt(v, 2)}</text>`);
+        for (let v = Math.ceil(y0 / sy) * sy; v <= y1 + 1e-9; v += sy) ax.push(`<line x1="${X(x0) - 5}" x2="${X(x0)}" y1="${Y(v)}" y2="${Y(v)}" class="ax"/><text x="${X(x0) - 9}" y="${Y(v) + 4}" class="tk" text-anchor="end">${fmt(v, 2)}</text>`);
+        const leg = legend ? `<g class="leg">${legend.map(([c, t], i) => `<line x1="${W - m.r - 150}" x2="${W - m.r - 128}" y1="${m.t + 8 + i * 18}" y2="${m.t + 8 + i * 18}" class="${c}"/><text x="${W - m.r - 122}" y="${m.t + 12 + i * 18}" class="lb">${t}</text>`).join("")}</g>` : "";
+        return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${title}" class="fig"><title>${title}</title>
+          <defs><clipPath id="${id}"><rect x="${X(x0)}" y="${Y(y1)}" width="${X(x1) - X(x0)}" height="${Y(y0) - Y(y1)}"/></clipPath></defs>
+          <g clip-path="url(#${id})">${out.join("")}</g>
+          <line x1="${X(x0)}" y1="${Y(y0)}" x2="${X(x1)}" y2="${Y(y0)}" class="ax"/><line x1="${X(x0)}" y1="${Y(y0)}" x2="${X(x0)}" y2="${Y(y1)}" class="ax"/>
+          ${ax.join("")}
+          <text x="${(X(x0) + X(x1)) / 2}" y="${H - 8}" class="al" text-anchor="middle">${o.xlab || ""}</text>
+          <text x="14" y="${(Y(y0) + Y(y1)) / 2}" class="al" text-anchor="middle" transform="rotate(-90 14 ${(Y(y0) + Y(y1)) / 2})">${o.ylab || ""}</text>
+          ${top.join("")}${leg}</svg>`;
+      },
+    };
+    return api;
+  }
+
+  /* ---------- small numeric helpers ---------- */
+  function bisect(f, a, b, n = 80) {
+    let fa = f(a);
+    for (let i = 0; i < n; i++) { const c = (a + b) / 2, fc = f(c); if ((fc > 0) === (fa > 0)) { a = c; fa = fc; } else b = c; }
+    return (a + b) / 2;
+  }
+  function argmin(f, a, b, n = 2000) { let bx = a, bv = Infinity; for (let i = 0; i <= n; i++) { const x = a + ((b - a) * i) / n, v = f(x); if (v < bv) { bv = v; bx = x; } } return bx; }
+
+  /* ---------- engine state ---------- */
+  const STEPS = [["concepts", "Concepts"], ["example", "Worked example"], ["explore", "Explore"], ["derive", "Derivation"], ["exercises", "Exercises"], ["summary", "Summary"]];
+  const QUICK = ["explore", "summary"];
+  let C, app, store;
+  const S = {}; // per-lesson runtime state
+
+  function storeFor(key) {
+    return {
+      get(k, d) { try { const v = localStorage.getItem(key + ":" + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+      set(k, v) { try { localStorage.setItem(key + ":" + k, JSON.stringify(v)); } catch (e) { /* private mode */ } },
+    };
+  }
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  function lessonAt(i) { const e = C.lessons[i - 1]; return e && Object.assign({ week: e.week, n: i }, LIB[e.key]); }
+  function state(i) {
+    if (!S[i]) {
+      const L = lessonAt(i), s = { step: 0, rev: 1, ans: {} };
+      (L.explore.params || []).forEach((p) => (s[p.k] = p.val));
+      if (L.explore.init) L.explore.init(s);
+      S[i] = s;
+    }
+    return S[i];
+  }
+
+  /* ---------- home ---------- */
+  function home() {
+    const done = new Set(store.get("done", []));
+    let h = `<header class="top"><p class="kick">${esc(C.term)} · ${esc(C.code)}</p><h1>${esc(C.title)}: Interactive Lessons</h1>
+      <p class="lede">One lesson for each topic in the syllabus. Every lesson follows the same path: <b>concepts</b>, a <b>worked example</b>, an <b>interactive exploration</b>, a step-by-step <b>derivation</b>, <b>exercises</b> with feedback, and a <b>summary</b>. In class, use <b>Quick path</b> to go straight to the exploration.</p>
+      <p class="muted small">${C.note || ""}</p></header><ol class="lessons">`;
+    C.lessons.forEach((e, k) => {
+      const L = LIB[e.key], i = k + 1;
+      h += `<li><a href="#/lesson/${i}"><span class="wk">Week ${esc(e.week)}</span><span class="tt">${esc(L.title)}<small>${esc(L.blurb)}</small></span><span class="st ${done.has(e.key) ? "ok" : ""}">${done.has(e.key) ? "Completed" : "Start"}</span></a></li>`;
+    });
+    app.innerHTML = h + `</ol><footer class="foot">© ${new Date().getFullYear()} Hale Kırer Silva Lecuna · Original teaching material for ${esc(C.code)}. <a href="${C.back}">Back to the course page</a></footer>`;
+    document.title = `${C.title}: Interactive Lessons`;
+  }
+
+  /* ---------- lesson ---------- */
+  function lesson(i) {
+    const L = lessonAt(i);
+    if (!L) return home();
+    const s = state(i), quick = store.get("mode", "full") === "quick";
+    const steps = STEPS.filter(([k]) => !quick || QUICK.includes(k));
+    if (!steps.some(([k]) => k === STEPS[s.step][0])) s.step = STEPS.findIndex(([k]) => k === "explore");
+    const pos = steps.findIndex(([k]) => k === STEPS[s.step][0]);
+    const n = C.lessons.length;
+    app.innerHTML = `<nav class="crumb"><a href="#/">All lessons</a> · Week ${esc(L.week)}</nav>
+      <h1 class="lt">${i}. ${esc(L.title)}</h1>
+      <div class="bar"><div class="seg" role="group" aria-label="Lesson mode">
+        <button data-mode="full" aria-pressed="${!quick}">Full lesson</button><button data-mode="quick" aria-pressed="${quick}">Quick path</button></div>
+        <span class="muted small">${quick ? "Exploration and summary only" : esc(L.minutes || "")}</span></div>
+      <ol class="steps">${steps.map(([k, t], j) => `<li><button data-step="${STEPS.findIndex(([kk]) => kk === k)}" aria-current="${j === pos}">${j + 1}. ${t}</button></li>`).join("")}</ol>
+      <section id="body" class="body" tabindex="-1"></section>
+      <div class="nav">
+        <button class="btn" data-go="${pos > 0 ? "prev" : ""}" ${pos > 0 ? "" : "disabled"}>← Previous</button>
+        ${pos < steps.length - 1 ? `<button class="btn primary" data-go="next">Next: ${steps[pos + 1][1]} →</button>` : (i < n ? `<a class="btn primary" href="#/lesson/${i + 1}">Next lesson →</a>` : `<a class="btn primary" href="#/">All lessons</a>`)}
+      </div>`;
+    document.title = `${L.title} · ${C.code}`;
+    app.querySelectorAll("[data-mode]").forEach((b) => (b.onclick = () => { store.set("mode", b.dataset.mode); lesson(i); }));
+    app.querySelectorAll("[data-step]").forEach((b) => (b.onclick = () => { s.step = +b.dataset.step; lesson(i); }));
+    app.querySelectorAll("[data-go]").forEach((b) => (b.onclick = () => {
+      const t = steps[pos + (b.dataset.go === "next" ? 1 : -1)];
+      if (t) { s.step = STEPS.findIndex(([k]) => k === t[0]); lesson(i); window.scrollTo(0, 0); }
+    }));
+    renderStep(L, s, app.querySelector("#body"));
+  }
+
+  function renderStep(L, s, el) {
+    const k = STEPS[s.step][0];
+    if (k === "concepts") el.innerHTML = `<div class="prose">${L.concepts}</div>`;
+    if (k === "example") el.innerHTML = `<div class="prose">${L.example}</div>`;
+    if (k === "summary") el.innerHTML = `<div class="prose"><ul class="sum">${L.summary.map((x) => `<li>${x}</li>`).join("")}</ul></div>`;
+    if (k === "derive") {
+      const d = L.derive, n = Math.min(s.rev, d.length);
+      el.innerHTML = `<div class="prose"><ol class="rev">${d.slice(0, n).map((x) => `<li>${x}</li>`).join("")}</ol>
+        ${n < d.length ? `<div class="row"><button class="btn primary" data-rev>Next step (${n + 1}/${d.length})</button><button class="btn" data-all>Show all</button></div>` : ""}</div>`;
+      const b = el.querySelector("[data-rev]"), a = el.querySelector("[data-all]");
+      if (b) b.onclick = () => { s.rev++; renderStep(L, s, el); };
+      if (a) a.onclick = () => { s.rev = d.length; renderStep(L, s, el); };
+    }
+    if (k === "explore") explore(L, s, el);
+    if (k === "exercises") exercises(L, s, el);
+  }
+
+  function control(p, s) {
+    const id = "c_" + p.k;
+    if (p.type === "choice") return `<fieldset class="ctl"><legend>${p.label}</legend><div class="seg">${p.opts.map(([v, t]) => `<button data-k="${p.k}" data-v="${v}" aria-pressed="${s[p.k] === v}">${t}</button>`).join("")}</div></fieldset>`;
+    if (p.type === "check") return `<label class="ctl chk"><input type="checkbox" data-k="${p.k}" ${s[p.k] ? "checked" : ""}> ${p.label}</label>`;
+    return `<label class="ctl" for="${id}"><span>${p.label} <output id="o_${p.k}">${(p.show || ((v) => fmt(v, 2)))(s[p.k])}</output></span>
+      <input id="${id}" type="range" min="${p.min}" max="${p.max}" step="${p.step}" value="${s[p.k]}" data-k="${p.k}"></label>`;
+  }
+
+  function explore(L, s, el) {
+    const E = L.explore;
+    const visible = (p) => !p.when || p.when(s);
+    el.innerHTML = `<div class="ex"><div class="fig-wrap" id="fig"></div><aside class="side">
+        <div class="ctls" id="ctls"></div>
+        ${E.actions ? `<div class="row">${E.actions.map((a, j) => `<button class="btn" data-act="${j}">${a.label}</button>`).join("")}</div>` : ""}
+        <div class="read" id="read" aria-live="polite"></div></aside></div>
+      ${E.tasks ? `<div class="prose tasks"><h3>Try this</h3><ol>${E.tasks.map((t) => `<li>${t}</li>`).join("")}</ol></div>` : ""}`;
+    const ctls = el.querySelector("#ctls");
+    const drawCtls = () => {
+      ctls.innerHTML = (E.params || []).filter(visible).map((p) => control(p, s)).join("");
+      ctls.querySelectorAll("input[type=range]").forEach((r) => (r.oninput = () => {
+        s[r.dataset.k] = +r.value; const p = E.params.find((q) => q.k === r.dataset.k);
+        el.querySelector("#o_" + p.k).textContent = (p.show || ((v) => fmt(v, 2)))(s[p.k]); draw();
+      }));
+      ctls.querySelectorAll("button[data-k]").forEach((b) => (b.onclick = () => {
+        const p = E.params.find((q) => q.k === b.dataset.k); s[p.k] = isNaN(+b.dataset.v) ? b.dataset.v : +b.dataset.v; drawCtls(); draw();
+      }));
+      ctls.querySelectorAll("input[type=checkbox]").forEach((c) => (c.onchange = () => { s[c.dataset.k] = c.checked; drawCtls(); draw(); }));
+    };
+    const draw = () => { const v = E.view(s); el.querySelector("#fig").innerHTML = v.svg; el.querySelector("#read").innerHTML = v.read || ""; };
+    el.querySelectorAll("[data-act]").forEach((b) => (b.onclick = () => { E.actions[+b.dataset.act].run(s); drawCtls(); draw(); }));
+    drawCtls(); draw();
+  }
+
+  function parseNum(t) { const v = parseFloat(String(t).replace(/\s/g, "").replace(",", ".").replace(/[^0-9.\-eE]/g, "")); return isNum(v) ? v : NaN; }
+  function exercises(L, s, el) {
+    const Q = L.exercises, A = s.ans;
+    el.innerHTML = `<div class="prose">${Q.map((q, i) => {
+      const a = A[i] || {};
+      const body = q.type === "num"
+        ? `<div class="row"><input class="num" inputmode="decimal" data-i="${i}" value="${a.raw != null ? esc(a.raw) : ""}" aria-label="Answer to question ${i + 1}" placeholder="your answer">${q.unit ? `<span>${q.unit}</span>` : ""}<button class="btn" data-chk="${i}">Check</button></div>`
+        : `<div class="opts">${q.o.map((o, j) => `<button class="opt ${a.tried && a.v === j ? (a.ok ? "right" : "wrong") : ""}" data-q="${i}" data-o="${j}">${o}</button>`).join("")}</div>`;
+      const fb = !a.tried ? "" : a.ok ? `<p class="fb ok"><b>Correct.</b> ${q.e}</p>` : a.n >= 2 ? `<p class="fb no"><b>Solution:</b> ${q.e}</p>` : `<p class="fb no">Not quite. ${q.h || "Try again."}</p>`;
+      return `<div class="q"><p class="qt"><b>${i + 1}.</b> ${q.q}</p>${body}${fb}</div>`;
+    }).join("")}
+    <p class="muted small" id="qs"></p></div>`;
+    const mark = (i, ok, v) => { const a = A[i] || (A[i] = { n: 0 }); a.tried = true; a.ok = ok; a.v = v; if (!ok) a.n++; done(); exercises(L, s, el); };
+    el.querySelectorAll(".opt").forEach((b) => (b.onclick = () => mark(+b.dataset.q, +b.dataset.o === Q[+b.dataset.q].a, +b.dataset.o)));
+    el.querySelectorAll("input.num").forEach((inp) => {
+      inp.oninput = () => ((A[+inp.dataset.i] || (A[+inp.dataset.i] = { n: 0 })).raw = inp.value);
+      inp.onkeydown = (e) => e.key === "Enter" && el.querySelector(`[data-chk="${inp.dataset.i}"]`).click();
+    });
+    el.querySelectorAll("[data-chk]").forEach((b) => (b.onclick = () => {
+      const i = +b.dataset.chk, q = Q[i], v = parseNum((A[i] || {}).raw);
+      const tol = q.tol != null ? q.tol : Math.max(0.011, Math.abs(q.a) * 0.011);
+      mark(i, Math.abs(v - q.a) <= tol, v);
+    }));
+    const ok = Q.filter((q, i) => A[i] && A[i].ok).length;
+    el.querySelector("#qs").textContent = `${ok} of ${Q.length} answered correctly.` + (ok === Q.length ? " Lesson completed." : "");
+    function done() { if (Q.every((q, i) => A[i] && A[i].ok)) { const d = new Set(store.get("done", [])); d.add(L.key); store.set("done", [...d]); } }
+  }
+
+  /* ---------- router ---------- */
+  function route() {
+    const m = location.hash.match(/^#\/lesson\/(\d+)/);
+    if (m) lesson(+m[1]); else home();
+    const b = document.getElementById("body"); if (b && m) b.focus({ preventScroll: true });
+  }
+  function start(course) {
+    C = course; app = document.getElementById("app"); store = storeFor("hksl-sim:" + C.code);
+    C.lessons.forEach((e) => { if (!LIB[e.key]) throw new Error("Missing lesson: " + e.key); LIB[e.key].key = e.key; });
+    window.addEventListener("hashchange", () => { route(); window.scrollTo(0, 0); });
+    route();
+  }
+
+  root.Sim = { LIB, plot, fmt, pct, tl, bisect, argmin, start, add: (k, L) => (LIB[k] = L) };
+})(typeof window !== "undefined" ? window : globalThis);

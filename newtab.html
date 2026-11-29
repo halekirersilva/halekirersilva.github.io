@@ -1,0 +1,12 @@
+<script>
+/* Dış bağlantılar (profiller, DOI), PDF/BibTeX dosyaları ve simülatörler yeni sekmede açılır. */
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll("a[href]").forEach(function (a) {
+    var h = a.getAttribute("href") || "";
+    if (/^https?:\/\//i.test(h) || /\.(pdf|bib)(#|$)/i.test(h) || /sim\/[^\/]+\.html/i.test(h)) {
+      a.setAttribute("target", "_blank");
+      a.setAttribute("rel", "noopener");
+    }
+  });
+});
+</script>
