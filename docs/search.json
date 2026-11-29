@@ -77,6 +77,83 @@
     "text": "Textbook: McConnell, C. R., Brue, S. L. & Flynn, S. M. (2018). Microeconomics: Principles, Problems, and Policies (21st ed.). McGraw-Hill. Lecture slides are shared with enrolled students on Google Classroom.\nSyllabus (PDF) Interactive lessons\nWeekly lecture notes are handwritten summaries with definitions, diagrams and worked problems; practice questions follow the question types of the quizzes and exams, with an answer key on the last page; the interactive lessons let you explore each model and check your answers.\n\n\n\nWeek\nTopic\nCh.\nLecture notes\nPractice\nInteractive\nAssessment\n\n\n\n\n1\nLimits, alternatives and choices\n1\nWeek 1\nWeek 1\nLesson 1\n\n\n\n2\nThe market system and the circular flow\n2\nWeek 2\nWeek 2\nLesson 2\n\n\n\n3\nDemand, supply and market equilibrium\n3\nWeek 3\nWeek 3\nLesson 3\n\n\n\n4\nElasticity: price, income and cross elasticity\n6\nWeek 4\nWeek 4\nLesson 4\nQuiz 1\n\n\n5\nUtility maximization and consumer choice\n7\nWeek 5\nWeek 5\nLesson 5\n\n\n\n6\nBusinesses and the costs of production\n9\nWeek 6\nWeek 6\nLesson 6\n\n\n\n7\nPure competition: the short run\n10\nWeek 7\nWeek 7\nLesson 7\n\n\n\n—\nMidterm exam week\n1–10\n\n\n\nMidterm\n\n\n8\nPure competition: the long run\n11\nWeek 8\nWeek 8\nLesson 8\n\n\n\n9\nPure monopoly\n12\nWeek 9\nWeek 9\nLesson 9\n\n\n\n10\nMonopolistic competition and oligopoly\n13–14\nWeek 10\nWeek 10\nLesson 10\n\n\n\n11\nThe demand for resources\n16\nWeek 11\nWeek 11\nLesson 11\nQuiz 2\n\n\n12\nWage determination\n17\nWeek 12\nWeek 12\nLesson 12\n\n\n\n13\nRent, interest and profit\n18\nWeek 13\nWeek 13\nLesson 13\n\n\n\n14\nInternational trade; course review\n40\nWeek 14\nWeek 14\nLessons 14–15\n\n\n\n—\nFinal exam week\nAll\n\n\n\nFinal"
   },
   {
+    "objectID": "students.html",
+    "href": "students.html",
+    "title": "Student Resources",
+    "section": "",
+    "text": "Practical links and guidance for students in my courses, collected in one place. Course-specific rules (deadlines, weights, formats) are in each course syllabus on the Teaching page; where this page and a syllabus differ, the syllabus governs."
+  },
+  {
+    "objectID": "students.html#data-sources",
+    "href": "students.html#data-sources",
+    "title": "Student Resources",
+    "section": "Data sources",
+    "text": "Data sources\nProjects in Econometrics and Research Methods must use public data from a documented source. Start here:\n\nTürkiye\n\nTÜİK Data Portal: official statistics on prices, labor, national accounts, population and more.\nCBRT EVDS: the Central Bank’s time-series database (interest rates, exchange rates, money, balance of payments).\n\nInternational\n\nWorld Bank World Development Indicators: long cross-country panels.\nOECD Data Explorer, IMF Data and Eurostat.\nFRED: US and international macro series, easy to download and plot.\nOur World in Data: energy, emissions, health and inequality, with sources documented for every chart.\n\n\nBefore you estimate anything, record for every series: the exact source and series name, units, base year (for real variables), frequency, sample period and the date you downloaded it. Then plot it. Most problems in applied work are data problems."
+  },
+  {
+    "objectID": "students.html#library-and-literature-search",
+    "href": "students.html#library-and-literature-search",
+    "title": "Student Resources",
+    "section": "Library and literature search",
+    "text": "Library and literature search\n\nBANÜ Library: subscribed databases (ScienceDirect, SpringerLink, Wiley, Taylor & Francis, SAGE, Emerald, JSTOR), Web of Science and Scopus. Off campus, use VETİS or the university VPN.\nTurkish sources: DergiPark, TR Dizin, and the YÖK National Thesis Center for theses already written on your topic.\nGoogle Scholar is useful for finding papers and for “cited by” searches, but check where a journal is indexed before you rely on it.\n\nBuild your literature from peer-reviewed sources found in these databases, not from whatever happens to be free on the open web."
+  },
+  {
+    "objectID": "students.html#citing-and-managing-references",
+    "href": "students.html#citing-and-managing-references",
+    "title": "Student Resources",
+    "section": "Citing and managing references",
+    "text": "Citing and managing references\n\nUse APA 7 unless a course says otherwise. The APA Style site has examples for every source type.\nA reference manager saves hours: Mendeley (demonstrated in Research Methods) or Zotero, both free.\nCheck every imported record against the original. The software formats what you give it; it does not verify it."
+  },
+  {
+    "objectID": "students.html#writing-a-project-or-article",
+    "href": "students.html#writing-a-project-or-article",
+    "title": "Student Resources",
+    "section": "Writing a project or article",
+    "text": "Writing a project or article\nA good empirical report, whether an Econometrics project or a Research Methods article, follows the same shape:\n\nIntroduction: the question, why it matters, and a one-paragraph preview of what you find.\nLiterature: what is known, and the gap your question addresses. Show the gap; do not just assert it.\nData: sources, definitions, sample, summary statistics.\nModel: the specification and why each variable is in it.\nResults: tables and figures, interpreted in the units of the data. Statistical significance is not the same as economic significance.\nDiagnostics and robustness: the tests you ran and what they imply.\nConclusion: what the evidence supports, what it does not, and specific limitations.\n\nEvery table and figure is numbered, titled, sourced and referred to in the text.\nFormats used in my courses\n\nResearch Methods articles follow the BANÜSAD writing rules.\nTheses and term projects follow the Graduate School’s thesis writing guide and the social sciences (APA) template, available from the Graduate School website. Download the current version each time; the guide is revised."
+  },
+  {
+    "objectID": "students.html#software",
+    "href": "students.html#software",
+    "title": "Student Resources",
+    "section": "Software",
+    "text": "Software\n\nExcel for first steps with data and the early weeks of Econometrics I.\nEViews for regression and time-series work in class.\nFree alternatives: gretl (closest to EViews), R and Python.\n\nWhatever you use, keep the files that reproduce every number in your report, and submit them with it."
+  },
+  {
+    "objectID": "students.html#academic-integrity-and-ai-tools",
+    "href": "students.html#academic-integrity-and-ai-tools",
+    "title": "Student Resources",
+    "section": "Academic integrity and AI tools",
+    "text": "Academic integrity and AI tools\n\nPlagiarism, fabricated or altered data, and selective reporting are disciplinary offences. Cite every source you use, including data, formulas and text.\nEach syllabus sets the AI rules for that course. In general, AI tools are allowed for explaining a concept to yourself, testing yourself or translating a term; some courses also allow language editing of text you wrote, with disclosure. They are not allowed for producing work you submit as your own, generating data or references, or in any examination.\nWhere a course asks for it, add a short statement of which tools you used and for what. A fabricated reference counts as a fabricated result.\nThe COPE Core Practices summarize the ethics expected of published research."
+  },
+  {
+    "objectID": "students.html#doing-well-in-my-courses",
+    "href": "students.html#doing-well-in-my-courses",
+    "title": "Student Resources",
+    "section": "Doing well in my courses",
+    "text": "Doing well in my courses\n\nDo the algebra with a pen. Following a derivation is not the same as being able to produce it.\nNever report an estimate without its standard error, and never interpret a coefficient without its units.\nStart the project early. Choose the question and download the data in the first weeks.\nSolve new problems, not only worked examples. The practice questions and interactive lessons are there for this.\nAsk early. These subjects are cumulative. Office hours: Fridays, 10:30–12:30, office C315."
+  },
+  {
+    "objectID": "teaching.html",
+    "href": "teaching.html",
+    "title": "Teaching",
+    "section": "",
+    "text": "All courses are taught in English at Bandırma Onyedi Eylül University. Lecture slides are shared with enrolled students on Google Classroom. Data sources, library links, citation and writing guidance are on the Student Resources page."
+  },
+  {
+    "objectID": "teaching.html#fall-202627",
+    "href": "teaching.html#fall-202627",
+    "title": "Teaching",
+    "section": "Fall 2026–27",
+    "text": "Fall 2026–27\n\nUndergraduate\n\n\nIntroduction to Economics I\nECO1101 · Microeconomics principles Scarcity, markets, elasticity, consumer choice, costs, market structures and resource markets. Handwritten lecture notes, practice questions, syllabus and interactive lessons.\n\n\nMicroeconomics I\nECO2107 Marginal analysis, supply and demand, efficiency and taxes, externalities, elasticity, health care, firms and international trade. Handwritten lecture notes, practice questions, syllabus and interactive lessons.\n\n\nEconometrics I\nECO3116 Two-variable and multiple regression, OLS and its assumptions, inference, dummy variables, multicollinearity, heteroscedasticity, autocorrelation and model specification, with an applied research project. Syllabus (PDF)\n\nAlso teaching this term: Mathematical Economics I · Research Methods in Social Sciences and Publishing Ethics (graduate)."
+  },
+  {
+    "objectID": "teaching.html#spring-202627",
+    "href": "teaching.html#spring-202627",
+    "title": "Teaching",
+    "section": "Spring 2026–27",
+    "text": "Spring 2026–27\n\nIntroduction to Economics II\nMicroeconomics II\nEconometrics II\nMathematical Economics II\nTime Series Analysis (graduate)"
+  },
+  {
     "objectID": "index.html",
     "href": "index.html",
     "title": "Hale Kırer Silva Lecuna",
@@ -96,27 +173,6 @@
     "title": "Hale Kırer Silva Lecuna",
     "section": "Methods and tools",
     "text": "Methods and tools\nPanel data (ARDL, GMM, fixed effects) · Time series · Data envelopment analysis · R · Python · EViews"
-  },
-  {
-    "objectID": "teaching.html",
-    "href": "teaching.html",
-    "title": "Teaching",
-    "section": "",
-    "text": "All courses are taught in English at Bandırma Onyedi Eylül University. Lecture slides are shared with enrolled students on Google Classroom."
-  },
-  {
-    "objectID": "teaching.html#fall-202627",
-    "href": "teaching.html#fall-202627",
-    "title": "Teaching",
-    "section": "Fall 2026–27",
-    "text": "Fall 2026–27\n\nUndergraduate\n\n\nIntroduction to Economics I\nECO1101 · Microeconomics principles Scarcity, markets, elasticity, consumer choice, costs, market structures and resource markets. Handwritten lecture notes, practice questions, syllabus and interactive lessons.\n\n\nMicroeconomics I\nECO2107 Marginal analysis, supply and demand, efficiency and taxes, externalities, elasticity, health care, firms and international trade. Handwritten lecture notes, practice questions, syllabus and interactive lessons.\n\n\nEconometrics I\nECO3116 Two-variable and multiple regression, OLS and its assumptions, inference, dummy variables, multicollinearity, heteroscedasticity, autocorrelation and model specification, with an applied research project. Syllabus (PDF)\n\nAlso teaching this term: Mathematical Economics I · Research Methods in Social Sciences and Publishing Ethics (graduate)."
-  },
-  {
-    "objectID": "teaching.html#spring-202627",
-    "href": "teaching.html#spring-202627",
-    "title": "Teaching",
-    "section": "Spring 2026–27",
-    "text": "Spring 2026–27\n\nIntroduction to Economics II\nMicroeconomics II\nEconometrics II\nMathematical Economics II\nTime Series Analysis (graduate)"
   },
   {
     "objectID": "publications.html",

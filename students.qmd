@@ -1,0 +1,76 @@
+---
+title: "Student Resources"
+---
+
+Practical links and guidance for students in my courses, collected in one place. Course-specific rules (deadlines, weights, formats) are in each course syllabus on the [Teaching](teaching.qmd) page; where this page and a syllabus differ, the syllabus governs.
+
+## Data sources
+
+Projects in Econometrics and Research Methods must use public data from a documented source. Start here:
+
+- **Türkiye**
+  - [TÜİK Data Portal](https://data.tuik.gov.tr): official statistics on prices, labor, national accounts, population and more.
+  - [CBRT EVDS](https://evds2.tcmb.gov.tr): the Central Bank's time-series database (interest rates, exchange rates, money, balance of payments).
+- **International**
+  - [World Bank World Development Indicators](https://databank.worldbank.org/source/world-development-indicators): long cross-country panels.
+  - [OECD Data Explorer](https://data-explorer.oecd.org), [IMF Data](https://data.imf.org) and [Eurostat](https://ec.europa.eu/eurostat/data/database).
+  - [FRED](https://fred.stlouisfed.org): US and international macro series, easy to download and plot.
+  - [Our World in Data](https://ourworldindata.org): energy, emissions, health and inequality, with sources documented for every chart.
+
+**Before you estimate anything,** record for every series: the exact source and series name, units, base year (for real variables), frequency, sample period and the date you downloaded it. Then plot it. Most problems in applied work are data problems.
+
+## Library and literature search
+
+- [BANÜ Library](https://library.bandirma.edu.tr): subscribed databases (ScienceDirect, SpringerLink, Wiley, Taylor & Francis, SAGE, Emerald, JSTOR), Web of Science and Scopus. Off campus, use VETİS or the university VPN.
+- Turkish sources: [DergiPark](https://dergipark.org.tr), TR Dizin, and the [YÖK National Thesis Center](https://tez.yok.gov.tr/UlusalTezMerkezi/) for theses already written on your topic.
+- [Google Scholar](https://scholar.google.com) is useful for finding papers and for "cited by" searches, but check where a journal is indexed before you rely on it.
+
+Build your literature from peer-reviewed sources found in these databases, not from whatever happens to be free on the open web.
+
+## Citing and managing references
+
+- Use **APA 7** unless a course says otherwise. The [APA Style](https://apastyle.apa.org) site has examples for every source type.
+- A reference manager saves hours: [Mendeley](https://www.mendeley.com) (demonstrated in Research Methods) or [Zotero](https://www.zotero.org), both free.
+- Check every imported record against the original. The software formats what you give it; it does not verify it.
+
+## Writing a project or article
+
+A good empirical report, whether an Econometrics project or a Research Methods article, follows the same shape:
+
+1. **Introduction:** the question, why it matters, and a one-paragraph preview of what you find.
+2. **Literature:** what is known, and the gap your question addresses. Show the gap; do not just assert it.
+3. **Data:** sources, definitions, sample, summary statistics.
+4. **Model:** the specification and why each variable is in it.
+5. **Results:** tables and figures, interpreted in the units of the data. Statistical significance is not the same as economic significance.
+6. **Diagnostics and robustness:** the tests you ran and what they imply.
+7. **Conclusion:** what the evidence supports, what it does not, and specific limitations.
+
+Every table and figure is numbered, titled, sourced and referred to in the text.
+
+**Formats used in my courses**
+
+- Research Methods articles follow the [BANÜSAD writing rules](https://dergipark.org.tr/tr/pub/banusad/writing-rules).
+- Theses and term projects follow the Graduate School's thesis writing guide and the social sciences (APA) template, available from the [Graduate School](https://lee.bandirma.edu.tr) website. Download the current version each time; the guide is revised.
+
+## Software
+
+- **Excel** for first steps with data and the early weeks of Econometrics I.
+- **EViews** for regression and time-series work in class.
+- Free alternatives: [gretl](https://gretl.sourceforge.net) (closest to EViews), [R](https://www.r-project.org) and [Python](https://www.python.org).
+
+Whatever you use, keep the files that reproduce every number in your report, and submit them with it.
+
+## Academic integrity and AI tools
+
+- Plagiarism, fabricated or altered data, and selective reporting are disciplinary offences. Cite every source you use, including data, formulas and text.
+- Each syllabus sets the AI rules for that course. In general, **AI tools are allowed** for explaining a concept to yourself, testing yourself or translating a term; some courses also allow language editing of text you wrote, with disclosure. **They are not allowed** for producing work you submit as your own, generating data or references, or in any examination.
+- Where a course asks for it, add a short statement of which tools you used and for what. A fabricated reference counts as a fabricated result.
+- The [COPE Core Practices](https://publicationethics.org/core-practices) summarize the ethics expected of published research.
+
+## Doing well in my courses
+
+- **Do the algebra with a pen.** Following a derivation is not the same as being able to produce it.
+- **Never report an estimate without its standard error,** and never interpret a coefficient without its units.
+- **Start the project early.** Choose the question and download the data in the first weeks.
+- **Solve new problems, not only worked examples.** The [practice questions](teaching.qmd) and interactive lessons are there for this.
+- **Ask early.** These subjects are cumulative. Office hours: Fridays, 10:30–12:30, office C315.

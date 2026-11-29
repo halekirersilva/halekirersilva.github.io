@@ -17,6 +17,8 @@ website:
         text: Research
       - href: teaching.qmd
         text: Teaching
+      - href: students.qmd
+        text: Students
       - href: cv.qmd
         text: CV
     right:
