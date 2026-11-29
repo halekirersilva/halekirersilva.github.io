@@ -26,7 +26,14 @@ Marginal analysis, supply and demand, efficiency and taxes, externalities, elast
 Handwritten lecture notes, practice questions, syllabus and [interactive lessons](sim/micro-1.html).
 :::
 
-[Also teaching this term: Econometrics I · Mathematical Economics I · Research Methods in Social Sciences and Publishing Ethics (graduate).]{.also-teaching}
+::: course-card
+### Econometrics I
+[ECO3116]{.code}<br>
+Two-variable and multiple regression, OLS and its assumptions, inference, dummy variables, multicollinearity, heteroscedasticity, autocorrelation and model specification, with an applied research project.
+[Syllabus (PDF)](files/teaching/econometrics1/Econometrics_I_Syllabus_2026-27.pdf)
+:::
+
+[Also teaching this term: Mathematical Economics I · Research Methods in Social Sciences and Publishing Ethics (graduate).]{.also-teaching}
 
 ## Spring 2026–27
 
