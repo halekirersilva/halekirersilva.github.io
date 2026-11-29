@@ -116,7 +116,7 @@
     "href": "students.html#software",
     "title": "Student Resources",
     "section": "Software",
-    "text": "Software\n\nExcel for first steps with data and the early weeks of Econometrics I.\nEViews for regression and time-series work in class.\nFree alternatives: gretl (closest to EViews), R and Python.\n\nWhatever you use, keep the files that reproduce every number in your report, and submit them with it."
+    "text": "Software\n\nExcel for first steps with data and the early weeks of Econometrics I.\nEViews for regression and time-series work in class.\nFree alternatives: R and Python.\n\nWhatever you use, keep the files that reproduce every number in your report, and submit them with it."
   },
   {
     "objectID": "students.html#academic-integrity-and-ai-tools",

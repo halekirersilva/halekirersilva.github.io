@@ -56,7 +56,7 @@ Every table and figure is numbered, titled, sourced and referred to in the text.
 
 - **Excel** for first steps with data and the early weeks of Econometrics I.
 - **EViews** for regression and time-series work in class.
-- Free alternatives: [gretl](https://gretl.sourceforge.net) (closest to EViews), [R](https://www.r-project.org) and [Python](https://www.python.org).
+- Free alternatives: [R](https://www.r-project.org) and [Python](https://www.python.org).
 
 Whatever you use, keep the files that reproduce every number in your report, and submit them with it.
 
