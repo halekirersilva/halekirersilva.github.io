@@ -41,7 +41,6 @@ format:
     toc: false
     smooth-scroll: true
     lang: en-US
-    link-external-newwindow: true
     filters:
       - newtab.lua
     include-after-body: newtab.html
