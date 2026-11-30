@@ -203,7 +203,11 @@
   function parseNum(t) { const v = parseFloat(String(t).replace(/\s/g, "").replace(",", ".").replace(/[^0-9.\-eE]/g, "")); return isNum(v) ? v : NaN; }
   function exercises(L, s, el) {
     const Q = L.exercises, A = s.ans;
+    // Questions unlock one at a time: the next opens once this one is correct or its solution has been shown.
+    const resolved = (i) => { const a = A[i]; return !!a && (a.ok || (a.tried && a.n >= 2)); };
+    let open = 0; while (open < Q.length - 1 && resolved(open)) open++;
     el.innerHTML = `<div class="prose">${Q.map((q, i) => {
+      if (i > open) return `<div class="q locked" aria-disabled="true"><p class="qt"><b>${i + 1}.</b> <span class="muted">Answer question ${open + 1} first to unlock this one.</span></p></div>`;
       const a = A[i] || {};
       const body = q.type === "num"
         ? `<div class="row"><input class="num" inputmode="decimal" data-i="${i}" value="${a.raw != null ? esc(a.raw) : ""}" aria-label="Answer to question ${i + 1}" placeholder="your answer">${q.unit ? `<span>${q.unit}</span>` : ""}<button class="btn" data-chk="${i}">Check</button></div>`
@@ -212,11 +216,14 @@
       return `<div class="q"><p class="qt"><b>${i + 1}.</b> ${q.q}</p>${body}${fb}</div>`;
     }).join("")}
     <p class="muted small" id="qs"></p></div>`;
-    const mark = (i, ok, v) => { const a = A[i] || (A[i] = { n: 0 }); a.tried = true; a.ok = ok; a.v = v; if (!ok) a.n++; done(); exercises(L, s, el); };
+    const mark = (i, ok, v) => {
+      const a = A[i] || (A[i] = { n: 0 }); a.tried = true; a.ok = ok; a.v = v; if (!ok) a.n++; done(); exercises(L, s, el);
+      if (resolved(i) && i + 1 < Q.length) { const nx = el.querySelectorAll(".q")[i + 1]; const f = nx && nx.querySelector("input.num, .opt"); if (f) f.focus({ preventScroll: true }); }
+    };
     el.querySelectorAll(".opt").forEach((b) => (b.onclick = () => mark(+b.dataset.q, +b.dataset.o === Q[+b.dataset.q].a, +b.dataset.o)));
     el.querySelectorAll("input.num").forEach((inp) => {
       inp.oninput = () => ((A[+inp.dataset.i] || (A[+inp.dataset.i] = { n: 0 })).raw = inp.value);
-      inp.onkeydown = (e) => { if (e.key === "Enter") el.querySelector(`[data-chk="${inp.dataset.i}"]`).click(); };
+      inp.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); el.querySelector(`[data-chk="${inp.dataset.i}"]`).click(); } };
     });
     el.querySelectorAll("[data-chk]").forEach((b) => (b.onclick = () => {
       const i = +b.dataset.chk, q = Q[i], v = parseNum((A[i] || {}).raw);

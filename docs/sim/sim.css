@@ -68,6 +68,7 @@ table.t th { background: var(--surface); }
 .read .note { margin: 8px 0 0; color: var(--muted); font-size: .9rem; }
 .tasks { margin-top: 18px; }
 .q { border-bottom: 1px solid var(--line); padding: 12px 0; }
+.q.locked { opacity: 0.6; }
 .opts { display: flex; flex-direction: column; gap: 6px; max-width: 40rem; }
 .opt { text-align: left; font: inherit; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 7px 12px; cursor: pointer; }
 .opt:hover { border-color: var(--pri); } .opt.right { border-color: var(--ok); color: var(--ok); } .opt.wrong { border-color: var(--no); color: var(--no); }
