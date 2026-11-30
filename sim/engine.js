@@ -121,6 +121,15 @@
   }
 
   /* ---------- lesson ---------- */
+  // A step is finished when: reading steps have been opened; every derivation step is revealed;
+  // every exercise is correct or has its solution shown. Later steps stay locked until then.
+  const exResolved = (L, s, i) => { const a = s.ans[i]; return !!a && (a.ok || (a.tried && a.n >= 2)); };
+  function finished(L, s, k) {
+    if (k === "derive") return s.rev >= L.derive.length;
+    if (k === "exercises") return L.exercises.every((q, i) => exResolved(L, s, i));
+    return !!(s.seen && s.seen[k]);
+  }
+  const WHY = { derive: "Reveal every derivation step to continue.", exercises: "Finish every exercise to continue." };
   function lesson(i) {
     const L = lessonAt(i);
     if (!L) return home();
@@ -129,17 +138,22 @@
     if (!steps.some(([k]) => k === STEPS[s.step][0])) s.step = STEPS.findIndex(([k]) => k === "explore");
     const pos = steps.findIndex(([k]) => k === STEPS[s.step][0]);
     const n = C.lessons.length;
+    const cur = steps[pos][0];
+    (s.seen || (s.seen = {}))[cur] = true;
+    s.onDone = () => lesson(i);
+    const open = (j) => steps.slice(0, j).every(([k]) => finished(L, s, k));
+    const curDone = finished(L, s, cur);
     app.innerHTML = `<nav class="crumb"><a href="#/">All lessons</a> · Week ${esc(L.week)}</nav>
       <h1 class="lt">${i}. ${esc(L.title)}</h1>
       <div class="bar"><div class="seg" role="group" aria-label="Lesson mode">
         <button data-mode="full" aria-pressed="${!quick}">Full lesson</button><button data-mode="quick" aria-pressed="${quick}">Quick path</button></div>
         <span class="muted small">${quick ? "Exploration and summary only" : esc(L.minutes || "")}</span></div>
-      <ol class="steps">${steps.map(([k, t], j) => `<li><button data-step="${STEPS.findIndex(([kk]) => kk === k)}" aria-current="${j === pos}">${j + 1}. ${t}</button></li>`).join("")}</ol>
+      <ol class="steps">${steps.map(([k, t], j) => `<li><button data-step="${STEPS.findIndex(([kk]) => kk === k)}" aria-current="${j === pos}" ${open(j) ? "" : `disabled title="Finish the earlier steps first"`}>${j + 1}. ${t}</button></li>`).join("")}</ol>
       <section id="body" class="body" tabindex="-1"></section>
       <div class="nav">
         <button class="btn" data-go="${pos > 0 ? "prev" : ""}" ${pos > 0 ? "" : "disabled"}>← Previous</button>
-        ${pos < steps.length - 1 ? `<button class="btn primary" data-go="next">Next: ${steps[pos + 1][1]} →</button>` : (i < n ? `<a class="btn primary" href="#/lesson/${i + 1}">Next lesson →</a>` : `<a class="btn primary" href="#/">All lessons</a>`)}
-      </div>`;
+        ${pos < steps.length - 1 ? `<button class="btn primary" data-go="next" ${curDone ? "" : "disabled"}>Next: ${steps[pos + 1][1]} →</button>` : (i < n ? `<a class="btn primary" href="#/lesson/${i + 1}">Next lesson →</a>` : `<a class="btn primary" href="#/">All lessons</a>`)}
+      </div>${curDone || pos === steps.length - 1 ? "" : `<p class="muted small lock-note">${WHY[cur] || ""}</p>`}`;
     document.title = `${L.title} · ${C.code}`;
     app.querySelectorAll("[data-mode]").forEach((b) => (b.onclick = () => { store.set("mode", b.dataset.mode); lesson(i); }));
     app.querySelectorAll("[data-step]").forEach((b) => (b.onclick = () => { s.step = +b.dataset.step; lesson(i); }));
@@ -160,8 +174,9 @@
       el.innerHTML = `<div class="prose"><ol class="rev">${d.slice(0, n).map((x) => `<li>${x}</li>`).join("")}</ol>
         ${n < d.length ? `<div class="row"><button class="btn primary" data-rev>Next step (${n + 1}/${d.length})</button><button class="btn" data-all>Show all</button></div>` : ""}</div>`;
       const b = el.querySelector("[data-rev]"), a = el.querySelector("[data-all]");
-      if (b) b.onclick = () => { s.rev++; renderStep(L, s, el); };
-      if (a) a.onclick = () => { s.rev = d.length; renderStep(L, s, el); };
+      const step = () => (s.rev >= d.length ? s.onDone() : renderStep(L, s, el));
+      if (b) b.onclick = () => { s.rev++; step(); };
+      if (a) a.onclick = () => { s.rev = d.length; step(); };
     }
     if (k === "explore") explore(L, s, el);
     if (k === "exercises") exercises(L, s, el);
@@ -217,7 +232,10 @@
     }).join("")}
     <p class="muted small" id="qs"></p></div>`;
     const mark = (i, ok, v) => {
-      const a = A[i] || (A[i] = { n: 0 }); a.tried = true; a.ok = ok; a.v = v; if (!ok) a.n++; done(); exercises(L, s, el);
+      const was = finished(L, s, "exercises");
+      const a = A[i] || (A[i] = { n: 0 }); a.tried = true; a.ok = ok; a.v = v; if (!ok) a.n++; done();
+      if (!was && finished(L, s, "exercises")) { s.onDone(); return; }
+      exercises(L, s, el);
       if (resolved(i) && i + 1 < Q.length) { const nx = el.querySelectorAll(".q")[i + 1]; const f = nx && nx.querySelector("input.num, .opt"); if (f) f.focus({ preventScroll: true }); }
     };
     el.querySelectorAll(".opt").forEach((b) => (b.onclick = () => mark(+b.dataset.q, +b.dataset.o === Q[+b.dataset.q].a, +b.dataset.o)));

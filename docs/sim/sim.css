@@ -39,6 +39,8 @@ a { color: var(--pri); }
 .steps { list-style: none; padding: 0; margin: 16px 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .steps button { font: inherit; font-size: .92rem; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 99px; padding: 5px 13px; cursor: pointer; }
 .steps button[aria-current="true"] { background: var(--pri); color: var(--pri-ink); border-color: var(--pri); }
+.steps button:disabled { opacity: .45; cursor: not-allowed; }
+.lock-note { text-align: right; margin-top: 6px; }
 .body { border-top: 1px solid var(--line); padding-top: 16px; min-height: 280px; outline: none; }
 .prose { max-width: 50rem; }
 .prose .math, .math { font-family: "Source Serif 4", Georgia, serif; background: var(--surface); border-left: 3px solid var(--pri); padding: 8px 14px; margin: 10px 0; overflow-x: auto; }
