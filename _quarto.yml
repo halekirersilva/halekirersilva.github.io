@@ -3,6 +3,9 @@ project:
   output-dir: docs
   resources:
     - "sim/*"
+    - "data/indicators.js"
+    - "data/indicators.csv"
+    - "data/charts.js"
 
 website:
   title: "Hale Kırer Silva Lecuna"
@@ -15,6 +18,8 @@ website:
         text: Home
       - href: publications.qmd
         text: Research
+      - href: data.qmd
+        text: Data
       - href: teaching.qmd
         text: Teaching
       - href: students.qmd

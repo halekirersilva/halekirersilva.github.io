@@ -1,0 +1,100 @@
+/* Data page: line charts of official World Bank WDI indicators.
+   Plain SVG, no libraries. Colors come from CSS variables (--d1..--d3, --dref) so the dark theme
+   uses its own validated steps. Text never takes a series color; identity = legend + end labels. */
+(function () {
+  const D = window.WDI_DATA;
+  const root = document.getElementById("wdi-charts");
+  if (!D || !root) return;
+  const ORDER = ["TUR", "EUU", "OED", "WLD"];
+  const STYLE = { TUR: "--d1", EUU: "--d2", OED: "--d3", WLD: "--dref" };
+  const NS = "http://www.w3.org/2000/svg";
+  const fmt = (v) => (Math.abs(v) >= 100 ? v.toFixed(0) : Math.abs(v) >= 10 ? v.toFixed(1) : v.toFixed(2));
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+  function niceTicks(lo, hi, n) {
+    const span = hi - lo || 1, raw = span / n, mag = Math.pow(10, Math.floor(Math.log10(raw)));
+    const step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((s) => s >= raw);
+    const t = []; for (let v = Math.floor(lo / step) * step; t.length === 0 || t.at(-1) < hi - 1e-9; v += step) t.push(+v.toFixed(10));
+    t.step = step;
+    return t;
+  }
+
+  function card(ind) {
+    const areas = ORDER.filter((a) => ind.series[a]);
+    const latest = areas.map((a) => ind.series[a].at(-1)[0]);
+    const el = document.createElement("section");
+    el.className = "wdi-card";
+    el.innerHTML = `<h3>${esc(ind.title)}</h3><p class="wdi-unit">${esc(ind.unit)}</p>
+      ${areas.length > 1 ? `<div class="wdi-legend">${areas.map((a) => `<span><i class="sw ${a === "WLD" ? "ref" : ""}" style="--c: var(${STYLE[a]})"></i>${esc(D.areas[a])}</span>`).join("")}</div>` : ""}
+      <div class="wdi-plot"></div>
+      <p class="wdi-src">Source: World Bank, <a href="${ind.url}">World Development Indicators</a> (${ind.code}); original data: ${esc(ind.source)}. Latest year: ${Math.max(...latest)}. WDI updated ${esc(ind.wdi_updated)}.</p>
+      <details class="wdi-table"><summary>Show data table</summary>${table(ind, areas)}</details>`;
+    const plot = el.querySelector(".wdi-plot");
+    const draw = () => render(plot, ind, areas);
+    new ResizeObserver(draw).observe(plot);
+    return el;
+  }
+
+  function table(ind, areas) {
+    const years = [...new Set(areas.flatMap((a) => ind.series[a].map((p) => p[0])))].sort((a, b) => b - a);
+    const val = (a, y) => { const p = ind.series[a].find((q) => q[0] === y); return p ? fmt(p[1]) : "–"; };
+    return `<div class="wdi-tablewrap"><table><thead><tr><th>Year</th>${areas.map((a) => `<th>${esc(D.areas[a])}</th>`).join("")}</tr></thead>
+      <tbody>${years.map((y) => `<tr><td>${y}</td>${areas.map((a) => `<td>${val(a, y)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  }
+
+  function render(box, ind, areas) {
+    const W = Math.max(280, box.clientWidth), H = Math.round(Math.min(340, Math.max(220, W * 0.52)));
+    const single = areas.length === 1;
+    const m = { t: 12, r: single ? 16 : 112, b: 28, l: 44 };
+    const all = areas.flatMap((a) => ind.series[a]);
+    const x0 = Math.min(...all.map((p) => p[0])), x1 = Math.max(...all.map((p) => p[0]));
+    let y0 = Math.min(...all.map((p) => p[1])), y1 = Math.max(...all.map((p) => p[1]));
+    const pad = (y1 - y0) * 0.08 || 1; y0 = Math.max(0, y0 - pad); y1 += pad;
+    const yt = niceTicks(y0, y1, 4); y0 = Math.min(y0, yt[0]); y1 = Math.max(y1, yt.at(-1));
+    const X = (x) => m.l + ((x - x0) / (x1 - x0 || 1)) * (W - m.l - m.r);
+    const Y = (y) => H - m.b - ((y - y0) / (y1 - y0 || 1)) * (H - m.t - m.b);
+    const xstep = x1 - x0 > 24 ? 10 : 5;
+    const xt = []; for (let x = Math.ceil(x0 / xstep) * xstep; x <= x1; x += xstep) xt.push(x);
+
+    let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(ind.title)}: line chart, ${areas.map((a) => D.areas[a]).join(", ")}, ${x0}–${x1}. Data table below.">`;
+    const dec = (String(+yt.step.toFixed(10)).split(".")[1] || "").length; // as many decimals as the tick step needs
+    s += yt.map((v) => `<line class="g" x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}"/><text class="ax" x="${m.l - 6}" y="${Y(v) + 4}" text-anchor="end">${v.toFixed(dec)}</text>`).join("");
+    s += xt.map((x) => `<text class="ax" x="${X(x)}" y="${H - 8}" text-anchor="middle">${x}</text>`).join("");
+    // World first so the colored series sit on top of the reference line
+    const drawOrder = [...areas].sort((a, b) => (a === "WLD" ? -1 : b === "WLD" ? 1 : 0));
+    for (const a of drawOrder) {
+      const pts = ind.series[a];
+      s += `<path class="ln ${a === "WLD" ? "ref" : ""}" style="--c: var(${STYLE[a]})" d="${pts.map((p, i) => `${i ? "L" : "M"}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join("")}"/>`;
+      if (single) s += pts.map((p) => `<circle class="pt" style="--c: var(${STYLE[a]})" cx="${X(p[0])}" cy="${Y(p[1])}" r="4"/>`).join("");
+    }
+    if (!single) { // end labels, nudged apart so they never overlap
+      const labs = areas.map((a) => { const p = ind.series[a].at(-1); return { a, x: X(p[0]), y: Y(p[1]) }; }).sort((p, q) => p.y - q.y);
+      for (let i = 1; i < labs.length; i++) if (labs[i].y - labs[i - 1].y < 14) labs[i].y = labs[i - 1].y + 14;
+      s += labs.map((l) => `<text class="lb" x="${l.x + 6}" y="${l.y + 4}">${esc(D.areas[l.a])}</text>`).join("");
+    }
+    s += `<line class="xh" y1="${m.t}" y2="${H - m.b}" x1="0" x2="0" visibility="hidden"/><g class="hv"></g>`;
+    s += `<rect class="hit" x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}"/></svg><div class="wdi-tip" hidden></div>`;
+    box.innerHTML = s;
+
+    const svg = box.querySelector("svg"), xh = svg.querySelector(".xh"), hv = svg.querySelector(".hv"), tip = box.querySelector(".wdi-tip");
+    const years = [...new Set(all.map((p) => p[0]))].sort((a, b) => a - b);
+    const show = (cx) => {
+      const yr = years.reduce((b, y) => (Math.abs(X(y) - cx) < Math.abs(X(b) - cx) ? y : b), years[0]);
+      xh.setAttribute("x1", X(yr)); xh.setAttribute("x2", X(yr)); xh.setAttribute("visibility", "visible");
+      const rows = areas.map((a) => [a, (ind.series[a].find((p) => p[0] === yr) || [])[1]]).filter((r) => r[1] != null);
+      hv.innerHTML = rows.map(([a, v]) => `<circle class="dot" style="--c: var(${STYLE[a]})" cx="${X(yr)}" cy="${Y(v)}" r="4.5"/>`).join("");
+      tip.innerHTML = `<b>${yr}</b>` + rows.map(([a, v]) => `<div><i class="sw ${a === "WLD" ? "ref" : ""}" style="--c: var(${STYLE[a]})"></i>${esc(D.areas[a])}: <b>${fmt(v)}</b></div>`).join("");
+      tip.hidden = false;
+      const left = X(yr) + 12 + 170 > W ? X(yr) - 12 - tip.offsetWidth : X(yr) + 12;
+      tip.style.left = `${Math.max(0, left)}px`; tip.style.top = `${m.t}px`;
+    };
+    const hide = () => { xh.setAttribute("visibility", "hidden"); hv.innerHTML = ""; tip.hidden = true; };
+    const hit = svg.querySelector(".hit");
+    const at = (e) => { const r = svg.getBoundingClientRect(); return ((e.touches ? e.touches[0].clientX : e.clientX) - r.left) * (W / r.width); };
+    hit.addEventListener("pointermove", (e) => show(at(e)));
+    hit.addEventListener("pointerleave", hide);
+  }
+
+  D.indicators.forEach((ind) => root.appendChild(card(ind)));
+  const f = document.getElementById("wdi-fetched"); if (f) f.textContent = D.fetched;
+})();

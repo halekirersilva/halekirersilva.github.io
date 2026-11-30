@@ -1,0 +1,16 @@
+---
+title: "Data"
+subtitle: "Official statistics on the topics of my research"
+---
+
+Selected indicators for Türkiye, the European Union, OECD members and the world, from the World Bank's [World Development Indicators](https://databank.worldbank.org/source/world-development-indicators) (WDI). WDI compiles data from official sources; the original source of each series is given under its chart. Values are shown as published, without adjustment or commentary. Hover over a chart to read the values, or open the data table below it.
+
+Data retrieved on <span id="wdi-fetched"></span>. [Download all series (CSV)](data/indicators.csv)
+
+::: {#wdi-charts}
+:::
+
+<p class="wdi-src">Inequality indicators are survey-based and available for Türkiye only; WDI does not publish EU, OECD or world aggregates for them. Data: World Bank, World Development Indicators, licensed CC BY 4.0 unless the original source states otherwise.</p>
+
+<script src="data/indicators.js"></script>
+<script src="data/charts.js"></script>
