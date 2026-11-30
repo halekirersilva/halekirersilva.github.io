@@ -27,7 +27,7 @@
     el.innerHTML = `<h3>${esc(ind.title)}</h3><p class="wdi-unit">${esc(ind.unit)}</p>
       ${areas.length > 1 ? `<div class="wdi-legend">${areas.map((a) => `<span><i class="sw ${a === "WLD" ? "ref" : ""}" style="--c: var(${STYLE[a]})"></i>${esc(D.areas[a])}</span>`).join("")}</div>` : ""}
       <div class="wdi-plot"></div>
-      <p class="wdi-src">Source: World Bank, <a href="${ind.url}">World Development Indicators</a> (${ind.code}); original data: ${esc(ind.source)}. Latest year: ${Math.max(...latest)}. WDI updated ${esc(ind.wdi_updated)}.</p>
+      <p class="wdi-src">Source: ${esc(ind.publisher)}, <a href="${ind.url}">${esc(ind.dataset)}</a> (${esc(ind.code)}); original data: ${esc(ind.source)}. Latest year: ${Math.max(...latest)}. Last updated by ${esc(ind.publisher)}: ${esc(ind.wdi_updated)}.</p>
       <details class="wdi-table"><summary>Show data table</summary>${table(ind, areas)}</details>`;
     const plot = el.querySelector(".wdi-plot");
     const draw = () => render(plot, ind, areas);

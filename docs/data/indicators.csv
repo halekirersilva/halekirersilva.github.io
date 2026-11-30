@@ -1,4 +1,74 @@
 indicator_code,indicator,area_code,area,year,value
+sdg_13_10, T_HAB,"Net greenhouse gas emissions excluding LULUCF (t CO₂ equivalent per person, excluding LULUCF)",TUR,"Türkiye",1990,4.1
+sdg_13_10, T_HAB,"Net greenhouse gas emissions excluding LULUCF (t CO₂ equivalent per person, excluding LULUCF)",TUR,"Türkiye",1991,4.1
+sdg_13_10, T_HAB,"Net greenhouse gas emissions excluding LULUCF (t CO₂ equivalent per person, excluding LULUCF)",TUR,"Türkiye",1992,4.2
+sdg_13_10, T_HAB,"Net greenhouse gas emissions excluding LULUCF (t CO₂ equivalent per person, excluding LULUCF)",TUR,"Türkiye",1993,4.2
+sdg_13_10, T_HAB,"Net greenhouse gas emissions excluding LULUCF (t CO₂ equivalent per person, excluding LULUCF)",TUR,"Türkiye",1994,4.0
+sdg_13_10, T_HAB,"Net greenhouse gas emissions excluding LULUCF (t CO₂ equivalent per person, excluding LULUCF)",TUR,"Türkiye",1995,4.2
+sdg_13_10, T_HAB,"Net greenhouse gas emissions excluding LULUCF (t CO₂ equivalent per person, excluding LULUCF)",TUR,"Türkiye",1996,4.4
+sdg_13_10, T_HAB,"Net greenhouse gas emissions excluding LULUCF (t CO₂ equivalent per person, excluding LULUCF)",TUR,"Türkiye",1997,4.5
+sdg_13_10, T_HAB,"Net greenhouse gas emissions excluding LULUCF (t CO₂ equivalent per person, excluding LULUCF)",TUR,"Türkiye",1998,4.4
+sdg_13_10, T_HAB,"Net greenhouse gas emissions excluding LULUCF (t CO₂ equivalent per person, excluding LULUCF)",TUR,"Türkiye",1999,4.3
+sdg_13_10, T_HAB,"Net greenhouse gas emissions excluding LULUCF (t CO₂ equivalent per person, excluding LULUCF)",TUR,"Türkiye",2000,4.7
+sdg_13_10, T_HAB,"Net greenhouse gas emissions excluding LULUCF (t CO₂ equivalent per person, excluding LULUCF)",TUR,"Türkiye",2001,4.4
+sdg_13_10, T_HAB,"Net greenhouse gas emissions excluding LULUCF (t CO₂ equivalent per person, excluding LULUCF)",TUR,"Türkiye",2002,4.5
+sdg_13_10, T_HAB,"Net greenhouse gas emissions excluding LULUCF (t CO₂ equivalent per person, excluding LULUCF)",TUR,"Türkiye",2003,4.7
+sdg_13_10, T_HAB,"Net greenhouse gas emissions excluding LULUCF (t CO₂ equivalent per person, excluding LULUCF)",TUR,"Türkiye",2004,4.8
+sdg_13_10, T_HAB,"Net greenhouse gas emissions excluding LULUCF (t CO₂ equivalent per person, excluding LULUCF)",TUR,"Türkiye",2005,5.1
+sdg_13_10, T_HAB,"Net greenhouse gas emissions excluding LULUCF (t CO₂ equivalent per person, excluding LULUCF)",TUR,"Türkiye",2006,5.3
+sdg_13_10, T_HAB,"Net greenhouse gas emissions excluding LULUCF (t CO₂ equivalent per person, excluding LULUCF)",TUR,"Türkiye",2007,5.7
+sdg_13_10, T_HAB,"Net greenhouse gas emissions excluding LULUCF (t CO₂ equivalent per person, excluding LULUCF)",TUR,"Türkiye",2008,5.6
+sdg_13_10, T_HAB,"Net greenhouse gas emissions excluding LULUCF (t CO₂ equivalent per person, excluding LULUCF)",TUR,"Türkiye",2009,5.6
+sdg_13_10, T_HAB,"Net greenhouse gas emissions excluding LULUCF (t CO₂ equivalent per person, excluding LULUCF)",TUR,"Türkiye",2010,5.6
+sdg_13_10, T_HAB,"Net greenhouse gas emissions excluding LULUCF (t CO₂ equivalent per person, excluding LULUCF)",TUR,"Türkiye",2011,5.9
+sdg_13_10, T_HAB,"Net greenhouse gas emissions excluding LULUCF (t CO₂ equivalent per person, excluding LULUCF)",TUR,"Türkiye",2012,6.1
+sdg_13_10, T_HAB,"Net greenhouse gas emissions excluding LULUCF (t CO₂ equivalent per person, excluding LULUCF)",TUR,"Türkiye",2013,5.9
+sdg_13_10, T_HAB,"Net greenhouse gas emissions excluding LULUCF (t CO₂ equivalent per person, excluding LULUCF)",TUR,"Türkiye",2014,6.1
+sdg_13_10, T_HAB,"Net greenhouse gas emissions excluding LULUCF (t CO₂ equivalent per person, excluding LULUCF)",TUR,"Türkiye",2015,6.2
+sdg_13_10, T_HAB,"Net greenhouse gas emissions excluding LULUCF (t CO₂ equivalent per person, excluding LULUCF)",TUR,"Türkiye",2016,6.4
+sdg_13_10, T_HAB,"Net greenhouse gas emissions excluding LULUCF (t CO₂ equivalent per person, excluding LULUCF)",TUR,"Türkiye",2017,6.7
+sdg_13_10, T_HAB,"Net greenhouse gas emissions excluding LULUCF (t CO₂ equivalent per person, excluding LULUCF)",TUR,"Türkiye",2018,6.6
+sdg_13_10, T_HAB,"Net greenhouse gas emissions excluding LULUCF (t CO₂ equivalent per person, excluding LULUCF)",TUR,"Türkiye",2019,6.3
+sdg_13_10, T_HAB,"Net greenhouse gas emissions excluding LULUCF (t CO₂ equivalent per person, excluding LULUCF)",TUR,"Türkiye",2020,6.4
+sdg_13_10, T_HAB,"Net greenhouse gas emissions excluding LULUCF (t CO₂ equivalent per person, excluding LULUCF)",TUR,"Türkiye",2021,6.8
+sdg_13_10, T_HAB,"Net greenhouse gas emissions excluding LULUCF (t CO₂ equivalent per person, excluding LULUCF)",TUR,"Türkiye",2022,6.6
+sdg_13_10, T_HAB,"Net greenhouse gas emissions excluding LULUCF (t CO₂ equivalent per person, excluding LULUCF)",TUR,"Türkiye",2023,6.5
+sdg_13_10, T_HAB,"Net greenhouse gas emissions excluding LULUCF (t CO₂ equivalent per person, excluding LULUCF)",TUR,"Türkiye",2024,6.8
+sdg_13_10, MTCO2E,"Net greenhouse gas emissions excluding LULUCF (Million t CO₂ equivalent, excluding LULUCF)",TUR,"Türkiye",1990,228.9
+sdg_13_10, MTCO2E,"Net greenhouse gas emissions excluding LULUCF (Million t CO₂ equivalent, excluding LULUCF)",TUR,"Türkiye",1991,236.4
+sdg_13_10, MTCO2E,"Net greenhouse gas emissions excluding LULUCF (Million t CO₂ equivalent, excluding LULUCF)",TUR,"Türkiye",1992,242.7
+sdg_13_10, MTCO2E,"Net greenhouse gas emissions excluding LULUCF (Million t CO₂ equivalent, excluding LULUCF)",TUR,"Türkiye",1993,250.0
+sdg_13_10, MTCO2E,"Net greenhouse gas emissions excluding LULUCF (Million t CO₂ equivalent, excluding LULUCF)",TUR,"Türkiye",1994,243.6
+sdg_13_10, MTCO2E,"Net greenhouse gas emissions excluding LULUCF (Million t CO₂ equivalent, excluding LULUCF)",TUR,"Türkiye",1995,257.4
+sdg_13_10, MTCO2E,"Net greenhouse gas emissions excluding LULUCF (Million t CO₂ equivalent, excluding LULUCF)",TUR,"Türkiye",1996,276.9
+sdg_13_10, MTCO2E,"Net greenhouse gas emissions excluding LULUCF (Million t CO₂ equivalent, excluding LULUCF)",TUR,"Türkiye",1997,287.7
+sdg_13_10, MTCO2E,"Net greenhouse gas emissions excluding LULUCF (Million t CO₂ equivalent, excluding LULUCF)",TUR,"Türkiye",1998,289.2
+sdg_13_10, MTCO2E,"Net greenhouse gas emissions excluding LULUCF (Million t CO₂ equivalent, excluding LULUCF)",TUR,"Türkiye",1999,286.7
+sdg_13_10, MTCO2E,"Net greenhouse gas emissions excluding LULUCF (Million t CO₂ equivalent, excluding LULUCF)",TUR,"Türkiye",2000,307.5
+sdg_13_10, MTCO2E,"Net greenhouse gas emissions excluding LULUCF (Million t CO₂ equivalent, excluding LULUCF)",TUR,"Türkiye",2001,288.7
+sdg_13_10, MTCO2E,"Net greenhouse gas emissions excluding LULUCF (Million t CO₂ equivalent, excluding LULUCF)",TUR,"Türkiye",2002,293.5
+sdg_13_10, MTCO2E,"Net greenhouse gas emissions excluding LULUCF (Million t CO₂ equivalent, excluding LULUCF)",TUR,"Türkiye",2003,313.2
+sdg_13_10, MTCO2E,"Net greenhouse gas emissions excluding LULUCF (Million t CO₂ equivalent, excluding LULUCF)",TUR,"Türkiye",2004,322.7
+sdg_13_10, MTCO2E,"Net greenhouse gas emissions excluding LULUCF (Million t CO₂ equivalent, excluding LULUCF)",TUR,"Türkiye",2005,345.8
+sdg_13_10, MTCO2E,"Net greenhouse gas emissions excluding LULUCF (Million t CO₂ equivalent, excluding LULUCF)",TUR,"Türkiye",2006,366.2
+sdg_13_10, MTCO2E,"Net greenhouse gas emissions excluding LULUCF (Million t CO₂ equivalent, excluding LULUCF)",TUR,"Türkiye",2007,400.1
+sdg_13_10, MTCO2E,"Net greenhouse gas emissions excluding LULUCF (Million t CO₂ equivalent, excluding LULUCF)",TUR,"Türkiye",2008,395.9
+sdg_13_10, MTCO2E,"Net greenhouse gas emissions excluding LULUCF (Million t CO₂ equivalent, excluding LULUCF)",TUR,"Türkiye",2009,402.6
+sdg_13_10, MTCO2E,"Net greenhouse gas emissions excluding LULUCF (Million t CO₂ equivalent, excluding LULUCF)",TUR,"Türkiye",2010,406.4
+sdg_13_10, MTCO2E,"Net greenhouse gas emissions excluding LULUCF (Million t CO₂ equivalent, excluding LULUCF)",TUR,"Türkiye",2011,435.8
+sdg_13_10, MTCO2E,"Net greenhouse gas emissions excluding LULUCF (Million t CO₂ equivalent, excluding LULUCF)",TUR,"Türkiye",2012,456.3
+sdg_13_10, MTCO2E,"Net greenhouse gas emissions excluding LULUCF (Million t CO₂ equivalent, excluding LULUCF)",TUR,"Türkiye",2013,448.5
+sdg_13_10, MTCO2E,"Net greenhouse gas emissions excluding LULUCF (Million t CO₂ equivalent, excluding LULUCF)",TUR,"Türkiye",2014,467.3
+sdg_13_10, MTCO2E,"Net greenhouse gas emissions excluding LULUCF (Million t CO₂ equivalent, excluding LULUCF)",TUR,"Türkiye",2015,483.9
+sdg_13_10, MTCO2E,"Net greenhouse gas emissions excluding LULUCF (Million t CO₂ equivalent, excluding LULUCF)",TUR,"Türkiye",2016,508.3
+sdg_13_10, MTCO2E,"Net greenhouse gas emissions excluding LULUCF (Million t CO₂ equivalent, excluding LULUCF)",TUR,"Türkiye",2017,535.2
+sdg_13_10, MTCO2E,"Net greenhouse gas emissions excluding LULUCF (Million t CO₂ equivalent, excluding LULUCF)",TUR,"Türkiye",2018,533.5
+sdg_13_10, MTCO2E,"Net greenhouse gas emissions excluding LULUCF (Million t CO₂ equivalent, excluding LULUCF)",TUR,"Türkiye",2019,518.7
+sdg_13_10, MTCO2E,"Net greenhouse gas emissions excluding LULUCF (Million t CO₂ equivalent, excluding LULUCF)",TUR,"Türkiye",2020,534.0
+sdg_13_10, MTCO2E,"Net greenhouse gas emissions excluding LULUCF (Million t CO₂ equivalent, excluding LULUCF)",TUR,"Türkiye",2021,575.3
+sdg_13_10, MTCO2E,"Net greenhouse gas emissions excluding LULUCF (Million t CO₂ equivalent, excluding LULUCF)",TUR,"Türkiye",2022,561.3
+sdg_13_10, MTCO2E,"Net greenhouse gas emissions excluding LULUCF (Million t CO₂ equivalent, excluding LULUCF)",TUR,"Türkiye",2023,555.2
+sdg_13_10, MTCO2E,"Net greenhouse gas emissions excluding LULUCF (Million t CO₂ equivalent, excluding LULUCF)",TUR,"Türkiye",2024,584.5
 EG.EGY.PRIM.PP.KD,"Energy intensity level of primary energy (MJ/$2021 PPP GDP)",TUR,"Türkiye",2000,3.25
 EG.EGY.PRIM.PP.KD,"Energy intensity level of primary energy (MJ/$2021 PPP GDP)",TUR,"Türkiye",2001,3.17
 EG.EGY.PRIM.PP.KD,"Energy intensity level of primary energy (MJ/$2021 PPP GDP)",TUR,"Türkiye",2002,3.15

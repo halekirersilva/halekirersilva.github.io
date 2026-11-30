@@ -1,7 +1,7 @@
 """Download the indicators shown on the Data page from the World Bank WDI API.
 
-Official source only: World Bank World Development Indicators (which compiles UNFCCC/EDGAR,
-IEA/IRENA/UN, ILO and national household-survey data). Values are stored exactly as published.
+Official sources only: Eurostat (greenhouse gas emissions of Türkiye from its national inventory submitted
+to the UNFCCC, compiled by TÜİK) and World Bank World Development Indicators (SDG 7, ILO and household-survey data). Values are stored exactly as published.
 
 Run from the site folder, then render:
     python3 data/update_indicators.py
@@ -9,7 +9,7 @@ Run from the site folder, then render:
 """
 import json
 import pathlib
-import urllib.request
+import subprocess
 from datetime import date
 
 AREAS = {"TUR": "Türkiye", "EUU": "European Union", "OED": "OECD members", "WLD": "World"}
@@ -28,17 +28,44 @@ INDICATORS = [
      "World Bank Poverty and Inequality Platform (pip.worldbank.org), from national household surveys, CC BY 4.0"),
 ]
 API = "https://api.worldbank.org/v2"
+EUROSTAT = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sdg_13_10"
+# Eurostat sdg_13_10 (DOI 10.2908/SDG_13_10): Türkiye only (no EU aggregate is published in this dataset).
+# Licence: Eurostat re-use policy (commercial and non-commercial re-use with source acknowledged; Türkiye is an EU
+# candidate country, so no non-commercial restriction applies); underlying EEA material is CC BY 4.0. Checked 2026-11-30.
+EUROSTAT_SERIES = [
+    # (unit code, short title, unit label)
+    ("T_HAB", "Greenhouse gas emissions per capita", "t CO₂ equivalent per person, excluding LULUCF"),
+    ("MTCO2E", "Total greenhouse gas emissions", "Million t CO₂ equivalent, excluding LULUCF"),
+]
 HERE = pathlib.Path(__file__).parent  # writes indicators.js (read by the page, works offline too) and indicators.csv (download)
 
 
 def get(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "academic-site-data-update"})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return json.load(r)
+    # curl uses the macOS system certificate store (python.org Python lacks some CA chains)
+    out = subprocess.run(["curl", "-sS", "--fail", "-m", "90", "-A", "academic-site-data-update", url],
+                         check=True, capture_output=True)
+    return json.loads(out.stdout)
+
+
+def eurostat_series(unit):
+    d = get(f"{EUROSTAT}?geo=TR&unit={unit}&src_crf=TOTX4_MEMO&lang=en")
+    years = {v: k for k, v in d["dimension"]["time"]["category"]["index"].items()}
+    return d.get("updated", "")[:10], sorted([int(years[int(i)]), v] for i, v in d["value"].items())
 
 
 def main():
     result = {"fetched": date.today().isoformat(), "areas": AREAS, "indicators": []}
+    for unit, title, label in EUROSTAT_SERIES:
+        updated, pts = eurostat_series(unit)
+        result["indicators"].append({
+            "code": f"sdg_13_10, {unit}", "title": title, "unit": label,
+            "name": f"Net greenhouse gas emissions excluding LULUCF ({label})",
+            "publisher": "Eurostat", "dataset": "Net greenhouse gas emissions (DOI 10.2908/SDG_13_10)",
+            "source": "national greenhouse gas inventory of Türkiye submitted to the UNFCCC, compiled by TÜİK; "
+                      "data collection by the European Environment Agency",
+            "wdi_updated": updated, "url": "https://doi.org/10.2908/SDG_13_10", "series": {"TUR": pts},
+        })
+        print(f"sdg_13_10 {unit}: TUR {pts[0][0]}–{pts[-1][0]}, latest {pts[-1][1]}")
     for code, title, unit, areas, source in INDICATORS:
         meta = get(f"{API}/indicator/{code}?format=json")[1][0]
         page = get(f"{API}/country/{';'.join(areas)}/indicator/{code}?format=json&per_page=2000&date=1990:2030")
@@ -53,6 +80,7 @@ def main():
             "title": title,
             "unit": unit,
             "name": meta["name"],
+            "publisher": "World Bank", "dataset": "World Development Indicators",
             "source": source,
             "wdi_updated": page[0].get("lastupdated"),
             "url": f"https://data.worldbank.org/indicator/{code}",
