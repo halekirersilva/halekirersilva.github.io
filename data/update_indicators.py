@@ -15,18 +15,17 @@ from datetime import date
 AREAS = {"TUR": "Türkiye", "EUU": "European Union", "OED": "OECD members", "WLD": "World"}
 INDICATORS = [
     # (WDI code, short title, unit label, areas, original source as credited by WDI)
-    ("EN.GHG.CO2.PC.CE.AR5", "CO₂ emissions per capita", "t CO₂e per person", list(AREAS),
-     "EDGAR Community GHG Database, Joint Research Centre, European Commission"),
-    ("EG.FEC.RNEW.ZS", "Renewable energy share", "% of total final energy consumption", list(AREAS),
-     "IEA Energy Statistics Data Browser"),
+    # Licence rule: only series whose licence explicitly allows reuse in charts (CC BY 4.0 or CC BY-NC).
+    # Excluded on purpose: EN.GHG.CO2.* (IEA-EDGAR CO2 is CC BY-NC-ND 4.0) and EG.FEC.RNEW.ZS (IEA data explorer,
+    # excluded from CC BY 4.0 by www.iea.org/terms). Checked 2026-11-30.
     ("EG.EGY.PRIM.PP.KD", "Energy intensity of the economy", "MJ per $2021 PPP of GDP", list(AREAS),
      "Tracking SDG 7: The Energy Progress Report (IEA, IRENA, UN, World Bank, WHO), CC BY-NC 3.0 IGO"),
     ("SL.TLF.CACT.FE.ZS", "Female labor force participation", "% of women ages 15+", list(AREAS),
-     "ILO Modelled Estimates (ILOSTAT)"),
+     "ILO modelled estimates database, ILOSTAT (ilostat.ilo.org/data), CC BY 4.0"),
     ("SI.POV.GINI", "Gini index", "0 = full equality, 100 = full inequality", ["TUR"],
-     "World Bank Poverty and Inequality Platform, from national household surveys"),
+     "World Bank Poverty and Inequality Platform (pip.worldbank.org), from national household surveys, CC BY 4.0"),
     ("SI.DST.10TH.10", "Income share of the richest 10%", "% of total income", ["TUR"],
-     "World Bank Poverty and Inequality Platform, from national household surveys"),
+     "World Bank Poverty and Inequality Platform (pip.worldbank.org), from national household surveys, CC BY 4.0"),
 ]
 API = "https://api.worldbank.org/v2"
 HERE = pathlib.Path(__file__).parent  # writes indicators.js (read by the page, works offline too) and indicators.csv (download)
