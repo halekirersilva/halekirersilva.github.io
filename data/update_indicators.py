@@ -12,22 +12,27 @@ import pathlib
 import subprocess
 from datetime import date
 
-AREAS = {"TUR": "Türkiye", "EUU": "European Union", "OED": "OECD members", "WLD": "World"}
+AREAS = {"TUR": "Türkiye", "EUU": "European Union", "OED": "OECD members", "WLD": "World",
+         "BRA": "Brazil", "MEX": "Mexico", "ARG": "Argentina (urban)"}
+WDI_AREAS = ["TUR", "EUU", "OED", "WLD"]
 INDICATORS = [
     # (WDI code, short title, unit label, areas, original source as credited by WDI)
     # Licence rule: only series whose licence explicitly allows reuse in charts (CC BY 4.0 or CC BY-NC).
     # Excluded on purpose: EN.GHG.CO2.* (IEA-EDGAR CO2 is CC BY-NC-ND 4.0) and EG.FEC.RNEW.ZS (IEA data explorer,
     # excluded from CC BY 4.0 by www.iea.org/terms). Checked 2026-11-30.
-    ("EG.EGY.PRIM.PP.KD", "Energy intensity of the economy", "MJ per $2021 PPP of GDP", list(AREAS),
+    ("EG.EGY.PRIM.PP.KD", "Energy intensity of the economy", "MJ per $2021 PPP of GDP", WDI_AREAS,
      "Tracking SDG 7: The Energy Progress Report (IEA, IRENA, UN, World Bank, WHO), CC BY-NC 3.0 IGO"),
-    ("SL.TLF.CACT.FE.ZS", "Female labor force participation", "% of women ages 15+", list(AREAS),
+    ("SL.TLF.CACT.FE.ZS", "Female labor force participation", "% of women ages 15+", WDI_AREAS,
      "ILO modelled estimates database, ILOSTAT (ilostat.ilo.org/data), CC BY 4.0"),
-    ("SI.POV.GINI", "Gini index", "0 = full equality, 100 = full inequality", ["TUR"],
-     "World Bank Poverty and Inequality Platform (pip.worldbank.org), from national household surveys, CC BY 4.0"),
-    ("SI.DST.10TH.10", "Income share of the richest 10%", "% of total income", ["TUR"],
-     "World Bank Poverty and Inequality Platform (pip.worldbank.org), from national household surveys, CC BY 4.0"),
 ]
 API = "https://api.worldbank.org/v2"
+PIP = "https://api.worldbank.org/pip/v1"
+# Inequality comes from the World Bank Poverty and Inequality Platform (PIP), CC BY 4.0, survey by survey.
+# Peers (objective rule): upper-middle-income G20 economies that measure inequality with income surveys:
+# Brazil, Mexico, Argentina. Türkiye's income survey (TÜİK SILC) starts in 2017; its consumption series
+# (TÜİK HBS) is shown separately because income- and consumption-based measures are not comparable.
+PEERS = ["TUR", "BRA", "MEX", "ARG"]
+PIP_CREDIT = "national household surveys compiled by the World Bank Poverty and Inequality Platform (pip.worldbank.org), CC BY 4.0"
 EUROSTAT = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sdg_13_10"
 # Eurostat sdg_13_10 (DOI 10.2908/SDG_13_10): Türkiye only (no EU aggregate is published in this dataset).
 # Licence: Eurostat re-use policy (commercial and non-commercial re-use with source acknowledged; Türkiye is an EU
@@ -53,6 +58,21 @@ def eurostat_series(unit):
     return d.get("updated", "")[:10], sorted([int(years[int(i)]), v] for i, v in d["value"].items())
 
 
+def pip_series():
+    """Gini and top-10% share per country and welfare type; third element = PIP survey-comparability group
+    (charts break the line where the group changes)."""
+    rel = get(f"{PIP}/versions?format=json")[0]["release_version"]
+    rows = get(f"{PIP}/pip?country={','.join(PEERS)}&year=all&fill_gaps=false&format=json")
+    out = {}
+    for r in sorted(rows, key=lambda r: r["reporting_year"]):
+        key = (r["welfare_type"], r["country_code"])
+        g = out.setdefault(key, {"gini": [], "top10": []})
+        grp = r.get("survey_comparability")
+        g["gini"].append([int(r["reporting_year"]), r["gini"] * 100, grp])
+        g["top10"].append([int(r["reporting_year"]), r["decile10"] * 100, grp])
+    return f"{rel[:4]}-{rel[4:6]}-{rel[6:]}", out
+
+
 def main():
     result = {"fetched": date.today().isoformat(), "areas": AREAS, "indicators": []}
     for unit, title, label in EUROSTAT_SERIES:
@@ -66,6 +86,28 @@ def main():
             "wdi_updated": updated, "url": "https://doi.org/10.2908/SDG_13_10", "series": {"TUR": pts},
         })
         print(f"sdg_13_10 {unit}: TUR {pts[0][0]}–{pts[-1][0]}, latest {pts[-1][1]}")
+    rel, pip = pip_series()
+    pip_common = {"publisher": "World Bank", "dataset": "Poverty and Inequality Platform", "wdi_updated": rel,
+                  "url": "https://pip.worldbank.org"}
+    for key, title, unit in [("gini", "Gini index, income-based", "0 = full equality, 100 = full inequality"),
+                             ("top10", "Income share of the richest 10%", "% of total income")]:
+        result["indicators"].append({
+            **pip_common, "code": f"PIP {key}, income surveys", "from": 2000, "title": title, "unit": unit, "name": title,
+            "source": PIP_CREDIT + ". Peers: upper-middle-income G20 economies with income surveys. "
+                      "Türkiye: TÜİK Income and Living Conditions Survey, from 2017. Argentina: urban population only. "
+                      "Breaks in a line mark changes in survey comparability",
+            "series": {c: pip[("income", c)][key] for c in PEERS if ("income", c) in pip},
+        })
+    result["indicators"].append({
+        **pip_common, "code": "PIP gini, consumption surveys", "title": "Gini index, consumption-based (Türkiye)",
+        "unit": "0 = full equality, 100 = full inequality",
+        "name": "Gini index, consumption-based",
+        "source": PIP_CREDIT + ". TÜİK Household Budget Survey; not comparable with the income-based Gini above. "
+                  "Breaks in the line mark changes in survey comparability",
+        "series": {"TUR": pip[("consumption", "TUR")]["gini"]},
+    })
+    for ind in result["indicators"][-3:]:
+        print(ind["title"] + ": " + ", ".join(f"{a} {s[0][0]}–{s[-1][0]}" for a, s in ind["series"].items()))
     for code, title, unit, areas, source in INDICATORS:
         meta = get(f"{API}/indicator/{code}?format=json")[1][0]
         page = get(f"{API}/country/{';'.join(areas)}/indicator/{code}?format=json&per_page=2000&date=1990:2030")
@@ -91,7 +133,7 @@ def main():
     rows = ["indicator_code,indicator,area_code,area,year,value"]
     for ind in result["indicators"]:
         for a, pts in ind["series"].items():
-            rows += [f'{ind["code"]},"{ind["name"]}",{a},"{AREAS[a]}",{y},{v}' for y, v in pts]
+            rows += [f'"{ind["code"]}","{ind["name"]}",{a},"{AREAS[a]}",{p[0]},{p[1]}' for p in pts]
     (HERE / "indicators.csv").write_text("\n".join(rows) + "\n")
     print("wrote indicators.js and indicators.csv in", HERE)
 

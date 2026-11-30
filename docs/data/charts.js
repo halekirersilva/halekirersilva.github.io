@@ -5,8 +5,9 @@
   const D = window.WDI_DATA;
   const root = document.getElementById("wdi-charts");
   if (!D || !root) return;
-  const ORDER = ["TUR", "EUU", "OED", "WLD"];
-  const STYLE = { TUR: "--d1", EUU: "--d2", OED: "--d3", WLD: "--dref" };
+  const ORDER = ["TUR", "EUU", "OED", "WLD", "BRA", "MEX", "ARG"];
+  // Colour follows the entity across the page: EU/OECD and the peer countries never share a hue.
+  const STYLE = { TUR: "--d1", EUU: "--d2", OED: "--d3", WLD: "--dref", BRA: "--p2", MEX: "--p3", ARG: "--dref" };
   const NS = "http://www.w3.org/2000/svg";
   const fmt = (v) => (Math.abs(v) >= 100 ? v.toFixed(0) : Math.abs(v) >= 10 ? v.toFixed(1) : v.toFixed(2));
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -26,7 +27,7 @@
     el.className = "wdi-card";
     el.innerHTML = `<h3>${esc(ind.title)}</h3><p class="wdi-unit">${esc(ind.unit)}</p>
       ${areas.length > 1 ? `<div class="wdi-legend">${areas.map((a) => `<span><i class="sw ${a === "WLD" ? "ref" : ""}" style="--c: var(${STYLE[a]})"></i>${esc(D.areas[a])}</span>`).join("")}</div>` : ""}
-      <div class="wdi-plot"></div>
+      <div class="wdi-plot"></div>${ind.from ? `<p class="wdi-src">Chart shows ${ind.from} onwards; the data table and CSV contain the full series.</p>` : ""}
       <p class="wdi-src">Source: ${esc(ind.publisher)}, <a href="${ind.url}">${esc(ind.dataset)}</a> (${esc(ind.code)}); original data: ${esc(ind.source)}. Latest year: ${Math.max(...latest)}. Last updated by ${esc(ind.publisher)}: ${esc(ind.wdi_updated)}.</p>
       <details class="wdi-table"><summary>Show data table</summary>${table(ind, areas)}</details>`;
     const plot = el.querySelector(".wdi-plot");
@@ -46,7 +47,8 @@
     const W = Math.max(280, box.clientWidth), H = Math.round(Math.min(340, Math.max(220, W * 0.52)));
     const single = areas.length === 1;
     const m = { t: 12, r: single ? 16 : 112, b: 28, l: 44 };
-    const all = areas.flatMap((a) => ind.series[a]);
+    const vis = (a) => ind.series[a].filter((p) => !ind.from || p[0] >= ind.from);
+    const all = areas.flatMap((a) => vis(a));
     const x0 = Math.min(...all.map((p) => p[0])), x1 = Math.max(...all.map((p) => p[0]));
     let y0 = Math.min(...all.map((p) => p[1])), y1 = Math.max(...all.map((p) => p[1]));
     const pad = (y1 - y0) * 0.08 || 1; y0 = Math.max(0, y0 - pad); y1 += pad;
@@ -63,12 +65,14 @@
     // World first so the colored series sit on top of the reference line
     const drawOrder = [...areas].sort((a, b) => (a === "WLD" ? -1 : b === "WLD" ? 1 : 0));
     for (const a of drawOrder) {
-      const pts = ind.series[a];
-      s += `<path class="ln ${a === "WLD" ? "ref" : ""}" style="--c: var(${STYLE[a]})" d="${pts.map((p, i) => `${i ? "L" : "M"}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join("")}"/>`;
+      const pts = vis(a);
+      // a new sub-path ("M") wherever the survey-comparability group (3rd element) changes
+      s += `<path class="ln ${a === "WLD" ? "ref" : ""}" style="--c: var(${STYLE[a]})" d="${pts.map((p, i) => `${i && p[2] === pts[i - 1][2] ? "L" : "M"}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join("")}"/>`;
+      if (!single) s += pts.filter((p, i) => (i === 0 || p[2] !== pts[i - 1][2]) && (i === pts.length - 1 || p[2] !== pts[i + 1][2])).map((p) => `<circle class="pt" style="--c: var(${STYLE[a]})" cx="${X(p[0])}" cy="${Y(p[1])}" r="4"/>`).join("");
       if (single) s += pts.map((p) => `<circle class="pt" style="--c: var(${STYLE[a]})" cx="${X(p[0])}" cy="${Y(p[1])}" r="4"/>`).join("");
     }
     if (!single) { // end labels, nudged apart so they never overlap
-      const labs = areas.map((a) => { const p = ind.series[a].at(-1); return { a, x: X(p[0]), y: Y(p[1]) }; }).sort((p, q) => p.y - q.y);
+      const labs = areas.map((a) => { const p = vis(a).at(-1); return { a, x: X(p[0]), y: Y(p[1]) }; }).sort((p, q) => p.y - q.y);
       for (let i = 1; i < labs.length; i++) if (labs[i].y - labs[i - 1].y < 14) labs[i].y = labs[i - 1].y + 14;
       s += labs.map((l) => `<text class="lb" x="${l.x + 6}" y="${l.y + 4}">${esc(D.areas[l.a])}</text>`).join("");
     }
@@ -81,7 +85,7 @@
     const show = (cx) => {
       const yr = years.reduce((b, y) => (Math.abs(X(y) - cx) < Math.abs(X(b) - cx) ? y : b), years[0]);
       xh.setAttribute("x1", X(yr)); xh.setAttribute("x2", X(yr)); xh.setAttribute("visibility", "visible");
-      const rows = areas.map((a) => [a, (ind.series[a].find((p) => p[0] === yr) || [])[1]]).filter((r) => r[1] != null);
+      const rows = areas.map((a) => [a, (vis(a).find((p) => p[0] === yr) || [])[1]]).filter((r) => r[1] != null);
       hv.innerHTML = rows.map(([a, v]) => `<circle class="dot" style="--c: var(${STYLE[a]})" cx="${X(yr)}" cy="${Y(v)}" r="4.5"/>`).join("");
       tip.innerHTML = `<b>${yr}</b>` + rows.map(([a, v]) => `<div><i class="sw ${a === "WLD" ? "ref" : ""}" style="--c: var(${STYLE[a]})"></i>${esc(D.areas[a])}: <b>${fmt(v)}</b></div>`).join("");
       tip.hidden = false;

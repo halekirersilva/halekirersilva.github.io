@@ -2,14 +2,14 @@
 title: "Data"
 ---
 
-Official statistics for Türkiye, with the European Union, OECD members and the world where comparable figures are published. Greenhouse gas emissions come from [Eurostat](https://doi.org/10.2908/SDG_13_10), based on Türkiye's national inventory submitted to the UNFCCC and compiled by TÜİK; the other indicators come from the World Bank's [World Development Indicators](https://databank.worldbank.org/source/world-development-indicators) (WDI). The original source and licence of each series are given under its chart. Values are shown as published, without adjustment or commentary. Hover over a chart to read the values, or open the data table below it.
+Official statistics for Türkiye, with comparison groups where comparable figures are published. Greenhouse gas emissions come from [Eurostat](https://doi.org/10.2908/SDG_13_10), based on Türkiye's national inventory submitted to the UNFCCC and compiled by TÜİK; the other indicators come from the World Bank's [World Development Indicators](https://databank.worldbank.org/source/world-development-indicators) (WDI). The original source and licence of each series are given under its chart. Values are shown as published, without adjustment or commentary. Hover over a chart to read the values, or open the data table below it.
 
-Data retrieved on <span id="wdi-fetched"></span>. [Download all series (CSV)](data/indicators.csv). The CSV file contains the values exactly as published; charts and tables round them for display only. No other changes have been made.
+Data retrieved on <span id="wdi-fetched"></span>. [Download all series (CSV)](data/indicators.csv). The CSV file contains the values as published, except that Poverty and Inequality Platform shares are converted from fractions to percent (×100); charts and tables round values for display only. No other changes have been made.
 
 ::: {#wdi-charts}
 :::
 
-<p class="wdi-src">Greenhouse gas and inequality series are shown for Türkiye only, because the publishers do not provide comparable EU, OECD or world aggregates in these datasets. Re-use: Eurostat data under the Eurostat re-use policy (source: Eurostat, DOI 10.2908/SDG_13_10, accessed on the retrieval date above); World Bank data under CC BY 4.0 unless the original source states otherwise.</p>
+<p class="wdi-src">Greenhouse gas series are shown for Türkiye only, because Eurostat does not publish an EU aggregate in this dataset. Inequality series compare Türkiye with Brazil, Mexico and Argentina, selected by a fixed rule: upper-middle-income G20 economies (World Bank classification) that measure inequality with income surveys. Re-use: Eurostat data under the Eurostat re-use policy (source: Eurostat, DOI 10.2908/SDG_13_10, accessed on the retrieval date above); World Bank data under CC BY 4.0 unless the original source states otherwise.</p>
 
 <script src="data/indicators.js"></script>
 <script src="data/charts.js"></script>
