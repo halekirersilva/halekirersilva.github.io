@@ -1,7 +1,7 @@
 """Download the indicators shown on the Data page from the World Bank WDI API.
 
 Official source only: World Bank World Development Indicators (which compiles UNFCCC/EDGAR,
-IEA/IRENA/UN, ILO and national household-survey data). No transformation beyond rounding.
+IEA/IRENA/UN, ILO and national household-survey data). Values are stored exactly as published.
 
 Run from the site folder, then render:
     python3 data/update_indicators.py
@@ -45,7 +45,7 @@ def main():
         series = {}
         for row in page[1]:
             if row["value"] is not None:
-                series.setdefault(row["countryiso3code"], []).append([int(row["date"]), round(row["value"], 2)])
+                series.setdefault(row["countryiso3code"], []).append([int(row["date"]), row["value"]])  # as published, unrounded
         for v in series.values():
             v.sort()
         result["indicators"].append({
