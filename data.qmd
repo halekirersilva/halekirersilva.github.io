@@ -1,6 +1,5 @@
 ---
 title: "Data"
-subtitle: "Official statistics on the topics of my research"
 ---
 
 Selected indicators for Türkiye, the European Union, OECD members and the world, from the World Bank's [World Development Indicators](https://databank.worldbank.org/source/world-development-indicators) (WDI). WDI compiles data from official sources; the original source of each series is given under its chart. Values are shown as published, without adjustment or commentary. Hover over a chart to read the values, or open the data table below it.
