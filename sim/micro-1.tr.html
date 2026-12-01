@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Hale Kırer Silva Lecuna">
+<title>Mikroiktisat I: Etkileşimli Dersler</title>
+<link rel="stylesheet" href="sim.css?v=20261201">
+</head>
+<body>
+<main id="app" aria-live="polite"><noscript>Bu etkileşimli dersler için JavaScript gereklidir.</noscript></main>
+<script src="engine.js?v=20261201"></script>
+<script src="lessons-a.tr.js?v=20261201"></script>
+<script src="lessons-b.tr.js?v=20261201"></script>
+<script>
+Sim.start({
+  lang: "tr",
+  code: "ECO2107", title: "Mikroiktisat I", term: "2026–27 Güz", back: "../tr/teaching/micro-1.html",
+  note: "Dersler izlenceyi izler. Örneklerdeki sayılar açıklama amaçlıdır.",
+  lessons: [
+    { week: "1", key: "marginal" }, { week: "2", key: "ppf" }, { week: "3–4", key: "sd" },
+    { week: "5", key: "controls" }, { week: "6", key: "tax" }, { week: "7", key: "extern" },
+    { week: "8–9", key: "elast" }, { week: "10", key: "health" }, { week: "11", key: "pv" },
+    { week: "12", key: "compadv" }, { week: "13", key: "tariff" }]
+});
+</script>
+</body>
+</html>

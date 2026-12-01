@@ -6,13 +6,47 @@
   const LIB = {};
   const isNum = (x) => typeof x === "number" && isFinite(x);
 
+  /* ---------- language (set by Sim.start({ lang })) ---------- */
+  let lang = "en";
+  const UI = {
+    en: {
+      steps: { concepts: "Concepts", example: "Worked example", explore: "Explore", derive: "Derivation", exercises: "Exercises", summary: "Summary" },
+      homeTitle: (t) => `${t}: Interactive Lessons`,
+      lede: "One lesson for each topic in the syllabus. Every lesson follows the same path: <b>concepts</b>, a <b>worked example</b>, an <b>interactive exploration</b>, a step-by-step <b>derivation</b>, <b>exercises</b> with feedback, and a <b>summary</b>. In class, use <b>Quick path</b> to go straight to the exploration.",
+      week: "Week", completed: "Completed", start: "Start", allLessons: "All lessons",
+      foot: (c) => `Original teaching material for ${c}.`, back: "Back to the course page",
+      mode: "Lesson mode", full: "Full lesson", quick: "Quick path", quickNote: "Exploration and summary only",
+      locked: "Finish the earlier steps first", prev: "← Previous", next: (t) => `Next: ${t} →`, nextLesson: "Next lesson →",
+      why: { derive: "Reveal every derivation step to continue.", exercises: "Finish every exercise to continue." },
+      nextStep: (a, b) => `Next step (${a}/${b})`, showAll: "Show all", tryThis: "Try this",
+      unlock: (n) => `Answer question ${n} first to unlock this one.`, answerTo: (n) => `Answer to question ${n}`,
+      yourAnswer: "your answer", check: "Check", correct: "Correct.", solution: "Solution:", notQuite: "Not quite.", tryAgain: "Try again.",
+      score: (a, b) => `${a} of ${b} answered correctly.`, lessonDone: " Lesson completed.",
+    },
+    tr: {
+      steps: { concepts: "Kavramlar", example: "Çözümlü örnek", explore: "Keşfet", derive: "Türetme", exercises: "Alıştırmalar", summary: "Özet" },
+      homeTitle: (t) => `${t}: Etkileşimli Dersler`,
+      lede: "İzlencedeki her konu için bir ders. Her ders aynı yolu izler: <b>kavramlar</b>, <b>çözümlü bir örnek</b>, <b>etkileşimli keşif</b>, adım adım <b>türetme</b>, geri bildirimli <b>alıştırmalar</b> ve <b>özet</b>. Derste doğrudan keşif bölümüne gitmek için <b>Hızlı yol</b>u kullanın.",
+      week: "Hafta", completed: "Tamamlandı", start: "Başla", allLessons: "Tüm dersler",
+      foot: (c) => `${c} için özgün ders materyali.`, back: "Ders sayfasına dön",
+      mode: "Ders modu", full: "Tam ders", quick: "Hızlı yol", quickNote: "Yalnızca keşif ve özet",
+      locked: "Önce önceki adımları tamamlayın", prev: "← Önceki", next: (t) => `Sonraki: ${t} →`, nextLesson: "Sonraki ders →",
+      why: { derive: "Devam etmek için türetmenin tüm adımlarını açın.", exercises: "Devam etmek için tüm alıştırmaları tamamlayın." },
+      nextStep: (a, b) => `Sonraki adım (${a}/${b})`, showAll: "Tümünü göster", tryThis: "Bunları deneyin",
+      unlock: (n) => `Bu soruyu açmak için önce ${n}. soruyu cevaplayın.`, answerTo: (n) => `${n}. sorunun cevabı`,
+      yourAnswer: "cevabınız", check: "Kontrol et", correct: "Doğru.", solution: "Çözüm:", notQuite: "Tam değil.", tryAgain: "Tekrar deneyin.",
+      score: (a, b) => `${b} sorudan ${a} tanesi doğru cevaplandı.`, lessonDone: " Ders tamamlandı.",
+    },
+  };
+  const ui = () => UI[lang];
+
   /* ---------- formatting ---------- */
   function fmt(x, d = 2) {
     if (!isNum(x)) return "–";
     const r = Math.round(x * 10 ** d) / 10 ** d;
-    return (Object.is(r, -0) ? 0 : r).toLocaleString("en-US", { maximumFractionDigits: d });
+    return (Object.is(r, -0) ? 0 : r).toLocaleString(lang === "tr" ? "tr-TR" : "en-US", { maximumFractionDigits: d });
   }
-  const pct = (x, d = 1) => (isNum(x) ? fmt(x * 100, d) + "%" : "–");
+  const pct = (x, d = 1) => (isNum(x) ? (lang === "tr" ? "%" + fmt(x * 100, d) : fmt(x * 100, d) + "%") : "–");
   const tl = (x, d = 2) => (isNum(x) ? fmt(x, d) + " TL" : "–");
 
   /* ---------- plotting ---------- */
@@ -82,7 +116,8 @@
   function argmin(f, a, b, n = 2000) { let bx = a, bv = Infinity; for (let i = 0; i <= n; i++) { const x = a + ((b - a) * i) / n, v = f(x); if (v < bv) { bv = v; bx = x; } } return bx; }
 
   /* ---------- engine state ---------- */
-  const STEPS = [["concepts", "Concepts"], ["example", "Worked example"], ["explore", "Explore"], ["derive", "Derivation"], ["exercises", "Exercises"], ["summary", "Summary"]];
+  const STEP_KEYS = ["concepts", "example", "explore", "derive", "exercises", "summary"];
+  let STEPS = STEP_KEYS.map((k) => [k, UI.en.steps[k]]);
   const QUICK = ["explore", "summary"];
   let C, app, store;
   const S = {}; // per-lesson runtime state
@@ -109,15 +144,15 @@
   /* ---------- home ---------- */
   function home() {
     const done = new Set(store.get("done", []));
-    let h = `<header class="top"><p class="kick">${esc(C.term)} · ${esc(C.code)}</p><h1>${esc(C.title)}: Interactive Lessons</h1>
-      <p class="lede">One lesson for each topic in the syllabus. Every lesson follows the same path: <b>concepts</b>, a <b>worked example</b>, an <b>interactive exploration</b>, a step-by-step <b>derivation</b>, <b>exercises</b> with feedback, and a <b>summary</b>. In class, use <b>Quick path</b> to go straight to the exploration.</p>
+    let h = `<header class="top"><p class="kick">${esc(C.term)} · ${esc(C.code)}</p><h1>${esc(ui().homeTitle(C.title))}</h1>
+      <p class="lede">${ui().lede}</p>
       <p class="muted small">${C.note || ""}</p></header><ol class="lessons">`;
     C.lessons.forEach((e, k) => {
       const L = LIB[e.key], i = k + 1;
-      h += `<li><a href="#/lesson/${i}"><span class="wk">Week ${esc(e.week)}</span><span class="tt">${esc(L.title)}<small>${esc(L.blurb)}</small></span><span class="st ${done.has(e.key) ? "ok" : ""}">${done.has(e.key) ? "Completed" : "Start"}</span></a></li>`;
+      h += `<li><a href="#/lesson/${i}"><span class="wk">${ui().week} ${esc(e.week)}</span><span class="tt">${esc(L.title)}<small>${esc(L.blurb)}</small></span><span class="st ${done.has(e.key) ? "ok" : ""}">${done.has(e.key) ? ui().completed : ui().start}</span></a></li>`;
     });
-    app.innerHTML = h + `</ol><footer class="foot">© ${new Date().getFullYear()} Hale Kırer Silva Lecuna · Original teaching material for ${esc(C.code)}. <a href="${C.back}">Back to the course page</a></footer>`;
-    document.title = `${C.title}: Interactive Lessons`;
+    app.innerHTML = h + `</ol><footer class="foot">© ${new Date().getFullYear()} Hale Kırer Silva Lecuna · ${esc(ui().foot(C.code))} <a href="${C.back}">${ui().back}</a></footer>`;
+    document.title = ui().homeTitle(C.title);
   }
 
   /* ---------- lesson ---------- */
@@ -129,7 +164,6 @@
     if (k === "exercises") return L.exercises.every((q, i) => exResolved(L, s, i));
     return !!(s.seen && s.seen[k]);
   }
-  const WHY = { derive: "Reveal every derivation step to continue.", exercises: "Finish every exercise to continue." };
   function lesson(i) {
     const L = lessonAt(i);
     if (!L) return home();
@@ -143,17 +177,17 @@
     s.onDone = () => lesson(i);
     const open = (j) => steps.slice(0, j).every(([k]) => finished(L, s, k));
     const curDone = finished(L, s, cur);
-    app.innerHTML = `<nav class="crumb"><a href="#/">All lessons</a> · Week ${esc(L.week)}</nav>
+    app.innerHTML = `<nav class="crumb"><a href="#/">${ui().allLessons}</a> · ${ui().week} ${esc(L.week)}</nav>
       <h1 class="lt">${i}. ${esc(L.title)}</h1>
-      <div class="bar"><div class="seg" role="group" aria-label="Lesson mode">
-        <button data-mode="full" aria-pressed="${!quick}">Full lesson</button><button data-mode="quick" aria-pressed="${quick}">Quick path</button></div>
-        <span class="muted small">${quick ? "Exploration and summary only" : esc(L.minutes || "")}</span></div>
-      <ol class="steps">${steps.map(([k, t], j) => `<li><button data-step="${STEPS.findIndex(([kk]) => kk === k)}" aria-current="${j === pos}" ${open(j) ? "" : `disabled title="Finish the earlier steps first"`}>${j + 1}. ${t}</button></li>`).join("")}</ol>
+      <div class="bar"><div class="seg" role="group" aria-label="${ui().mode}">
+        <button data-mode="full" aria-pressed="${!quick}">${ui().full}</button><button data-mode="quick" aria-pressed="${quick}">${ui().quick}</button></div>
+        <span class="muted small">${quick ? ui().quickNote : esc(L.minutes || "")}</span></div>
+      <ol class="steps">${steps.map(([k, t], j) => `<li><button data-step="${STEPS.findIndex(([kk]) => kk === k)}" aria-current="${j === pos}" ${open(j) ? "" : `disabled title="${ui().locked}"`}>${j + 1}. ${t}</button></li>`).join("")}</ol>
       <section id="body" class="body" tabindex="-1"></section>
       <div class="nav">
-        <button class="btn" data-go="${pos > 0 ? "prev" : ""}" ${pos > 0 ? "" : "disabled"}>← Previous</button>
-        ${pos < steps.length - 1 ? `<button class="btn primary" data-go="next" ${curDone ? "" : "disabled"}>Next: ${steps[pos + 1][1]} →</button>` : (i < n ? `<a class="btn primary" href="#/lesson/${i + 1}">Next lesson →</a>` : `<a class="btn primary" href="#/">All lessons</a>`)}
-      </div>${curDone || pos === steps.length - 1 ? "" : `<p class="muted small lock-note">${WHY[cur] || ""}</p>`}`;
+        <button class="btn" data-go="${pos > 0 ? "prev" : ""}" ${pos > 0 ? "" : "disabled"}>${ui().prev}</button>
+        ${pos < steps.length - 1 ? `<button class="btn primary" data-go="next" ${curDone ? "" : "disabled"}>${ui().next(steps[pos + 1][1])}</button>` : (i < n ? `<a class="btn primary" href="#/lesson/${i + 1}">${ui().nextLesson}</a>` : `<a class="btn primary" href="#/">${ui().allLessons}</a>`)}
+      </div>${curDone || pos === steps.length - 1 ? "" : `<p class="muted small lock-note">${ui().why[cur] || ""}</p>`}`;
     document.title = `${L.title} · ${C.code}`;
     app.querySelectorAll("[data-mode]").forEach((b) => (b.onclick = () => { store.set("mode", b.dataset.mode); lesson(i); }));
     app.querySelectorAll("[data-step]").forEach((b) => (b.onclick = () => { s.step = +b.dataset.step; lesson(i); }));
@@ -172,7 +206,7 @@
     if (k === "derive") {
       const d = L.derive, n = Math.min(s.rev, d.length);
       el.innerHTML = `<div class="prose"><ol class="rev">${d.slice(0, n).map((x) => `<li>${x}</li>`).join("")}</ol>
-        ${n < d.length ? `<div class="row"><button class="btn primary" data-rev>Next step (${n + 1}/${d.length})</button><button class="btn" data-all>Show all</button></div>` : ""}</div>`;
+        ${n < d.length ? `<div class="row"><button class="btn primary" data-rev>${ui().nextStep(n + 1, d.length)}</button><button class="btn" data-all>${ui().showAll}</button></div>` : ""}</div>`;
       const b = el.querySelector("[data-rev]"), a = el.querySelector("[data-all]");
       const step = () => (s.rev >= d.length ? s.onDone() : renderStep(L, s, el));
       if (b) b.onclick = () => { s.rev++; step(); };
@@ -197,7 +231,7 @@
         <div class="ctls" id="ctls"></div>
         ${E.actions ? `<div class="row">${E.actions.map((a, j) => `<button class="btn" data-act="${j}">${a.label}</button>`).join("")}</div>` : ""}
         <div class="read" id="read" aria-live="polite"></div></aside></div>
-      ${E.tasks ? `<div class="prose tasks"><h3>Try this</h3><ol>${E.tasks.map((t) => `<li>${t}</li>`).join("")}</ol></div>` : ""}`;
+      ${E.tasks ? `<div class="prose tasks"><h3>${ui().tryThis}</h3><ol>${E.tasks.map((t) => `<li>${t}</li>`).join("")}</ol></div>` : ""}`;
     const ctls = el.querySelector("#ctls");
     const drawCtls = () => {
       ctls.innerHTML = (E.params || []).filter(visible).map((p) => control(p, s)).join("");
@@ -215,19 +249,25 @@
     drawCtls(); draw();
   }
 
-  function parseNum(t) { const v = parseFloat(String(t).replace(/\s/g, "").replace(",", ".").replace(/[^0-9.\-eE]/g, "")); return isNum(v) ? v : NaN; }
+  function parseNum(t) {
+    let x = String(t).replace(/\s/g, "");
+    // Turkish input: "1.250,5" or "1.250" (dot = thousands) and "12,5" (comma = decimals)
+    if (lang === "tr" && (/,/.test(x) || /^-?\d{1,3}(\.\d{3})+$/.test(x))) x = x.replace(/\./g, "");
+    const v = parseFloat(x.replace(",", ".").replace(/[^0-9.\-eE]/g, ""));
+    return isNum(v) ? v : NaN;
+  }
   function exercises(L, s, el) {
     const Q = L.exercises, A = s.ans;
     // Questions unlock one at a time: the next opens once this one is correct or its solution has been shown.
     const resolved = (i) => { const a = A[i]; return !!a && (a.ok || (a.tried && a.n >= 2)); };
     let open = 0; while (open < Q.length - 1 && resolved(open)) open++;
     el.innerHTML = `<div class="prose">${Q.map((q, i) => {
-      if (i > open) return `<div class="q locked" aria-disabled="true"><p class="qt"><b>${i + 1}.</b> <span class="muted">Answer question ${open + 1} first to unlock this one.</span></p></div>`;
+      if (i > open) return `<div class="q locked" aria-disabled="true"><p class="qt"><b>${i + 1}.</b> <span class="muted">${ui().unlock(open + 1)}</span></p></div>`;
       const a = A[i] || {};
       const body = q.type === "num"
-        ? `<div class="row"><input class="num" inputmode="decimal" data-i="${i}" value="${a.raw != null ? esc(a.raw) : ""}" aria-label="Answer to question ${i + 1}" placeholder="your answer">${q.unit ? `<span>${q.unit}</span>` : ""}<button class="btn" data-chk="${i}">Check</button></div>`
+        ? `<div class="row"><input class="num" inputmode="decimal" data-i="${i}" value="${a.raw != null ? esc(a.raw) : ""}" aria-label="${ui().answerTo(i + 1)}" placeholder="${ui().yourAnswer}">${q.unit ? `<span>${q.unit}</span>` : ""}<button class="btn" data-chk="${i}">${ui().check}</button></div>`
         : `<div class="opts">${q.o.map((o, j) => `<button class="opt ${a.tried && a.v === j ? (a.ok ? "right" : "wrong") : ""}" data-q="${i}" data-o="${j}">${o}</button>`).join("")}</div>`;
-      const fb = !a.tried ? "" : a.ok ? `<p class="fb ok"><b>Correct.</b> ${q.e}</p>` : a.n >= 2 ? `<p class="fb no"><b>Solution:</b> ${q.e}</p>` : `<p class="fb no">Not quite. ${q.h || "Try again."}</p>`;
+      const fb = !a.tried ? "" : a.ok ? `<p class="fb ok"><b>${ui().correct}</b> ${q.e}</p>` : a.n >= 2 ? `<p class="fb no"><b>${ui().solution}</b> ${q.e}</p>` : `<p class="fb no">${ui().notQuite} ${q.h || ui().tryAgain}</p>`;
       return `<div class="q"><p class="qt"><b>${i + 1}.</b> ${q.q}</p>${body}${fb}</div>`;
     }).join("")}
     <p class="muted small" id="qs"></p></div>`;
@@ -249,7 +289,7 @@
       mark(i, Math.abs(v - q.a) <= tol, v);
     }));
     const ok = Q.filter((q, i) => A[i] && A[i].ok).length;
-    el.querySelector("#qs").textContent = `${ok} of ${Q.length} answered correctly.` + (ok === Q.length ? " Lesson completed." : "");
+    el.querySelector("#qs").textContent = ui().score(ok, Q.length) + (ok === Q.length ? ui().lessonDone : "");
     function done() { if (Q.every((q, i) => A[i] && A[i].ok)) { const d = new Set(store.get("done", [])); d.add(L.key); store.set("done", [...d]); } }
   }
 
@@ -261,6 +301,8 @@
   }
   function start(course) {
     C = course; app = document.getElementById("app"); store = storeFor("hksl-sim:" + C.code);
+    lang = UI[C.lang] ? C.lang : "en";
+    STEPS = STEP_KEYS.map((k) => [k, UI[lang].steps[k]]);
     C.lessons.forEach((e) => { if (!LIB[e.key]) throw new Error("Missing lesson: " + e.key); LIB[e.key].key = e.key; });
     window.addEventListener("hashchange", () => { route(); window.scrollTo(0, 0); });
     route();

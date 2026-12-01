@@ -24,7 +24,7 @@ El yazısı ders notları, çalışma soruları, izlence ve [etkileşimli dersle
 ### [Mikroiktisat I (Microeconomics I)](teaching/micro-1.qmd)
 [ECO2107]{.code}<br>
 Marjinal analiz, arz ve talep, etkinlik ve vergiler, dışsallıklar, esneklik, sağlık ekonomisi, firmalar ve uluslararası ticaret.
-El yazısı ders notları, çalışma soruları, izlence ve [etkileşimli dersler](../sim/micro-1.html).
+El yazısı ders notları, çalışma soruları, izlence ve [etkileşimli dersler](../sim/micro-1.tr.html).
 :::
 
 ::: {.course-card .c-metrics}
