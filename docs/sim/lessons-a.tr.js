@@ -197,11 +197,11 @@
   }
   Sim.add("controls", {
     title: "Etkinlik ve fiyat denetimleri",
-    blurb: "Tüketici ve üretici rantı, tavan fiyat, taban fiyat ve hasıla kaybı.",
+    blurb: "Tüketici ve üretici rantı, tavan fiyat, taban fiyat ve toplumsal refah kaybı.",
     minutes: "Tam ders: yaklaşık 30 dakika",
     concepts: `
-      <p><b>Tüketici rantı (CS)</b>, alıcıların ödemeye razı oldukları tutar ile fiilen ödedikleri tutar arasındaki farktır: talep eğrisinin altında, fiyatın üzerinde kalan alan. <b>Üretici rantı (PS)</b>, fiyat ile satıcıların marjinal maliyeti arasındaki farktır: arz eğrisinin üzerinde, fiyatın altında kalan alan.</p>
-      <p>Rekabetçi bir piyasa <b>toplam rantı</b> (CS + PS) en yüksek düzeye çıkarır: <b>iktisadi açıdan etkindir</b>. Miktarı dengeden uzaklaştıran her politika bir <b>hasıla kaybı (DWL)</b> yaratır.</p>
+      <p><b>Tüketici rantı (tüketici artığı, CS)</b>, alıcıların ödemeye razı oldukları tutar ile fiilen ödedikleri tutar arasındaki farktır: talep eğrisinin altında, fiyatın üzerinde kalan alan. <b>Üretici rantı (üretici artığı, PS)</b>, fiyat ile satıcıların marjinal maliyeti arasındaki farktır: arz eğrisinin üzerinde, fiyatın altında kalan alan.</p>
+      <p>Rekabetçi bir piyasa <b>toplam rantı</b> (CS + PS) en yüksek düzeye çıkarır: <b>iktisadi açıdan etkindir</b>. Miktarı dengeden uzaklaştıran her politika bir <b>toplumsal refah kaybı (dara kaybı, DWL)</b> yaratır.</p>
       <ul><li><b>Tavan fiyat:</b> yasal en yüksek fiyat. Yalnızca dengenin <i>altında</i> belirlenirse bağlayıcıdır ve kıtlığa yol açar. Örnek: kira artışlarına getirilen sınırlar.</li>
       <li><b>Taban fiyat:</b> yasal en düşük fiyat. Yalnızca dengenin <i>üzerinde</i> belirlenirse bağlayıcıdır ve arz fazlasına yol açar. Örnek: asgari ücret, tarımsal destekleme fiyatları.</li></ul>`,
     example: `
@@ -227,8 +227,8 @@
         const qd = 120 - 4 * s.pc, qs = -30 + 6 * s.pc;
         const binding = pc !== 15;
         return {
-          svg: p.svg("Tüketici rantı, üretici rantı ve hasıla kaybı", [["k1", "Talep"], ["k2", "Arz"]]),
-          read: tbl([row("El değiştiren miktar", fmt(q, 1)), row("Tüketici rantı", fmt(w.cs, 1)), row("Üretici rantı", fmt(w.ps, 1)), row("Toplam rant", fmt(w.cs + w.ps, 1)), row("Hasıla kaybı", fmt(w.dwl, 1)),
+          svg: p.svg("Tüketici rantı, üretici rantı ve toplumsal refah kaybı", [["k1", "Talep"], ["k2", "Arz"]]),
+          read: tbl([row("El değiştiren miktar", fmt(q, 1)), row("Tüketici rantı", fmt(w.cs, 1)), row("Üretici rantı", fmt(w.ps, 1)), row("Toplam rant", fmt(w.cs + w.ps, 1)), row("Toplumsal refah kaybı", fmt(w.dwl, 1)),
             binding ? row(s.m === "ceil" ? "Kıtlık" : "Arz fazlası", fmt(Math.abs(qd - qs), 1)) : ""]) +
             `<p class="note"><span class="sw1" style="background:var(--a1)"></span>CS <span class="sw1" style="background:var(--a2)"></span>PS <span class="sw1" style="background:var(--a3)"></span>DWL. ${s.m !== "none" && !binding ? "Bu denetim <b>bağlayıcı değil</b>: piyasa fiyatı zaten izin verilen taraftadır." : ""}${s.m === "ceil" && binding ? " CS, kıt birimlerin onlara en çok değer veren alıcılara gittiğini varsayar; kuyruklar veya karaborsa varsa kayıp daha büyüktür." : ""}</p>`,
         };
@@ -243,24 +243,24 @@
       "DWL = (en yüksek toplam rant) − (CS + PS) = 750 − CS − PS. Geometrik olarak, Q'dan 60'a kadar talep ile arz arasındaki üçgendir.",
     ],
     exercises: [
-      { type: "num", q: "12 TL'lik tavan fiyatta hasıla kaybı nedir?", a: 67.5, e: "Q = 42; alıcılar 42. birime 19,5 TL değer biçer; DWL = ½ × (19,5 − 12) × (60 − 42) = 67,5." },
+      { type: "num", q: "12 TL'lik tavan fiyatta toplumsal refah kaybı nedir?", a: 67.5, e: "Q = 42; alıcılar 42. birime 19,5 TL değer biçer; DWL = ½ × (19,5 − 12) × (60 − 42) = 67,5." },
       { type: "num", q: "18 TL'lik taban fiyatta kaç birim el değiştirir?", a: 48, e: "18 TL'de alıcılar 120 − 72 = 48 birim ister; satıcılar 78 birim sunar, bu yüzden yalnızca 48 birim satılır." },
-      { type: "num", q: "18 TL'lik taban fiyatta hasıla kaybı nedir?", a: 30, e: "Q = 48'de arz fiyatı 5 + 8 = 13'tür; DWL = ½ × (18 − 13) × (60 − 48) = 30." },
+      { type: "num", q: "18 TL'lik taban fiyatta toplumsal refah kaybı nedir?", a: 30, e: "Q = 48'de arz fiyatı 5 + 8 = 13'tür; DWL = ½ × (18 − 13) × (60 − 48) = 30." },
       { type: "mc", q: "Bir tavan fiyat yalnızca şu durumda bağlayıcıdır: fiyat…", o: ["denge fiyatının üzerinde belirlenirse", "denge fiyatının altında belirlenirse", "denge fiyatına eşit belirlenirse", "en yüksek ödeme isteğinin üzerinde belirlenirse"], a: 1, e: "Dengenin üzerindeki bir tavan fiyat, piyasanın dengeye ulaşmasını engellemez." },
     ],
-    summary: ["CS: talebin altında ve fiyatın üzerindeki alan; PS: arzın üzerinde ve fiyatın altındaki alan.", "Rekabetçi denge toplam rantı en yüksek düzeye çıkarır.", "Bağlayıcı tavan fiyatlar (P*'ın altında) kıtlığa, bağlayıcı taban fiyatlar (P*'ın üzerinde) arz fazlasına yol açar.", "İkisi de hasıla kaybı yaratır: karşılıklı yarar sağlayan alışverişler artık gerçekleşmez."],
+    summary: ["CS: talebin altında ve fiyatın üzerindeki alan; PS: arzın üzerinde ve fiyatın altındaki alan.", "Rekabetçi denge toplam rantı en yüksek düzeye çıkarır.", "Bağlayıcı tavan fiyatlar (P*'ın altında) kıtlığa, bağlayıcı taban fiyatlar (P*'ın üzerinde) arz fazlasına yol açar.", "İkisi de toplumsal refah kaybı yaratır: karşılıklı yarar sağlayan alışverişler artık gerçekleşmez."],
   });
 
   /* ================= Vergiler ================= */
   Sim.add("tax", {
     title: "Vergiler: aslında kim öder?",
-    blurb: "Birim vergide vergi yükü, vergi geliri ve hasıla kaybı.",
+    blurb: "Birim vergide vergi yükü, vergi geliri ve toplumsal refah kaybı.",
     minutes: "Tam ders: yaklaşık 30 dakika",
     concepts: `
       <p><b>Birim vergi</b> (örneğin litre başına <i>t</i> TL'lik bir özel tüketim vergisi), alıcıların ödediği fiyat (P<sub>b</sub>) ile satıcıların elinde kalan fiyat (P<sub>s</sub>) arasına bir takoz koyar: P<sub>b</sub> − P<sub>s</sub> = t.</p>
       <ul><li><b>Vergi yükü</b>, vergi yükünün fiilî paylaşımıdır. Vergiyi yasal olarak kimin ödediğine <b>bağlı değildir</b>.</li>
       <li>Piyasanın <b>daha az esnek</b> (tepki verme imkânı daha az olan) tarafı yükün <b>daha büyük</b> kısmını taşır.</li>
-      <li>Vergi el değiştiren miktarı azaltır ve bir <b>hasıla kaybı</b> (aşırı yük) yaratır: toplanan gelirin ötesinde kaybedilen rant.</li></ul>`,
+      <li>Vergi el değiştiren miktarı azaltır ve bir <b>toplumsal refah kaybı</b> (aşırı yük) yaratır: toplanan gelirin ötesinde kaybedilen rant.</li></ul>`,
     example: `
       <p>Piyasa: Q<sub>d</sub> = 120 − 4P, Q<sub>s</sub> = −30 + 6P (P* = 15, Q* = 60). Devlet satıcılara birim başına <b>t = 5 TL</b> vergi koyuyor.</p>
       <p>Satıcılar P<sub>s</sub> = P<sub>b</sub> − 5 alır; dolayısıyla 120 − 4P<sub>b</sub> = −30 + 6(P<sub>b</sub> − 5) ⟹ 10P<sub>b</sub> = 180 ⟹ <b>P<sub>b</sub> = 18</b>, <b>P<sub>s</sub> = 13</b>, <b>Q = 48</b>.</p>
@@ -284,11 +284,11 @@
         const share = s.d / (s.b + s.d);
         return {
           svg: p.svg("Birim vergi", [["k1", "Talep"], ["k2", "Arz"], ["k2d", "Arz + vergi"]]),
-          read: tbl([row("Alıcıların ödediği fiyat", tl(Pb)), row("Satıcıların elinde kalan fiyat", tl(Psl)), row("Miktar", fmt(Q, 1)), row("Vergi geliri", fmt(s.t * Q, 1)), row("Hasıla kaybı", fmt(0.5 * s.t * (60 - Q), 1)), row("Verginin alıcılara düşen payı", pct(share)), row("Satıcıların payı", pct(1 - share))]) +
+          read: tbl([row("Alıcıların ödediği fiyat", tl(Pb)), row("Satıcıların elinde kalan fiyat", tl(Psl)), row("Miktar", fmt(Q, 1)), row("Vergi geliri", fmt(s.t * Q, 1)), row("Toplumsal refah kaybı", fmt(0.5 * s.t * (60 - Q), 1)), row("Verginin alıcılara düşen payı", pct(share)), row("Satıcıların payı", pct(1 - share))]) +
             `<p class="note"><span class="sw1" style="background:var(--a4)"></span>gelir <span class="sw1" style="background:var(--a3)"></span>DWL. Daha küçük bir eğim katsayısı, piyasanın <b>daha az duyarlı</b> (daha inelastik) tarafı demektir.</p>`,
         };
       },
-      tasks: ["Talebin duyarlılığını 1 yapın (akaryakıt ya da sigara gibi çok inelastik talep). Verginin büyük kısmını kim taşıyor?", "Şimdi bunun yerine arzın duyarlılığını 1 yapın. Ne değişiyor?", "Vergiyi 4 TL'den 8 TL'ye iki katına çıkarın. Gelir iki katına çıkıyor mu? Hasıla kaybına ne oluyor?"],
+      tasks: ["Talebin duyarlılığını 1 yapın (akaryakıt ya da sigara gibi çok inelastik talep). Verginin büyük kısmını kim taşıyor?", "Şimdi bunun yerine arzın duyarlılığını 1 yapın. Ne değişiyor?", "Vergiyi 4 TL'den 8 TL'ye iki katına çıkarın. Gelir iki katına çıkıyor mu? Toplumsal refah kaybına ne oluyor?"],
     },
     derive: [
       "Talebi ve arzı vergisiz denge etrafında yazın: Q<sub>d</sub> = 60 + b(15 − P<sub>b</sub>), Q<sub>s</sub> = 60 + d(P<sub>s</sub> − 15); P<sub>b</sub> = P<sub>s</sub> + t.",
@@ -300,10 +300,10 @@
     exercises: [
       { type: "num", q: "Örnek piyasada (b = 4, d = 6) 5 TL'lik bir vergi konuluyor. Alıcılar hangi fiyatı öder?", a: 18, unit: "TL", e: "P<sub>b</sub> = 15 + 5 × 6/10 = 18." },
       { type: "num", q: "b = 2, d = 8 ve t = 5 iken alıcılar hangi fiyatı öder?", a: 19, unit: "TL", e: "P<sub>b</sub> = 15 + 5 × 8/10 = 19: talep daha az duyarlı olduğu için yükün %80'ini alıcılar taşır." },
-      { type: "num", q: "b = 4, d = 6 iken 10 TL'lik bir verginin hasıla kaybı nedir?", a: 120, e: "DWL = ½ × 10² × 24/10 = 120 (5 TL'lik verginin hasıla kaybının dört katı)." },
+      { type: "num", q: "b = 4, d = 6 iken 10 TL'lik bir verginin toplumsal refah kaybı nedir?", a: 120, e: "DWL = ½ × 10² × 24/10 = 120 (5 TL'lik verginin toplumsal refah kaybının dört katı)." },
       { type: "mc", q: "Vergi yükü çoğunlukla … düşer.", o: ["vergiyi yasal olarak ödeyene", "piyasanın daha esnek tarafına", "piyasanın daha az esnek tarafına", "her zaman alıcılara"], a: 2, e: "Miktarını kolayca değiştiremeyen taraf vergiden kaçamaz." },
     ],
-    summary: ["Vergi bir takoz yaratır: P<sub>b</sub> − P<sub>s</sub> = t ve el değiştiren miktar azalır.", "Vergi yükü, çeki kimin yazdığına değil esnekliklere bağlıdır.", "Daha az esnek taraf yükün daha büyük kısmını taşır.", "Hasıla kaybı verginin karesiyle artar."],
+    summary: ["Vergi bir takoz yaratır: P<sub>b</sub> − P<sub>s</sub> = t ve el değiştiren miktar azalır.", "Vergi yükü, çeki kimin yazdığına değil esnekliklere bağlıdır.", "Daha az esnek taraf yükün daha büyük kısmını taşır.", "Toplumsal refah kaybı verginin karesiyle artar."],
   });
 
   /* ================= Dışsallıklar ================= */
@@ -321,7 +321,7 @@
       <p>Çimento piyasası: talep (marjinal fayda) P = 100 − Q; özel marjinal maliyet P = 20 + Q. Her birim <b>20 TL</b>'lik kirlilik zararına yol açıyor.</p>
       <ul><li>Piyasa sonucu: 100 − Q = 20 + Q ⟹ <b>Q<sub>m</sub> = 40</b>, P = 60.</li>
       <li>Etkin sonuç: 100 − Q = 20 + Q + 20 ⟹ <b>Q* = 30</b>, P = 70.</li>
-      <li>Piyasa sonucunun hasıla kaybı = ½ × 20 × (40 − 30) = <b>100</b>.</li>
+      <li>Piyasa sonucunun toplumsal refah kaybı = ½ × 20 × (40 − 30) = <b>100</b>.</li>
       <li><b>Birim başına 20 TL</b>'lik bir Pigou vergisi özel maliyeti MSC'ye kadar yükseltir ve piyasayı Q* = 30'a taşır.</li></ul>`,
     explore: {
       params: [
@@ -346,11 +346,11 @@
         if (s.t > 0) p.vline(qPol, "k4", "politikayla");
         return {
           svg: p.svg(neg ? "Negatif dışsallık" : "Pozitif dışsallık", neg ? [["k1", "Talep (MB)"], ["k2", "MPC"], ["k3", "MSC"]] : [["k1", "MPB (talep)"], ["k3", "MSB"], ["k2", "Arz (MC)"]]),
-          read: tbl([row("Piyasa miktarı (politikasız)", "40"), row("Etkin miktar", fmt(qOpt, 1)), row("Politikayla miktar", fmt(qPol, 1)), row("Kalan hasıla kaybı", fmt(loss, 1)), row(neg ? "Optimal Pigou vergisi" : "Optimal sübvansiyon", s.e + " TL")]) +
+          read: tbl([row("Piyasa miktarı (politikasız)", "40"), row("Etkin miktar", fmt(qOpt, 1)), row("Politikayla miktar", fmt(qPol, 1)), row("Kalan toplumsal refah kaybı", fmt(loss, 1)), row(neg ? "Optimal Pigou vergisi" : "Optimal sübvansiyon", s.e + " TL")]) +
             `<p class="note">${Math.abs(s.t - s.e) < 1e-9 ? "Politika dışsal etkiye eşit: piyasa artık etkin miktara ulaşıyor." : s.t < s.e ? (neg ? "Vergi çok düşük: üretim hâlâ fazla." : "Sübvansiyon çok düşük: üretim hâlâ az.") : neg ? "Vergi çok yüksek: üretim artık etkin düzeyin altına düşüyor." : "Sübvansiyon çok yüksek: üretim artık etkin düzeyi aşıyor."}</p>`,
         };
       },
-      tasks: ["Vergisiz başlayın. Hasıla kaybı ne kadar? Sonra vergiyi kayıp ortadan kalkana kadar yükseltin. Hangi vergi gerekti?", "Vergiyi dışsal maliyetin üzerine çıkarın. Daha fazla vergi çevre ve refah için her zaman daha mı iyidir?", "Pozitif dışsallığa geçin. Piyasa neden gereğinden az üretiyor ve hangi politika bunu düzeltir?"],
+      tasks: ["Vergisiz başlayın. Toplumsal refah kaybı ne kadar? Sonra vergiyi kayıp ortadan kalkana kadar yükseltin. Hangi vergi gerekti?", "Vergiyi dışsal maliyetin üzerine çıkarın. Daha fazla vergi çevre ve refah için her zaman daha mı iyidir?", "Pozitif dışsallığa geçin. Piyasa neden gereğinden az üretiyor ve hangi politika bunu düzeltir?"],
     },
     derive: [
       "Piyasa: alıcılar MB'yi fiyata, satıcılar MPC'yi fiyata eşitler; dolayısıyla MB = MPC: 100 − Q = 20 + Q ⟹ Q<sub>m</sub> = 40.",
@@ -361,7 +361,7 @@
     ],
     exercises: [
       { type: "num", q: "MB = 100 − Q, MPC = 20 + Q ve birim başına 30 TL dışsal maliyet varsa etkin miktar nedir?", a: 25, e: "100 − Q = 50 + Q ⟹ Q* = 25." },
-      { type: "num", q: "Aynı piyasada düzenlenmemiş sonucun hasıla kaybı nedir?", a: 225, e: "Q<sub>m</sub> = 40; DWL = ½ × 30 × (40 − 25) = 225." },
+      { type: "num", q: "Aynı piyasada düzenlenmemiş sonucun toplumsal refah kaybı nedir?", a: 225, e: "Q<sub>m</sub> = 40; DWL = ½ × 30 × (40 − 25) = 225." },
       { type: "num", q: "Hangi birim vergi etkinliği yeniden sağlar?", a: 30, unit: "TL", e: "Marjinal dışsal maliyete eşit bir Pigou vergisi: 30 TL." },
       { type: "mc", q: "Deniz feneri klasik bir kamu malıdır, çünkü…", o: ["rakip ve dışlanabilirdir", "rakip değildir ve dışlanamaz", "rakiptir ve dışlanamaz", "rakip değildir ve dışlanabilir"], a: 1, e: "Gemilerin ışığı görmesi engellenemez ve bir geminin kullanımı diğerininkini azaltmaz." },
     ],

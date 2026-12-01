@@ -273,12 +273,12 @@
       <p>Küçük bir açık ekonomi <b>dünya fiyatını</b> P<sub>w</sub> veri olarak alır. P<sub>w</sub> ticaretsiz yurt içi fiyatın altındaysa ülke yurt içi talep ile yurt içi arz arasındaki farkı <b>ithal eder</b>.</p>
       <ul><li><b>Gümrük vergisi</b> ithalata konan bir vergidir. Yurt içi fiyatı P<sub>w</sub> + t'ye yükseltir, yurt içi üretimi artırır, tüketimi ve ithalatı azaltır ve devlete gelir sağlar.</li>
       <li><b>İthalat kotası</b> ithalat miktarını sınırlar. Yurt içi fiyatı gümrük vergisi gibi yükseltir, ancak yurt içi fiyat ile dünya fiyatı arasındaki fark devlete değil, ithalat lisanslarını elinde tutanlara gider (<b>kota rantları</b>).</li>
-      <li>İkisi de <b>hasıla kaybı</b> yaratır: bir üretim kaybı (çok maliyetli yurt içi üretim) ve bir tüketim kaybı (fiyat nedeniyle piyasadan çekilen alıcılar).</li></ul>`,
+      <li>İkisi de <b>toplumsal refah kaybı</b> yaratır: bir üretim kaybı (çok maliyetli yurt içi üretim) ve bir tüketim kaybı (fiyat nedeniyle piyasadan çekilen alıcılar).</li></ul>`,
     example: `
       <p>Yurt içi piyasa: Q<sub>d</sub> = 120 − 4P, Q<sub>s</sub> = −30 + 6P (ticaretsiz fiyat 15 TL). Dünya fiyatı <b>10 TL</b>.</p>
       <ul><li>Serbest ticaret: Q<sub>d</sub> = 80, Q<sub>s</sub> = 30, ithalat = <b>50</b>.</li>
       <li><b>2 TL</b> gümrük vergisi: yurt içi fiyat 12; Q<sub>d</sub> = 72, Q<sub>s</sub> = 42, ithalat = <b>30</b>.</li>
-      <li>Gümrük vergisi geliri = 2 × 30 = <b>60</b>. Hasıla kaybı = ½ × 2 × (42 − 30) + ½ × 2 × (80 − 72) = 12 + 8 = <b>20</b>.</li></ul>
+      <li>Gümrük vergisi geliri = 2 × 30 = <b>60</b>. Toplumsal refah kaybı = ½ × 2 × (42 − 30) + ½ × 2 × (80 − 72) = 12 + 8 = <b>20</b>.</li></ul>
       <p>30 birimlik bir kota aynı fiyatı ve miktarları doğururdu, ancak 60 birimlik tutar kota rantı olarak lisans sahiplerine giderdi.</p>`,
     explore: {
       params: [
@@ -305,8 +305,8 @@
         const dwl = 0.5 * wedge * (s1 - s0) + 0.5 * wedge * (d0 - d1);
         return {
           svg: p.svg("Küçük bir açık ekonomide gümrük vergisi veya kota", [["k1", "Yurt içi talep"], ["k2", "Yurt içi arz"]]),
-          read: tbl([row("Yurt içi fiyat", tl(P)), row("Yurt içi üretim", fmt(s1, 1)), row("Tüketim", fmt(d1, 1)), row("İthalat", fmt(imp, 1)), row(s.m === "quo" ? "Kota rantları" : "Gümrük vergisi geliri", fmt(wedge * imp, 1)), row("Tüketici rantı kaybı", fmt(csLoss, 1)), row("Üretici rantı kazancı", fmt(psGain, 1)), row("Hasıla kaybı", fmt(dwl, 1))]) +
-            `<p class="note"><span class="sw1" style="background:var(--${s.m === "quo" ? "a5" : "a4"})"></span>${s.m === "quo" ? "kota rantları" : "gümrük vergisi geliri"} <span class="sw1" style="background:var(--a3)"></span>hasıla kayıpları</p>`,
+          read: tbl([row("Yurt içi fiyat", tl(P)), row("Yurt içi üretim", fmt(s1, 1)), row("Tüketim", fmt(d1, 1)), row("İthalat", fmt(imp, 1)), row(s.m === "quo" ? "Kota rantları" : "Gümrük vergisi geliri", fmt(wedge * imp, 1)), row("Tüketici rantı kaybı", fmt(csLoss, 1)), row("Üretici rantı kazancı", fmt(psGain, 1)), row("Toplumsal refah kaybı", fmt(dwl, 1))]) +
+            `<p class="note"><span class="sw1" style="background:var(--${s.m === "quo" ? "a5" : "a4"})"></span>${s.m === "quo" ? "kota rantları" : "gümrük vergisi geliri"} <span class="sw1" style="background:var(--a3)"></span>toplumsal refah kayıpları</p>`,
         };
       },
       tasks: ["İthalat sıfıra inene kadar gümrük vergisini artırın. Bu vergiye ne ad verilir?", "30 birimlik bir kota belirleyin ve 2 TL'lik gümrük vergisiyle karşılaştırın. Ne aynı, ne farklı?", "Dünya fiyatını düşürün. Ucuzlayan ithalattan kim kazanıyor, kim kaybediyor?"],
@@ -320,10 +320,10 @@
     ],
     exercises: [
       { type: "num", q: "Dünya fiyatı 10 TL, gümrük vergisi 2 TL. Kaç birim ithal edilir?", a: 30, e: "Yurt içi fiyat 12: Q<sub>d</sub> = 72, Q<sub>s</sub> = 42 ⟹ ithalat 30." },
-      { type: "num", q: "Aynı durumda toplam hasıla kaybı nedir?", a: 20, e: "½ × 2 × 12 + ½ × 2 × 8 = 20." },
+      { type: "num", q: "Aynı durumda toplam toplumsal refah kaybı nedir?", a: 20, e: "½ × 2 × 12 + ½ × 2 × 8 = 20." },
       { type: "num", q: "Dünya fiyatı 10 TL. Hangi ithalat kotası 13 TL'lik bir yurt içi fiyat doğurur?", a: 20, e: "150 − 10 × 13 = 20 birim." },
-      { type: "mc", q: "Bir gümrük vergisi ile ona eşdeğer bir kota arasındaki temel fark…", o: ["kotanın daha düşük bir yurt içi fiyata yol açmasıdır", "kotadaki fiyat farkının devlete değil lisans sahiplerine gitmesidir", "gümrük vergisinin hasıla kaybı yaratmamasıdır", "kotanın ithalatı artırmasıdır"], a: 1, e: "Fiyat ve miktarlar aynıdır, ancak gümrük vergisi geliri kota rantına dönüşür." },
+      { type: "mc", q: "Bir gümrük vergisi ile ona eşdeğer bir kota arasındaki temel fark…", o: ["kotanın daha düşük bir yurt içi fiyata yol açmasıdır", "kotadaki fiyat farkının devlete değil lisans sahiplerine gitmesidir", "gümrük vergisinin toplumsal refah kaybı yaratmamasıdır", "kotanın ithalatı artırmasıdır"], a: 1, e: "Fiyat ve miktarlar aynıdır, ancak gümrük vergisi geliri kota rantına dönüşür." },
     ],
-    summary: ["Küçük açık ekonomiler dünya fiyatını veri alır ve talep fazlasını ithal eder.", "Gümrük vergileri yurt içi fiyatı yükseltir, yurt içi üreticilere yardım eder, tüketicilere zarar verir ve gelir sağlar.", "Kotaların fiyat etkileri aynıdır; gelir kota rantına dönüşür.", "İkisi de üretim ve tüketim hasıla kayıpları yaratır."],
+    summary: ["Küçük açık ekonomiler dünya fiyatını veri alır ve talep fazlasını ithal eder.", "Gümrük vergileri yurt içi fiyatı yükseltir, yurt içi üreticilere yardım eder, tüketicilere zarar verir ve gelir sağlar.", "Kotaların fiyat etkileri aynıdır; gelir kota rantına dönüşür.", "İkisi de üretim ve tüketim toplumsal refah kayıpları yaratır."],
   });
 })();
