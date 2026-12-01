@@ -1,0 +1,45 @@
+---
+title: "Dersler"
+lang: tr
+---
+
+Bandırma Onyedi Eylül Üniversitesi'ndeki tüm derslerim İngilizce yürütülür; bu nedenle ders notları, çalışma soruları, izlenceler ve etkileşimli dersler İngilizcedir. Ders slaytları, dersi alan öğrencilerle Google Classroom üzerinden paylaşılır. Veri kaynakları, kütüphane bağlantıları, kaynak gösterme ve yazım rehberi [Öğrenciler](students.qmd) sayfasındadır.
+
+::: {.callout-tip appearance="simple" icon=false}
+**Öğrenci görüşme saatleri:** Cuma, 13:30–15:30
+:::
+
+## 2026–27 Güz
+
+### Lisans
+
+::: {.course-card .c-intro}
+### [İktisada Giriş I (Introduction to Economics I)](teaching/intro-econ-1.qmd)
+[ECO1101 · Mikroiktisadın ilkeleri]{.code}<br>
+Kıtlık, piyasalar, esneklik, tüketici tercihi, maliyetler, piyasa yapıları ve faktör piyasaları.
+El yazısı ders notları, çalışma soruları, izlence ve [etkileşimli dersler](../sim/intro-econ-1.html).
+:::
+
+::: {.course-card .c-micro}
+### [Mikroiktisat I (Microeconomics I)](teaching/micro-1.qmd)
+[ECO2107]{.code}<br>
+Marjinal analiz, arz ve talep, etkinlik ve vergiler, dışsallıklar, esneklik, sağlık ekonomisi, firmalar ve uluslararası ticaret.
+El yazısı ders notları, çalışma soruları, izlence ve [etkileşimli dersler](../sim/micro-1.html).
+:::
+
+::: {.course-card .c-metrics}
+### Ekonometri I (Econometrics I)
+[ECO3116]{.code}<br>
+İki değişkenli ve çoklu regresyon, EKK ve varsayımları, istatistiksel çıkarım, kukla değişkenler, çoklu doğrusal bağlantı, değişen varyans, otokorelasyon ve model kurma; uygulamalı araştırma projesiyle.
+[İzlence (PDF, İngilizce)](../files/teaching/econometrics1/Econometrics_I_Syllabus_2026-27.pdf)
+:::
+
+[Bu dönem verdiğim diğer dersler: Matematiksel İktisat I · Sosyal Bilimlerde Araştırma Yöntemleri ve Yayın Etiği (yüksek lisans).]{.also-teaching}
+
+## 2026–27 Bahar
+
+- İktisada Giriş II
+- Mikroiktisat II
+- Ekonometri II
+- Matematiksel İktisat II
+- Zaman Serisi Analizi (yüksek lisans)

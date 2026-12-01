@@ -1,0 +1,67 @@
+---
+title: "Özgeçmiş"
+lang: tr
+---
+
+[Tam özgeçmiş (PDF, İngilizce)](../files/cv.pdf){.btn .btn-outline-primary}
+
+**Araştırmacı kimlikleri:** ORCID [0000-0002-1879-3315](https://orcid.org/0000-0002-1879-3315) · Web of Science ResearcherID [LIF-0945-2024](https://www.webofscience.com/wos/author/record/LIF-0945-2024) · Scopus Author ID [60005097800](https://www.scopus.com/authid/detail.uri?authorId=60005097800) · [YÖK Akademik](https://akademik.yok.gov.tr/academician-details?authorGuidId=C95BE586F879550F) · [Google Scholar](https://scholar.google.com/citations?user=BPRIsYwAAAAJ&hl=tr)
+
+## Akademik görevler
+
+| | |
+|:--|:--|
+| 2021–günümüz | **Doçent**, İktisat Bölümü, Bandırma Onyedi Eylül Üniversitesi |
+| 2025–günümüz | **Müdür Yardımcısı**, Lisansüstü Eğitim Enstitüsü, Bandırma Onyedi Eylül Üniversitesi |
+| 2015–2017 | **Doktora Sonrası Araştırmacı**, The New School for Social Research, New York (Prof. Anwar Shaikh ile; TÜBİTAK bursu) |
+| 2016–2017 | **Yarı Zamanlı Öğretim Üyesi** (Adjunct Professor), Peter J. Tobin College of Business, St. John's University, New York |
+| 2016 | **Yarı Zamanlı Öğretim Üyesi** (Adjunct Professor), Henry George School of Social Science, New York |
+| 2012–2021 | **Doktor Öğretim Üyesi**, Ekonometri Bölümü, Balıkesir Üniversitesi / Bandırma Onyedi Eylül Üniversitesi |
+| 2012 | **Doktor Öğretim Üyesi**, İktisat Bölümü, İstanbul Kültür Üniversitesi |
+| 2005–2012 | **Araştırma Görevlisi**, İktisat Bölümü, İstanbul Kültür Üniversitesi |
+
+## Eğitim
+
+| | |
+|:--|:--|
+| 2011 | **Doktora, İktisat**, Yıldız Teknik Üniversitesi<br>*Tez:* Türkiye ve Almanya'nın kişisel gelir dağılımına ekonofizik yaklaşım. Danışman: Prof. Dr. Ercan Eren |
+| 2009–2010 | **Değişim Programı Doktora Öğrencisi**, Kantitatif İktisat, Kiel Üniversitesi, Almanya (Erasmus) |
+| 2007 | **Yüksek Lisans, İktisat Teorisi**, Marmara Üniversitesi<br>*Tez:* Veri zarflama analizi ve sigorta sektörü üzerine bir uygulama. Danışman: Prof. Dr. Murat Çokgezen |
+| 2005 | **Lisans, İktisat**, İstanbul Kültür Üniversitesi — bölüm birincisi |
+| 2005 | **Lisans, Matematik-Bilgisayar** (çift ana dal), İstanbul Kültür Üniversitesi — bölüm birincisi |
+
+## Burslar ve destekler
+
+- TÜBİTAK Uluslararası Doktora Sonrası Araştırma Bursu, The New School for Social Research, 2015–2016
+- Türkiye işgücü piyasasının istatistiksel denge analizi üzerine TÜBİTAK araştırma projesi, 2015–2016 (araştırmacı)
+- Erasmus Bursu, Kiel Üniversitesi, 2009–2010
+- TÜBİTAK Doktora Bursu, 2007–2011
+
+## Misafir öğretim üyeliği
+
+Foggia Üniversitesi, İtalya (2025) · Bydgoszcz Bilim ve Teknoloji Üniversitesi, Polonya (2018) · VŠB – Ostrava Teknik Üniversitesi, Çekya (2014)
+
+## Akademik hizmetler
+
+- **Editör**, *Bandırma Onyedi Eylül Üniversitesi Sosyal Bilimler Araştırmaları Dergisi* (2025–günümüz); *Yönetim ve Ekonomi Araştırmaları Dergisi* (2017–2020)
+- **Hakem**: *Bulletin of Economic Theory and Analysis*, *The Journal of International Scientific Researches*, *Yıldız Social Science Review* ve diğerleri
+- **Erasmus Koordinatörü**, İktisat Bölümü ve Lisansüstü Eğitim Enstitüsü (2023–günümüz); Ekonometri Bölümü (2013–2021)
+- **Bölüm Başkan Yardımcısı**, Ekonometri Bölümü (2018–2022)
+- **Düzenleme Kurulu Üyesi**, Verein für Socialpolitik Yıllık Konferansı, Kiel (2010)
+
+## Üyelikler
+
+COST Action CA24163 – CROSS-CASCADE (2026–) · Türkiye Ekonomi Kurumu (2012–)
+
+## Tez danışmanlığı
+
+Enerji ve çevre, işgücü piyasaları, finans ve kalkınma konularında tamamlanmış dokuz yüksek lisans tezi (2021–2026). Ayrıntılar için [tam özgeçmişe](../files/cv.pdf) bakınız.
+
+## Diller ve yazılımlar
+
+Türkçe (ana dil) · İngilizce (ileri) · İspanyolca (orta üstü) · Almanca (başlangıç)<br>
+R · Python · EViews · Stata · LaTeX
+
+## Yayınlar
+
+[Araştırma](publications.qmd) sayfasına bakınız.

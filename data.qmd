@@ -2,7 +2,7 @@
 title: "Data"
 ---
 
-Official statistics for Türkiye, with comparison groups where comparable figures are published. Greenhouse gas emissions come from [Eurostat](https://doi.org/10.2908/SDG_13_10), based on Türkiye's national inventory submitted to the UNFCCC and compiled by TÜİK; the other indicators come from the World Bank's [World Development Indicators](https://databank.worldbank.org/source/world-development-indicators) (WDI). The original source and licence of each series are given under its chart.
+Official statistics for Türkiye, with comparison groups where comparable figures are published. Greenhouse gas emissions come from [Eurostat](https://doi.org/10.2908/SDG_13_10), based on Türkiye's national inventory submitted to the UNFCCC and compiled by TÜİK; the other indicators come from the World Bank's [World Development Indicators](https://databank.worldbank.org/source/world-development-indicators) (WDI) and [Poverty and Inequality Platform](https://pip.worldbank.org) (PIP). The original source and licence of each series are given under its chart.
 
 Data retrieved on <span id="wdi-fetched"></span>. [Download all series (CSV)](data/indicators.csv). The CSV file contains the values as published, except that Poverty and Inequality Platform shares are converted from fractions to percent (×100); charts and tables round values for display only. No other changes have been made.
 

@@ -27,6 +27,8 @@ website:
       - href: cv.qmd
         text: CV
     right:
+      - text: "TR"
+        href: tr/index.qmd
       - icon: envelope
         href: "mailto:hkirer@bandirma.edu.tr"
         aria-label: Email
@@ -50,7 +52,9 @@ format:
     lang: en-US
     filters:
       - newtab.lua
-    include-after-body: newtab.html
+    include-after-body:
+      - newtab.html
+      - i18n.html
     include-in-header:
       text: |
         <meta name="google-site-verification" content="-E9LsUVQGln-4KP1NhuhBqGKp86B-vkd8upRdFwar14" />

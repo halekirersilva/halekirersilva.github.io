@@ -297,6 +297,10 @@ ul.task-list li input[type="checkbox"] {
   </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./tr/index.html"> 
+<span class="menu-text">TR</span></a>
+  </li>  
   <li class="nav-item compact">
     <a class="nav-link" href="mailto:hkirer@bandirma.edu.tr"> <i class="bi bi-envelope" role="img" aria-label="Email">
 </i> 
@@ -452,6 +456,55 @@ document.addEventListener("DOMContentLoaded", function () {
       a.setAttribute("rel", "noopener");
     } else if (a.getAttribute("target") === "_blank") {
       a.removeAttribute("target");
+    }
+  });
+});
+</script>
+<script>
+/* English/Turkish: Turkish pages live under tr/ with the same file names.
+   - The TR/EN switch in the navbar points to the same page in the other language.
+   - On Turkish pages the (site-wide) navbar labels and links are switched to Turkish. */
+document.addEventListener("DOMContentLoaded", function () {
+  var brand = document.querySelector(".navbar-brand");
+  if (!brand) return;
+  var root = new URL(".", brand.href).href;              // site root (works on github.io and file://)
+  var here = location.href.split("#")[0].split("?")[0];
+  var rel = here.indexOf(root) === 0 ? here.slice(root.length) : "";
+  if (rel === "" || rel.slice(-1) === "/") rel += "index.html";
+  var isTr = rel.indexOf("tr/") === 0;
+  var NAV = { "index.html": "Ana sayfa", "publications.html": "Araştırma", "data.html": "Veri",
+              "teaching.html": "Dersler", "students.html": "Öğrenciler", "cv.html": "Özgeçmiş" };
+
+  // The about-page buttons (e.g. CV) are written root-absolute ("/cv.html") by Quarto: resolve them against the
+  // site root and keep Turkish pages on Turkish targets.
+  document.querySelectorAll("a.about-link").forEach(function (a) {
+    var h = a.getAttribute("href") || "";
+    var page = null;
+    if (h.charAt(0) === "/" && h.charAt(1) !== "/") page = h.slice(1);              // as written by Quarto
+    else if (a.href.indexOf(root) === 0) page = a.href.slice(root.length);          // after Quarto made it absolute
+    if (page === null) return;                                                      // external (mailto, ORCID, ...)
+    if (isTr && page.indexOf("tr/") !== 0) page = "tr/" + page;
+    a.href = root + page;
+  });
+
+  document.querySelectorAll("a[href]").forEach(function (a) {
+    if (!a.closest("#quarto-header")) return;
+    var abs = a.href.split("#")[0];
+    if (abs.indexOf(root) !== 0) return;
+    var page = abs.slice(root.length);
+    if (page === "" || page.slice(-1) === "/") page += "index.html";   // Quarto shortens ".../index.html" to ".../" when served
+    if (page === "tr/index.html" && a.textContent.trim() === "TR") {          // the language switch
+      a.href = isTr ? root + rel.slice(3) : root + "tr/" + rel;
+      a.textContent = isTr ? "EN" : "TR";
+      a.setAttribute("lang", isTr ? "en" : "tr");
+      a.setAttribute("aria-label", isTr ? "English version of this page" : "Bu sayfanın Türkçesi");
+      a.setAttribute("title", isTr ? "English" : "Türkçe");
+      return;
+    }
+    if (isTr && NAV[page]) {
+      a.href = root + "tr/" + page;
+      var label = a.querySelector(".menu-text");
+      if (label && NAV[page]) label.textContent = NAV[page];
     }
   });
 });

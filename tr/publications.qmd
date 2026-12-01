@@ -1,0 +1,305 @@
+---
+title: "Araştırma"
+lang: tr
+---
+
+Araştırmalarımda panel ve zaman serisi ekonometrisi, etkinlik analizi ve kompleksite/ekonofizik yaklaşımlarını enerji, çevre, gelir dağılımı, işgücü piyasaları ve bankacılık alanlarına uyguluyorum. [Google Scholar](https://scholar.google.com/citations?user=BPRIsYwAAAAJ&hl=tr), [ORCID](https://orcid.org/0000-0002-1879-3315), [Web of Science](https://www.webofscience.com/wos/author/record/LIF-0945-2024), [Scopus](https://www.scopus.com/authid/detail.uri?authorId=60005097800) ve [YÖK Akademik](https://akademik.yok.gov.tr/academician-details?authorGuidId=C95BE586F879550F) profillerime de bakabilirsiniz. Yayınlar özgün dillerinde listelenmiştir.
+
+[Kaynakçayı indir (BibTeX)](../files/publications.bib){.btn .btn-sm .btn-outline-primary}
+
+## Dergi makaleleri
+
+### Basımda
+
+::: pub
+[Energy poverty in the CEE11 countries: A two-way fixed-effects analysis with a Türkiye extension]{.pub-title}<br>
+[**Kırer Silva Lecuna, H.** & Beken, H. G.]{.pub-meta}<br>
+[*Sosyoekonomi*.]{.pub-meta}
+:::
+
+### 2026
+
+::: pub
+[Determinants of ecological footprint in Türkiye: The roles of renewable energy and human capital (1990–2023)]{.pub-title}<br>
+[**Kırer Silva Lecuna, H.** & Beken, H. G.]{.pub-meta}<br>
+[*Anadolu Üniversitesi İktisadi ve İdari Bilimler Fakültesi Dergisi*, 27(3), 1554–1573.]{.pub-meta}
+
+::: pub-links
+[DOI](https://doi.org/10.53443/anadoluibfd.1913222)
+:::
+:::
+
+::: pub
+[Türkiye'de sermaye yeterliliği ve banka kârlılığı: Sistem GMM bulguları]{.pub-title}<br>
+[**Kırer Silva Lecuna, H.** & Çalışkan, M. M. T.]{.pub-meta}<br>
+[*Business and Economics Research Journal*, 17(3), 447–461.]{.pub-meta}
+
+::: pub-links
+[DOI](https://doi.org/10.20409/berj.2026.506)
+:::
+:::
+
+::: pub
+[Socio-economic determinants of CO₂ emissions: Evidence from ARDL panel data analysis in BRICS-T countries]{.pub-title}<br>
+[**Kırer Silva Lecuna, H.**, Kevser, M. & Bingöl, U.]{.pub-meta}<br>
+[*Ekonomski vjesnik*, 39(1), 65–79.]{.pub-meta}
+
+::: pub-links
+[DOI](https://doi.org/10.51680/ev.39.1.5)
+:::
+:::
+
+::: pub
+[Fertility, family structure, and female labor force participation: Evidence from Southern Europe and Türkiye]{.pub-title}<br>
+[Beken, H. G. & **Kırer Silva Lecuna, H.**]{.pub-meta}<br>
+[*Journal of Population Research*, 43(2).]{.pub-meta}
+
+::: pub-links
+[DOI](https://doi.org/10.1007/s12546-026-09419-z)
+:::
+:::
+
+### 2025
+
+::: pub
+[Income inequality and water quality in the U.S.: An empirical analysis of economic disparities and environmental outcomes]{.pub-title}<br>
+[**Kırer Silva Lecuna, H.** & Cohen, B.]{.pub-meta}<br>
+[*Atlantic Economic Journal*, 53(3), 197–212.]{.pub-meta}
+
+::: pub-links
+[DOI](https://doi.org/10.1007/s11293-025-09827-1)
+:::
+:::
+
+::: pub
+[How much do financial indicators contribute to resource consumption and environmental sustainability in China?]{.pub-title}<br>
+[Kevser, M., **Kırer Silva Lecuna, H.**, Bingöl, U., İnce Yenilmez, M. & Darıcı, B.]{.pub-meta}<br>
+[*Nişantaşı Üniversitesi Sosyal Bilimler Dergisi*, 13(1), 175–187.]{.pub-meta}
+
+::: pub-links
+[DOI](https://doi.org/10.52122/nisantasisbd.1622160)
+:::
+:::
+
+### 2023
+
+::: pub
+[Exploring the relationship between energy sources, CO₂ emissions and sustainable development in Türkiye]{.pub-title}<br>
+[**Kırer Silva Lecuna, H.** & Ertekin, M. N.]{.pub-meta}<br>
+[*The Journal of International Scientific Researches*, 8(3), 323–332.]{.pub-meta}
+
+::: pub-links
+[DOI](https://doi.org/10.23834/isrjournal.1312250)
+:::
+:::
+
+### 2020
+
+::: pub
+[The level of competition in the banking sector and economic growth: An empirical analysis of the Turkish case]{.pub-title}<br>
+[**Kırer Silva Lecuna, H.** & Şahin, S.]{.pub-meta}<br>
+[*Uygulamalı Ekonomi ve Sosyal Bilimler Dergisi*, 2(2), 56–62.]{.pub-meta}
+
+::: pub-links
+[DOI](https://doi.org/10.11611/jeess.786091)
+:::
+:::
+
+::: pub
+[The determinants of banking sector profitability in Turkey]{.pub-title}<br>
+[Çalışkan, M. M. T. & **Kırer Silva Lecuna, H.**]{.pub-meta}<br>
+[*Business and Economics Research Journal*, 11(1), 161–167.]{.pub-meta}
+
+::: pub-links
+[DOI](https://doi.org/10.20409/berj.2020.242)
+:::
+:::
+
+### 2019
+
+::: pub
+[Türkiye'deki bölgelerin elektrik tüketim etkinliklerinin veri zarflama analizi ile değerlendirilmesi]{.pub-title}<br>
+[Çiçek, C. & **Kırer Silva Lecuna, H.**]{.pub-meta}<br>
+[*Akıllı Ulaşım Sistemleri ve Uygulamaları Dergisi*, 2(2), 27–48.]{.pub-meta}
+:::
+
+### 2017
+
+::: pub
+[Mekânsal iktisat ve mekânsal kompleksite üzerine bir değerlendirme]{.pub-title}<br>
+[Eser, R. & **Kırer Silva Lecuna, H.**]{.pub-meta}<br>
+[*Yıldız Social Science Review*, 3(2), 137–156.]{.pub-meta}
+:::
+
+### 2016
+
+::: pub
+[İşgücü piyasasında istatistiksel denge analizi]{.pub-title}<br>
+[**Kırer, H.**]{.pub-meta}<br>
+[*Yönetim ve Ekonomi Araştırmaları Dergisi*, 14(2), 214–231.]{.pub-meta}
+
+::: pub-links
+[DOI](https://doi.org/10.11611/JMER866)
+:::
+:::
+
+::: pub
+[A survey of agent based approach of complex networks]{.pub-title}<br>
+[**Kırer, H.** & Çırpıcı, Y. A.]{.pub-meta}<br>
+[*Ekonomik Yaklaşım*, 27(98), 1–28.]{.pub-meta}
+
+::: pub-links
+[DOI](https://doi.org/10.5455/ey.35900)
+:::
+:::
+
+### 2015
+
+::: pub
+[İktisat-fizik ilişkisine tarihsel bakış]{.pub-title}<br>
+[**Kırer, H.** & Eren, E.]{.pub-meta}<br>
+[*Ekonomi-tek*, 4(2), 25–60.]{.pub-meta}
+:::
+
+### 2013
+
+::: pub
+[Malmquist indices of productivity change in Turkish banking sector for the period between 2002–2011]{.pub-title}<br>
+[**Kırer Silva Lecuna, H.**]{.pub-meta}<br>
+[*Sosyal Siyaset Konferansları Dergisi*, 75–86.]{.pub-meta}
+:::
+
+### 2012
+
+::: pub
+[Türkiye ve Almanya'nın kişisel gelir dağılımına ekonofizik yaklaşım]{.pub-title}<br>
+[**Kırer, H.** & Eren, E.]{.pub-meta}<br>
+[*Marmara Üniversitesi İ.İ.B. Dergisi*, 33(2), 19–46.]{.pub-meta}
+:::
+
+### 2009
+
+::: pub
+[İktisat ve fizik ilişkisinden ekonofizik kavramına]{.pub-title}<br>
+[Eser, R. & **Kırer Silva Lecuna, H.**]{.pub-meta}<br>
+[*İktisat, İşletme ve Finans*, 24(284), 46–76.]{.pub-meta}
+:::
+
+## Kitaplar
+
+::: pub
+[Income distribution and energy poverty: A general overview (2023)]{.pub-title}<br>
+[**Kırer Silva Lecuna, H.** & Beken, H. G.]{.pub-meta}<br>
+[London: IJOPEC Publication. ISBN 978-1-913809-41-6.]{.pub-meta}
+:::
+
+## Editörlü kitaplar
+
+::: pub
+[Dynamic optics in economics: Quantitative, experimental and econometric analyses (2020)]{.pub-title}<br>
+[**Kırer Silva Lecuna, H.** (Ed.)]{.pub-meta}<br>
+[Berlin: Peter Lang. ISBN 978-3-631-83191-5.]{.pub-meta}
+:::
+
+::: pub
+[Smaller world, bigger issues: Growth, unemployment, inequality, and poverty (2019)]{.pub-title}<br>
+[**Kırer Silva Lecuna, H.** (Ed.)]{.pub-meta}<br>
+[Berlin: Peter Lang. ISBN 978-3-631-80205-2.]{.pub-meta}
+:::
+
+::: pub
+[Bir ömür boyu iktisat: Prof. Dr. Ali Özgüven'e armağan kitap (2014)]{.pub-title}<br>
+[Alçın, S., **Kırer, H.**, Girgin, D. D. & Bozkurt Çakır, N. (Eds.)]{.pub-meta}<br>
+[İstanbul Kültür Üniversitesi. ISBN 978-605-4763-20-7.]{.pub-meta}
+:::
+
+## Kitap bölümleri
+
+1. **Kırer Silva Lecuna, H.** (2025). Yapay zekâ, ekonomik eşitsizlik ve karmaşık sistemler: Ekonofizik perspektifi. In *Makro İktisat Alanında Uluslararası Derleme, Araştırma ve Çalışmalar*. Serüven.
+2. **Kırer Silva Lecuna, H.** (2024). Göçün gelir eşitsizliği üzerindeki çok boyutlu etkileri. In İ. Yıldız & S. Batal (Eds.), *Sosyal ve Beşerî Bilimlerde Uluslararası Araştırma ve Değerlendirmeler*. Serüven.
+3. **Kırer Silva Lecuna, H.** & Çalışkan, M. M. T. (2024). Sürdürülebilir bankacılık: Kârlılık ve çevresel sorumluluk arasındaki ilişki. In G. İşseveroğlu & S. Batal (Eds.), *İktisadi ve İdari Bilimler Alanında Uluslararası Araştırma ve Değerlendirmeler*. Serüven.
+4. Kalp, C. & **Kırer Silva Lecuna, H.** (2024). Yerel yönetim kurumlarından halkın beklentileri: Manyas Belediyesi örneği. In C. Kalp (Ed.), *Çok Disiplinli Manyas Araştırmaları III*. Ekin.
+5. Beken, H. G. & **Kırer Silva Lecuna, H.** (2023). Türkiye'de enerji yoksulluğu ve ekonomik büyüme ile ilişkisi: Eş bütünleşme analizi. In M. Zuhal (Ed.), *Yerelden Küresele Farklı Boyutlarıyla Enerji Ekonomisi*. Ekin.
+6. **Kırer Silva Lecuna, H.** & Beken, H. G. (2023). Türkiye'de işgücü dinamiklerinin dönüşümünde kadının değişen rolü. In S. Korkmaz, E. İpek & H. Güvenoğlu (Eds.), *Türkiye'nin Ekonomik Sorunları ve Çözüm Önerileri*. Gazi Kitabevi.
+7. Eser, R. & **Kırer Silva Lecuna, H.** (2021). Türkiye'de ve seçili ülkelerde gelir eşitsizliği ve enerji kullanımına etkileri: Kompleksite yaklaşımı. In S. Alçın et al. (Eds.), *Gelecekte Ekonomi*. İstanbul Kültür Üniversitesi.
+8. **Kırer Silva Lecuna, H.** & Eser, R. (2021). İktisat literatüründe ekonofizik yaklaşım. In C. C. Aktan (Ed.), *İktisat ve Doğa Bilimleri*. Astana.
+9. **Kırer Silva Lecuna, H.** & Çalışkan, M. M. T. (2020). Efficiency analysis of the banking sector in Eastern European countries and a comparison with Turkey. In M. Mercier, H. Şimşek & İ. Şiriner (Eds.), *Contemporary Issues in Economics & Business* (Global Studies Vol. 7). IJOPEC.
+10. **Kırer Silva Lecuna, H.** & Eser, R. (2020). Income inequality in Turkey: A fractal point of view. In H. Kırer Silva Lecuna (Ed.), *Dynamic Optics in Economics*. Peter Lang.
+11. **Kırer Silva Lecuna, H.** & Eser, R. (2019). Energy consumption, carbon emissions and income inequality in Turkey. In H. Kırer Silva Lecuna (Ed.), *Smaller World, Bigger Issues*. Peter Lang.
+12. **Kırer Silva Lecuna, H.** & Çalışkan, M. M. T. (2019). The efficiency and profitability of the Turkish banking sector. In Ç. Başarır (Ed.), *Current Issues in Finance, Economy and Politics* (pp. 105–118). Peter Lang.
+13. Eren, E. & **Kırer Silva Lecuna, H.** (2017). Eski fizik – eski iktisat ve yeni fizik – yeni iktisat. In Ç. Boz, K. Öğüt & A. D. Bozkurt (Eds.), *İktisat ve Diğer Bilimler*. İletişim.
+14. **Kırer, H.** (2017). Ekonofizik. In E. Eren & S. Şahin (Eds.), *Kompleksite ve İktisat*. Efil.
+15. Şahin, S., Sunal, S., Öğüt, K. İ., Çırpıcı, Y. A., **Kırer Silva Lecuna, H.** & Eser, R. (2017). Kompleksite olgusu ve kompleksite teorisinin gelişimi. In E. Eren & S. Şahin (Eds.), *Kompleksite ve İktisat* (pp. 1–44). Efil.
+16. Güner, B. & **Kırer, H.** (2014). Rasyonalite kavramı ve rasyonaliteden sapmaların ekonomi üzerine etkileri. In S. Alçın et al. (Eds.), *Bir Ömür Boyu İktisat: Prof. Dr. Ali Özgüven'e Armağan*. İstanbul Kültür Üniversitesi.
+17. Eren, E., Eser, R. & **Kırer, H.** (2011). Kompleksite iktisadı ve ekonofizik. In M. Kaynak & A. Şahinöz (Eds.), *Darwin ve Evrimsel İktisat Sempozyumu* (pp. 127–140). Hacettepe Üniversitesi.
+
+## Tezler
+
+::: pub
+[Türkiye ve Almanya'nın kişisel gelir dağılımına ekonofizik yaklaşım (An econophysics approach to the personal income distribution in Turkey and Germany)]{.pub-title}<br>
+[**Kırer, H.** (2011). Doktora tezi, Yıldız Teknik Üniversitesi. Danışman: Prof. Dr. Ercan Eren.]{.pub-meta}
+:::
+
+::: pub
+[Veri zarflama analizi ve sigorta sektörü üzerine bir uygulama (Data envelopment analysis and an application to the insurance sector)]{.pub-title}<br>
+[**Kırer, H.** (2007). Yüksek lisans tezi, Marmara Üniversitesi. Danışman: Prof. Dr. Murat Çokgezen.]{.pub-meta}
+:::
+
+## Bildiriler
+
+::: {.callout-note collapse="true" appearance="minimal"}
+## Uluslararası konferanslar (38)
+
+1. Cohen, B., **Kırer Silva Lecuna, H.** & Beken, H. G. (2026). Balancing public health and environmental sustainability: The roles of biocapacity and renewable energy in G20 economies. *ICOAEF XVI*. Tam metin.
+2. Waffiya, D. & **Kırer Silva Lecuna, H.** (2025). The circular transitions and green employment in ASEAN economies: Insights from a decade of change (2000–2023). *ICOAEF-XIV*. Tam metin.
+3. Bingöl, U., Kevser, M. & **Kırer Silva Lecuna, H.** (2025). Energy, water and food nexus: Evidence from Türkiye. *ICOAEF-XIII*. Tam metin.
+4. **Kırer Silva Lecuna, H.**, Kevser, M. & Bingöl, U. (2024). Sustainable development in BRICS-T countries: The dual role of education and human development in CO₂ emissions. *ICOAEF-XII*. Özet.
+5. Kevser, M., **Kırer Silva Lecuna, H.** & Bingöl, U. (2024). Assessing uncertainty and fear corridor: An econometric approach to the nexus among foreign direct investment, trade openness, and economic growth in USA. *ICOAEF-XI*. Tam metin.
+6. **Kırer Silva Lecuna, H.**, Kevser, M. & Bingöl, U. (2024). Clean environment and sustainability dilemma in the quadrant of financial development, economic growth, energy consumption and population density. *ICOAEF-XI*. Tam metin.
+7. Cohen, B. & **Kırer Silva Lecuna, H.** (2024). Water quality, urbanization, and economic growth: Empirical evidence from the United States. *11th International Conference on Energy and Environmental Research*. Poster.
+8. Silva Lecuna, E. E., Bingöl, U. & **Kırer Silva Lecuna, H.** (2020). An analysis of Venezuelan economy and a brief comparison with Turkey in terms of macroeconomic perspective. *eICEESS'20*. Tam metin.
+9. **Kırer Silva Lecuna, H.** & Eser, R. (2020). The nature of firm size distribution in Turkey. *ICEESS*. Özet.
+10. Aydın, B. & **Kırer Silva Lecuna, H.** (2019). Efficiency analysis in healthcare sector: The case of Marmara region. *ICEESS'19*. Tam metin.
+11. Çalışkan, M. M. T. & **Kırer Silva Lecuna, H.** (2019). The determinants of banking sector profitability in Turkey. *ICEESS'19*. Özet.
+12. Çiçek, C. & **Kırer Silva Lecuna, H.** (2019). Türkiye'deki bölgelerin elektrik tüketim etkinliklerinin veri zarflama analizi ile değerlendirilmesi. *ICEESS'19*. Tam metin.
+13. Çalışkan, M. M. T. & **Kırer Silva Lecuna, H.** (2019). The determinants of banking sector profitability in Turkey. *ICOAEF'19*. Özet.
+14. **Kırer Silva Lecuna, H.** & Şahin, S. (2019). The level of competition in the banking sector and economic growth: An empirical analysis of Turkish case. *ICOAEF*. Özet.
+15. Çalışkan, M. M. T. & **Kırer Silva Lecuna, H.** (2018). The efficiency analysis of banking sector in Eastern Europe countries and a comparison with Turkey. *ICOAEF'18*. Özet.
+16. **Kırer Silva Lecuna, H.** & Kızılgöl, Ö. (2018). The effect of human capital on human development index in Turkey: An empirical analysis. *ICOAEF IV*, 516–527. Tam metin.
+17. Shaikh, A. & **Kırer Silva Lecuna, H.** (2018). Distribution of labor income in Turkey: Gender, urbanization and geographical region differences. *ICEESS*. Özet.
+18. Çavdar, S. & **Kırer Silva Lecuna, H.** (2018). İktisat biliminde istatistiksel denge yaklaşımı üzerine bir literatür çalışması. *ICEESS*. Özet.
+19. **Kırer, H.** & Şahin, S. (2016). The eigenvalue moduli frequency distribution of input-output matrices. *AICSS 2016*. Özet.
+20. Çırpıcı, Y. A. & **Kırer, H.** (2015). An agent based complex network approach to extra-EU international trade. *1st AICSS*. Tam metin.
+21. **Kırer, H.** & Eren, E. (2014). Modelling two class structure of personal income distribution in Turkey: Econophysics approach. *TEA 4th International Conference on Economics*. Tam metin.
+22. Çokgezen, M. & **Kırer, H.** (2014). Türk iktisatçılarının ortak yazarlık karakteristikleri ve trendler. *TEA 4th International Conference on Economics*. Tam metin.
+23. **Kırer, H.**, Çırpıcı, Y. A. & Eren, E. (2013). Complex networks analysis of European international trade: An agent based model. *EY International Congress on Economics I*. Tam metin.
+24. **Kırer, H.**, Çırpıcı, Y. & Eren, E. (2013). Agent based modelling in complex networks: A literature survey. *EconAnadolu 2013*. Tam metin.
+25. Eser, R. & **Kırer Silva Lecuna, H.** (2013). Yatırım fonlarının büyüklük dağılımları üzerine ampirik çalışma. *EconAnadolu 2013*. Tam metin.
+26. Şeniğne, B. & **Kırer, H.** (2012). Deviations from homo economicus and its impacts on the economy. *ICAPE Third Triennial Research Conference*.
+27. Donduran, M., **Kırer, H.** & Eser, R. (2012). 1980 sonrası Türkiye ekonomisinde firma büyümesi. *ICE-TEA 2012*.
+28. **Kırer, H.**, Şeniğne, B. & Atılga, Ö. (2012). The efficiency of Turkish banking system: An application of Malmquist indices for the period between 2001–2011. *13th International Conference on Econometrics, Operations Research and Statistics*. Tam metin.
+29. **Kırer, H.** & Şeniğne, B. (2012). Evaluating the efficiency of insurance sector in Turkey with Malmquist indices for the period between 2002–2010. *FIBAC 2012*. Özet.
+30. **Kırer, H.**, Eser, R. & Eren, E. (2011). The firm size distribution in Turkey's top 1000. *2nd International Conference in Economics*. Tam metin.
+31. **Kırer, H.** & Eren, E. (2011). A new approach to the personal income distribution in Turkey: Econophysics. *2nd International Conference in Economics*. Tam metin.
+32. **Kırer, H.**, Eser, R. & Eren, E. (2011). The firm size distribution in Turkey's top 1000. *International Conference on Econophysics*. Özet.
+33. Yavuz Tiftikçigil, B., **Kırer, H.** & Güner, B. (2011). Regional development agencies in Turkey. *Humboldt Kolleg*, 428–436. Tam metin.
+34. **Kırer Silva Lecuna, H.**, Güner, B. & Yavuz Tiftikçigil, B. (2011). The measurement of efficiency in Turkish financial sector using data envelopment analysis for the year 2009. *12th International Econometrics, Operations Research and Statistics Symposium*. Özet.
+35. Tiftikçigil, B., **Kırer, H.** & Şeniğne, B. (2010). Regional development agencies in Turkey. *EBES 2010 Conference*. Özet.
+36. **Kırer Silva Lecuna, H.** & Eren, E. (2010). An econophysics approach to the personal income distribution in Turkey. *ICE-TEA 2010*. Özet.
+37. **Kırer Silva Lecuna, H.** & Güner, B. (2010). 2008 yılı için finans sisteminin temel bileşenleri olan bankacılık ve sigorta sektörlerinin etkinliğinin veri zarflama analizi ile ölçümü. *METU Muhan Soysal Business Conference*. Tam metin.
+38. Güner, B., **Kırer, H.** & Yavuz Tiftikçigil, B. (2009). The effects of the 2008 global crisis on Turkey's and Germany's trade. *Beitrittsprozess der Türkei zur EU*, 205–211. Tam metin.
+:::
+
+::: {.callout-note collapse="true" appearance="minimal"}
+## Ulusal konferanslar (5)
+
+1. Aydın, B. & **Kırer Silva Lecuna, H.** (2019). Gelişen ve gelişmekte olan ülkelerde sağlık iktisadının önemi üzerine literatür taraması. *ICOAEF VI*, 547–559.
+2. Aydın, B. & **Kırer Silva Lecuna, H.** (2019). Efficiency analysis in the healthcare sector: The case of Marmara region. *ICEESS'19*, 1–14.
+3. Çiçek, C. & **Kırer Silva Lecuna, H.** (2019). Türkiye'deki bölgelerin elektrik tüketim etkinliklerinin veri zarflama analizi ile değerlendirilmesi. *ICEESS'19*, 466–493.
+4. **Kırer Silva Lecuna, H.** (2008). 2006 yılında hayat dışı alanda faaliyet gösteren sigorta şirketlerinin etkinliklerinin veri zarflama analizi yöntemi ile ölçümü. *IX. Ekonometri ve İstatistik Sempozyumu*.
+5. **Kırer, H.** (2007). İktisat biliminde matematiğin varlık ve önemi. *Mantık, Matematik ve Felsefe Sempozyumu*, 297–309.
+:::
+
+## Araştırma projeleri
+
+- *Statistical equilibrium analysis of the labor market in Turkey and the effects of social differentials on the distribution of employment outcomes.* TÜBİTAK (ulusal), 2015–2016.

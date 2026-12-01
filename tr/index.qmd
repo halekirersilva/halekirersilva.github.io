@@ -1,0 +1,43 @@
+---
+title: "Hale Kırer Silva Lecuna"
+subtitle: "Doç. Dr., İktisat"
+lang: tr
+about:
+  template: trestles
+  image: ../images/profile.jpg
+  image-shape: round
+  image-width: 14em
+  links:
+    - icon: envelope
+      text: E-posta
+      href: "mailto:hkirer@bandirma.edu.tr"
+    - icon: mortarboard
+      text: Google Scholar
+      href: "https://scholar.google.com/citations?user=BPRIsYwAAAAJ&hl=tr"
+    - text: ORCID
+      href: "https://orcid.org/0000-0002-1879-3315"
+    - icon: file-earmark-text
+      text: Özgeçmiş
+      href: cv.qmd
+---
+
+**Bandırma Onyedi Eylül Üniversitesi** İktisat Bölümü'nde doçent olarak çalışıyorum; aynı üniversitede Lisansüstü Eğitim Enstitüsü müdür yardımcılığı görevini de yürütüyorum. İktisat doktoramı 2011'de Yıldız Teknik Üniversitesi'nde tamamladım; doktora sürecinde bir yılı Kiel Üniversitesi'nde değişim öğrencisi olarak geçirdim. 2015–2017 yıllarında New York'ta The New School for Social Research'te misafir araştırmacı, St. John's University ve Henry George School of Social Science'ta yarı zamanlı öğretim üyesi olarak bulundum.
+
+Araştırmalarımda **uygulamalı panel ve zaman serisi ekonometrisini** **kompleksite ve ekonofizik** yaklaşımlarıyla birleştirerek enerji ve çevre, gelir dağılımı ve eşitsizlik, işgücü piyasaları ve bankacılıkta etkinlik konularını inceliyorum. Son çalışmalarım ekolojik ayak izi, CO₂ emisyonları, enerji yoksulluğu, su kalitesi ve kadınların işgücüne katılımı üzerinedir.
+
+Ekonometri, mikroiktisat, matematiksel iktisat, zaman serisi analizi ve araştırma yöntemleri derslerini İngilizce olarak veriyorum. Ders materyalleri ve özgün etkileşimli dersler [Dersler](teaching.qmd) sayfasındadır. Öğrenci görüşme saatleri: [Cuma, 13:30–15:30]{style="white-space: nowrap"}.
+
+[**Araştırmacı profilleri:** [Web of Science](https://www.webofscience.com/wos/author/record/LIF-0945-2024) · [Scopus](https://www.scopus.com/authid/detail.uri?authorId=60005097800) · [YÖK Akademik](https://akademik.yok.gov.tr/academician-details?authorGuidId=C95BE586F879550F) · [ResearchGate](https://www.researchgate.net/profile/Hale-Kirer-Silva-Lecuna) · [LinkedIn](https://www.linkedin.com/in/hkirer/)]{.profiles}
+
+## Araştırma alanları
+
+- Enerji ve çevre ekonomisi: ekolojik ayak izi, CO₂ emisyonları, enerji yoksulluğu
+- Gelir dağılımı, eşitsizlik ve yoksulluk
+- Ekonofizik ve kompleksite iktisadı
+- Etkinlik ve verimlilik analizi (VZA, Malmquist endeksleri)
+- Bankacılık ve finans
+- İşgücü piyasaları ve toplumsal cinsiyet
+
+## Yöntemler ve araçlar
+
+Panel veri (ARDL, GMM, sabit etkiler) · Zaman serileri · Veri zarflama analizi · R · Python · EViews

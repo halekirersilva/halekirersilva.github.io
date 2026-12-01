@@ -2,7 +2,23 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://halekirersilva.github.io/data.html</loc>
-    <lastmod>2026-11-30T16:15:03.391Z</lastmod>
+    <lastmod>2026-12-01T09:23:13.709Z</lastmod>
+  </url>
+  <url>
+    <loc>https://halekirersilva.github.io/tr/cv.html</loc>
+    <lastmod>2026-12-01T09:22:06.960Z</lastmod>
+  </url>
+  <url>
+    <loc>https://halekirersilva.github.io/tr/teaching/intro-econ-1.html</loc>
+    <lastmod>2026-12-01T09:21:00.185Z</lastmod>
+  </url>
+  <url>
+    <loc>https://halekirersilva.github.io/tr/students.html</loc>
+    <lastmod>2026-12-01T09:21:45.611Z</lastmod>
+  </url>
+  <url>
+    <loc>https://halekirersilva.github.io/tr/teaching.html</loc>
+    <lastmod>2026-12-01T09:20:35.035Z</lastmod>
   </url>
   <url>
     <loc>https://halekirersilva.github.io/teaching/micro-1.html</loc>
@@ -14,7 +30,7 @@
   </url>
   <url>
     <loc>https://halekirersilva.github.io/index.html</loc>
-    <lastmod>2026-11-29T20:36:35.411Z</lastmod>
+    <lastmod>2026-12-01T09:23:50.331Z</lastmod>
   </url>
   <url>
     <loc>https://halekirersilva.github.io/teaching.html</loc>
@@ -31,5 +47,21 @@
   <url>
     <loc>https://halekirersilva.github.io/cv.html</loc>
     <lastmod>2026-11-29T13:49:43.740Z</lastmod>
+  </url>
+  <url>
+    <loc>https://halekirersilva.github.io/tr/index.html</loc>
+    <lastmod>2026-12-01T09:23:50.331Z</lastmod>
+  </url>
+  <url>
+    <loc>https://halekirersilva.github.io/tr/publications.html</loc>
+    <lastmod>2026-12-01T09:22:06.960Z</lastmod>
+  </url>
+  <url>
+    <loc>https://halekirersilva.github.io/tr/teaching/micro-1.html</loc>
+    <lastmod>2026-12-01T09:21:00.185Z</lastmod>
+  </url>
+  <url>
+    <loc>https://halekirersilva.github.io/tr/data.html</loc>
+    <lastmod>2026-12-01T09:23:13.709Z</lastmod>
   </url>
 </urlset>

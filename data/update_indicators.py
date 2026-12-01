@@ -45,6 +45,45 @@ EUROSTAT_SERIES = [
 HERE = pathlib.Path(__file__).parent  # writes indicators.js (read by the page, works offline too) and indicators.csv (download)
 
 
+PIP_TR = ("ulusal hane halkı anketleri; derleyen: Dünya Bankası Yoksulluk ve Eşitsizlik Platformu (pip.worldbank.org), "
+          "CC BY 4.0")
+EUROSTAT_TR = ("TÜİK tarafından hazırlanan ve UNFCCC'ye sunulan Türkiye ulusal sera gazı envanteri; "
+               "derleyen: Avrupa Çevre Ajansı")
+TR = {  # code -> Turkish title, unit, original-source note, publisher, dataset
+    "sdg_13_10, T_HAB": dict(title_tr="Kişi başı sera gazı emisyonu", unit_tr="kişi başı ton CO₂ eşdeğeri, AKAKDO hariç",
+                             source_tr=EUROSTAT_TR, publisher_tr="Eurostat",
+                             dataset_tr="Net sera gazı emisyonları (DOI 10.2908/SDG_13_10)"),
+    "sdg_13_10, MTCO2E": dict(title_tr="Toplam sera gazı emisyonu", unit_tr="milyon ton CO₂ eşdeğeri, AKAKDO hariç",
+                              source_tr=EUROSTAT_TR, publisher_tr="Eurostat",
+                              dataset_tr="Net sera gazı emisyonları (DOI 10.2908/SDG_13_10)"),
+    "PIP gini, income surveys": dict(
+        title_tr="Gini endeksi, gelire dayalı", unit_tr="0 = tam eşitlik, 100 = tam eşitsizlik",
+        source_tr=PIP_TR + ". Karşılaştırma ülkeleri: eşitsizliği gelir anketiyle ölçen üst-orta gelirli G20 ülkeleri. "
+                  "Türkiye: TÜİK Gelir ve Yaşam Koşulları Araştırması, 2017'den itibaren. Arjantin: yalnızca kentsel nüfus. "
+                  "Çizgideki kesintiler anket karşılaştırılabilirliğindeki değişiklikleri gösterir",
+        publisher_tr="Dünya Bankası", dataset_tr="Yoksulluk ve Eşitsizlik Platformu"),
+    "PIP top10, income surveys": dict(
+        title_tr="En zengin %10'un gelir payı", unit_tr="toplam gelirin %'si",
+        source_tr=PIP_TR + ". Karşılaştırma ülkeleri: eşitsizliği gelir anketiyle ölçen üst-orta gelirli G20 ülkeleri. "
+                  "Türkiye: TÜİK Gelir ve Yaşam Koşulları Araştırması, 2017'den itibaren. Arjantin: yalnızca kentsel nüfus. "
+                  "Çizgideki kesintiler anket karşılaştırılabilirliğindeki değişiklikleri gösterir",
+        publisher_tr="Dünya Bankası", dataset_tr="Yoksulluk ve Eşitsizlik Platformu"),
+    "PIP gini, consumption surveys": dict(
+        title_tr="Gini endeksi, tüketime dayalı (Türkiye)", unit_tr="0 = tam eşitlik, 100 = tam eşitsizlik",
+        source_tr=PIP_TR + ". TÜİK Hane Halkı Bütçe Anketi; yukarıdaki gelire dayalı Gini ile karşılaştırılamaz. "
+                  "Çizgideki kesintiler anket karşılaştırılabilirliğindeki değişiklikleri gösterir",
+        publisher_tr="Dünya Bankası", dataset_tr="Yoksulluk ve Eşitsizlik Platformu"),
+    "EG.EGY.PRIM.PP.KD": dict(
+        title_tr="Ekonominin enerji yoğunluğu", unit_tr="GSYH'nin 2021 SGP doları başına MJ",
+        source_tr="SDG 7 İzleme: Enerji İlerleme Raporu (IEA, IRENA, BM, Dünya Bankası, DSÖ), CC BY-NC 3.0 IGO",
+        publisher_tr="Dünya Bankası", dataset_tr="Dünya Kalkınma Göstergeleri"),
+    "SL.TLF.CACT.FE.ZS": dict(
+        title_tr="Kadınların işgücüne katılım oranı", unit_tr="15 yaş ve üzeri kadınların %'si",
+        source_tr="ILO modellenmiş tahminler veri tabanı, ILOSTAT (ilostat.ilo.org/data), CC BY 4.0",
+        publisher_tr="Dünya Bankası", dataset_tr="Dünya Kalkınma Göstergeleri"),
+}
+
+
 def get(url):
     # curl uses the macOS system certificate store (python.org Python lacks some CA chains)
     out = subprocess.run(["curl", "-sS", "--fail", "-m", "90", "-A", "academic-site-data-update", url],
@@ -129,6 +168,8 @@ def main():
             "series": {a: series[a] for a in areas if a in series},
         })
         print(f"{code}: " + ", ".join(f"{a} {s[0][0]}–{s[-1][0]}" for a, s in result["indicators"][-1]["series"].items()))
+    for ind in result["indicators"]:  # Turkish labels for tr/data.qmd
+        ind.update(TR[ind["code"]])
     (HERE / "indicators.js").write_text("window.WDI_DATA = " + json.dumps(result, ensure_ascii=False) + ";\n")
     rows = ["indicator_code,indicator,area_code,area,year,value"]
     for ind in result["indicators"]:

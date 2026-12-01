@@ -1,0 +1,16 @@
+---
+title: "Veri"
+lang: tr
+---
+
+Türkiye'ye ait resmî istatistikler; karşılaştırılabilir veri yayımlanan göstergelerde karşılaştırma gruplarıyla birlikte. Sera gazı emisyonları, TÜİK tarafından hazırlanıp UNFCCC'ye sunulan Türkiye ulusal envanterine dayanarak [Eurostat](https://doi.org/10.2908/SDG_13_10) tarafından yayımlanır; diğer göstergeler Dünya Bankası'nın [Dünya Kalkınma Göstergeleri](https://databank.worldbank.org/source/world-development-indicators) (WDI) ve [Yoksulluk ve Eşitsizlik Platformu](https://pip.worldbank.org) (PIP) veri tabanlarından alınmıştır. Her serinin orijinal kaynağı ve lisansı grafiğinin altında belirtilmiştir.
+
+Verilerin alındığı tarih: <span id="wdi-fetched"></span>. [Tüm serileri indir (CSV, İngilizce)](../data/indicators.csv). CSV dosyası değerleri yayımlandığı biçimde içerir; yalnızca Yoksulluk ve Eşitsizlik Platformu payları kesirden yüzdeye çevrilmiştir (×100). Grafik ve tablolarda değerler yalnızca gösterim amacıyla yuvarlanır. Başka hiçbir değişiklik yapılmamıştır.
+
+::: {#wdi-charts}
+:::
+
+<p class="wdi-src">Eurostat bu veri setinde AB toplamını yayımlamadığı için sera gazı serileri yalnızca Türkiye için gösterilmektedir. Eşitsizlik serileri Türkiye'yi sabit bir kurala göre seçilen Brezilya, Meksika ve Arjantin ile karşılaştırır: eşitsizliği gelir anketiyle ölçen üst-orta gelirli G20 ülkeleri (Dünya Bankası sınıflandırması). Yeniden kullanım: Eurostat verileri Eurostat yeniden kullanım politikası kapsamında (kaynak: Eurostat, DOI 10.2908/SDG_13_10, yukarıdaki alınma tarihinde erişilmiştir); Dünya Bankası verileri, orijinal kaynak aksini belirtmedikçe CC BY 4.0 kapsamındadır.</p>
+
+<script src="../data/indicators.js"></script>
+<script src="../data/charts.js"></script>

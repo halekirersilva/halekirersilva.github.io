@@ -1,0 +1,79 @@
+---
+title: "Öğrenci Kaynakları"
+lang: tr
+---
+
+Derslerimi alan öğrenciler için pratik bağlantılar ve yönlendirmeler. Derse özgü kurallar (teslim tarihleri, ağırlıklar, biçimler) [Dersler](teaching.qmd) sayfasındaki izlencelerde yer alır; bu sayfa ile bir izlence farklılık gösterirse izlence esas alınır.
+
+## Veri kaynakları
+
+Ekonometri ve Araştırma Yöntemleri projelerinde kaynağı belgelenmiş, kamuya açık veri kullanılmalıdır. Buradan başlayın:
+
+- **Türkiye**
+  - [TÜİK Veri Portalı](https://data.tuik.gov.tr): fiyatlar, işgücü, ulusal hesaplar, nüfus ve daha birçok konuda resmî istatistikler.
+  - [TCMB EVDS](https://evds2.tcmb.gov.tr): Merkez Bankası'nın zaman serisi veri tabanı (faiz oranları, döviz kurları, para, ödemeler dengesi).
+- **Uluslararası**
+  - [World Bank World Development Indicators](https://databank.worldbank.org/source/world-development-indicators): ülkeler arası uzun paneller.
+  - [OECD Data Explorer](https://data-explorer.oecd.org), [IMF Data](https://data.imf.org) ve [Eurostat](https://ec.europa.eu/eurostat/data/database).
+  - [FRED](https://fred.stlouisfed.org): ABD ve uluslararası makro seriler; indirmesi ve grafiğe dökmesi kolay.
+  - [Our World in Data](https://ourworldindata.org): enerji, emisyonlar, sağlık ve eşitsizlik; her grafiğin kaynağı belgelenmiştir.
+  - [World Inequality Database (WID)](https://wid.world): ülkelere göre gelir ve servet payları, en üst gelirler ve eşitsizlik serileri.
+  - [IEA Data and Statistics](https://www.iea.org/data-and-statistics): ülkelere göre enerji arzı, tüketimi, fiyatları ve emisyonlar.
+
+**Herhangi bir tahmin yapmadan önce** her seri için şunları kaydedin: kaynağın ve serinin tam adı, birim, baz yılı (reel değişkenler için), frekans, örneklem dönemi ve verinin indirildiği tarih. Ardından seriyi grafiğe dökün. Uygulamalı çalışmalardaki sorunların çoğu veri sorunudur.
+
+## Kütüphane ve literatür taraması
+
+- [BANÜ Kütüphanesi](https://library.bandirma.edu.tr): abone olunan veri tabanları (ScienceDirect, SpringerLink, Wiley, Taylor & Francis, SAGE, Emerald, JSTOR), Web of Science ve Scopus. Kampüs dışından VETİS veya üniversite VPN'i ile erişebilirsiniz.
+- Türkçe kaynaklar: [DergiPark](https://dergipark.org.tr), TR Dizin ve konunuzda daha önce yazılmış tezler için [YÖK Ulusal Tez Merkezi](https://tez.yok.gov.tr/UlusalTezMerkezi/).
+- [Google Scholar](https://scholar.google.com) makale bulmak ve "alıntılayanlar" aramaları için yararlıdır; ancak bir dergiye güvenmeden önce hangi dizinlerde tarandığını kontrol edin.
+
+Literatürünüzü açık internette ücretsiz bulunan her şeyden değil, bu veri tabanlarındaki hakemli kaynaklardan oluşturun.
+
+## Kaynak gösterme ve kaynak yönetimi
+
+- Dersin izlencesi aksini belirtmedikçe **APA 7** kullanın. [APA Style](https://apastyle.apa.org) sitesinde her kaynak türü için örnekler vardır.
+- Bir kaynak yönetim programı saatler kazandırır: [Mendeley](https://www.mendeley.com) (Araştırma Yöntemleri dersinde gösterilir) veya [Zotero](https://www.zotero.org); ikisi de ücretsizdir.
+- İçe aktarılan her kaydı asıl kaynakla karşılaştırın. Program kendisine verdiğiniz bilgiyi biçimlendirir; doğruluğunu kontrol etmez.
+
+## Proje veya makale yazımı
+
+İyi bir ampirik çalışma, ister Ekonometri projesi ister Araştırma Yöntemleri makalesi olsun, aynı yapıyı izler:
+
+1. **Giriş:** araştırma sorusu, neden önemli olduğu ve bulguların bir paragraflık özeti.
+2. **Literatür:** bilinenler ve sorunuzun doldurduğu boşluk. Boşluğu yalnızca iddia etmeyin, gösterin.
+3. **Veri:** kaynaklar, tanımlar, örneklem, tanımlayıcı istatistikler.
+4. **Model:** model kurgusu ve her değişkenin neden modelde yer aldığı.
+5. **Bulgular:** verinin birimleriyle yorumlanan tablolar ve grafikler. İstatistiksel anlamlılık iktisadi anlamlılıkla aynı şey değildir.
+6. **Tanı testleri ve sağlamlık:** uyguladığınız testler ve sonuçlarının anlamı.
+7. **Sonuç:** kanıtın neyi desteklediği, neyi desteklemediği ve somut kısıtlar.
+
+Her tablo ve şekil numaralandırılır, başlık ve kaynak taşır ve metin içinde atıf alır.
+
+**Derslerimde kullanılan biçimler**
+
+- Araştırma Yöntemleri makaleleri [BANÜSAD yazım kurallarına](https://dergipark.org.tr/tr/pub/banusad/writing-rules) uyar.
+- **BANÜ'de tez veya dönem projesi mi yazıyorsunuz?** Lisansüstü Eğitim Enstitüsü'nün [Tez Yazım Kılavuzları sayfasını](https://lee.bandirma.edu.tr/tr/lee/s/Tez-Yazim-Kilavuzu-21283) kullanın. Sayfada yazım kılavuzu (*Tez / Dönem Projesi Yazım Kılavuzu*), sırtlık örneği (*Sırtlık Örneği*) ve şablonlar bulunur. İktisat öğrencileri mühendislik (IEEE) şablonunu değil, **Sağlık ve Sosyal Bilimler şablonunu (APA)** kullanır. Her yeni taslağa başlarken dosyaları bu sayfadan indirin; belgeler güncellenir ve önceki yıllardan kalan bir kopya güncel olmayabilir.
+
+## Yazılımlar
+
+- **Excel**: veriyle ilk adımlar ve Ekonometri I'in ilk haftaları için.
+- **EViews**: derste regresyon ve zaman serisi uygulamaları için.
+- Ücretsiz alternatifler: [R](https://www.r-project.org) ve [Python](https://www.python.org).
+
+Hangi programı kullanırsanız kullanın, raporunuzdaki her sayıyı yeniden üreten dosyaları saklayın ve raporla birlikte teslim edin.
+
+## Akademik dürüstlük ve yapay zekâ araçları
+
+- İntihal, uydurulmuş veya değiştirilmiş veri ve seçici raporlama disiplin suçudur. Veri, formül ve metin dahil kullandığınız her kaynağı gösterin.
+- Her dersin yapay zekâ kurallarını o dersin izlencesi belirler. Genel olarak **yapay zekâ araçlarını** bir kavramı kendinize açıklamak, kendinizi sınamak veya bir terimi çevirmek için **kullanabilirsiniz**; bazı dersler, beyan edilmesi koşuluyla kendi yazdığınız metnin dil düzeltmesine de izin verir. Kendi çalışmanız olarak teslim ettiğiniz işi üretmek, veri veya kaynak üretmek ve sınavlarda **kullanılamaz**.
+- Dersin istediği durumlarda hangi araçları ne için kullandığınızı kısa bir beyanla belirtin. Uydurulmuş bir kaynak, uydurulmuş bir bulgu sayılır.
+- [COPE Core Practices](https://publicationethics.org/core-practices) yayımlanan araştırmalardan beklenen etik ilkeleri özetler.
+
+## Derslerimde başarılı olmak için
+
+- **Cebiri kalemle yapın.** Bir türetmeyi takip edebilmek, onu kendiniz yapabilmekle aynı şey değildir.
+- **Hiçbir tahmini standart hatası olmadan raporlamayın,** hiçbir katsayıyı birimini belirtmeden yorumlamayın.
+- **Projeye erken başlayın.** Araştırma sorusunu seçin ve veriyi ilk haftalarda indirin.
+- **Yalnızca çözümlü örnekleri değil, yeni problemleri de çözün.** [Çalışma soruları](teaching.qmd) ve etkileşimli dersler bunun için hazırlandı.
+- **Erken sorun.** Bu dersler birikimlidir. Öğrenci görüşme saatleri: Cuma, 13:30–15:30, C315 numaralı oda.

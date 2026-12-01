@@ -1,4 +1,4 @@
-/* Data page: line charts of official World Bank WDI indicators.
+/* Data page (English and Turkish): line charts of official statistics (Eurostat, World Bank WDI and PIP).
    Plain SVG, no libraries. Colors come from CSS variables (--d1..--d3, --dref) so the dark theme
    uses its own validated steps. Text never takes a series color; identity = legend + end labels. */
 (function () {
@@ -8,8 +8,21 @@
   const ORDER = ["TUR", "EUU", "OED", "WLD", "BRA", "MEX", "ARG"];
   // Colour follows the entity across the page: EU/OECD and the peer countries never share a hue.
   const STYLE = { TUR: "--d1", EUU: "--d2", OED: "--d3", WLD: "--dref", BRA: "--p2", MEX: "--p3", ARG: "--dref" };
-  const NS = "http://www.w3.org/2000/svg";
-  const fmt = (v) => (Math.abs(v) >= 100 ? v.toFixed(0) : Math.abs(v) >= 10 ? v.toFixed(1) : v.toFixed(2));
+  // Language follows the page (<html lang="tr"> on tr/data.html); Turkish uses decimal commas.
+  const TR = (document.documentElement.lang || "").toLowerCase().startsWith("tr");
+  const AREA_TR = { TUR: "Türkiye", EUU: "Avrupa Birliği", OED: "OECD üyeleri", WLD: "Dünya",
+                    BRA: "Brezilya", MEX: "Meksika", ARG: "Arjantin (kentsel)" };
+  const area = (a) => (TR ? AREA_TR[a] : D.areas[a]);
+  const L = (ind, k) => (TR && ind[k + "_tr"] ? ind[k + "_tr"] : ind[k]);
+  const T = TR
+    ? { from: (y) => `Grafik ${y} ve sonrasını gösterir; veri tablosu ve CSV dosyası serinin tamamını içerir.`,
+        src: "Kaynak", orig: "orijinal veri", latest: "Son yıl", upd: (p) => `${p} son güncelleme`, table: "Veri tablosunu göster",
+        year: "Yıl", chart: "çizgi grafik", below: "Veri tablosu aşağıdadır." }
+    : { from: (y) => `Chart shows ${y} onwards; the data table and CSV contain the full series.`,
+        src: "Source", orig: "original data", latest: "Latest year", upd: (p) => `Last updated by ${p}`, table: "Show data table",
+        year: "Year", chart: "line chart", below: "Data table below." };
+  const num = (v, d) => (TR ? v.toLocaleString("tr-TR", { minimumFractionDigits: d, maximumFractionDigits: d }) : v.toFixed(d));
+  const fmt = (v) => num(v, Math.abs(v) >= 100 ? 0 : Math.abs(v) >= 10 ? 1 : 2);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
   function niceTicks(lo, hi, n) {
@@ -25,11 +38,11 @@
     const latest = areas.map((a) => ind.series[a].at(-1)[0]);
     const el = document.createElement("section");
     el.className = "wdi-card";
-    el.innerHTML = `<h3>${esc(ind.title)}</h3><p class="wdi-unit">${esc(ind.unit)}</p>
-      ${areas.length > 1 ? `<div class="wdi-legend">${areas.map((a) => `<span><i class="sw ${a === "WLD" ? "ref" : ""}" style="--c: var(${STYLE[a]})"></i>${esc(D.areas[a])}</span>`).join("")}</div>` : ""}
-      <div class="wdi-plot"></div>${ind.from ? `<p class="wdi-src">Chart shows ${ind.from} onwards; the data table and CSV contain the full series.</p>` : ""}
-      <p class="wdi-src">Source: ${esc(ind.publisher)}, <a href="${ind.url}">${esc(ind.dataset)}</a> (${esc(ind.code)}); original data: ${esc(ind.source)}. Latest year: ${Math.max(...latest)}. Last updated by ${esc(ind.publisher)}: ${esc(ind.wdi_updated)}.</p>
-      <details class="wdi-table"><summary>Show data table</summary>${table(ind, areas)}</details>`;
+    el.innerHTML = `<h3>${esc(L(ind, "title"))}</h3><p class="wdi-unit">${esc(L(ind, "unit"))}</p>
+      ${areas.length > 1 ? `<div class="wdi-legend">${areas.map((a) => `<span><i class="sw ${a === "WLD" ? "ref" : ""}" style="--c: var(${STYLE[a]})"></i>${esc(area(a))}</span>`).join("")}</div>` : ""}
+      <div class="wdi-plot"></div>${ind.from ? `<p class="wdi-src">${T.from(ind.from)}</p>` : ""}
+      <p class="wdi-src">${T.src}: ${esc(L(ind, "publisher"))}, <a href="${ind.url}">${esc(L(ind, "dataset"))}</a> (${esc(ind.code)}); ${T.orig}: ${esc(L(ind, "source"))}. ${T.latest}: ${Math.max(...latest)}. ${esc(T.upd(L(ind, "publisher")))}: ${esc(ind.wdi_updated)}.</p>
+      <details class="wdi-table"><summary>${T.table}</summary>${table(ind, areas)}</details>`;
     const plot = el.querySelector(".wdi-plot");
     const draw = () => render(plot, ind, areas);
     new ResizeObserver(draw).observe(plot);
@@ -39,7 +52,7 @@
   function table(ind, areas) {
     const years = [...new Set(areas.flatMap((a) => ind.series[a].map((p) => p[0])))].sort((a, b) => b - a);
     const val = (a, y) => { const p = ind.series[a].find((q) => q[0] === y); return p ? fmt(p[1]) : "–"; };
-    return `<div class="wdi-tablewrap"><table><thead><tr><th>Year</th>${areas.map((a) => `<th>${esc(D.areas[a])}</th>`).join("")}</tr></thead>
+    return `<div class="wdi-tablewrap"><table><thead><tr><th>${T.year}</th>${areas.map((a) => `<th>${esc(area(a))}</th>`).join("")}</tr></thead>
       <tbody>${years.map((y) => `<tr><td>${y}</td>${areas.map((a) => `<td>${val(a, y)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   }
 
@@ -58,9 +71,9 @@
     const xstep = x1 - x0 > 24 ? 10 : 5;
     const xt = []; for (let x = Math.ceil(x0 / xstep) * xstep; x <= x1; x += xstep) xt.push(x);
 
-    let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(ind.title)}: line chart, ${areas.map((a) => D.areas[a]).join(", ")}, ${x0}–${x1}. Data table below.">`;
+    let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(L(ind, "title"))}: ${T.chart}, ${areas.map(area).join(", ")}, ${x0}–${x1}. ${T.below}">`;
     const dec = (String(+yt.step.toFixed(10)).split(".")[1] || "").length; // as many decimals as the tick step needs
-    s += yt.map((v) => `<line class="g" x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}"/><text class="ax" x="${m.l - 6}" y="${Y(v) + 4}" text-anchor="end">${v.toFixed(dec)}</text>`).join("");
+    s += yt.map((v) => `<line class="g" x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}"/><text class="ax" x="${m.l - 6}" y="${Y(v) + 4}" text-anchor="end">${num(v, dec)}</text>`).join("");
     s += xt.map((x) => `<text class="ax" x="${X(x)}" y="${H - 8}" text-anchor="middle">${x}</text>`).join("");
     // World first so the colored series sit on top of the reference line
     const drawOrder = [...areas].sort((a, b) => (a === "WLD" ? -1 : b === "WLD" ? 1 : 0));
@@ -74,7 +87,7 @@
     if (!single) { // end labels, nudged apart so they never overlap
       const labs = areas.map((a) => { const p = vis(a).at(-1); return { a, x: X(p[0]), y: Y(p[1]) }; }).sort((p, q) => p.y - q.y);
       for (let i = 1; i < labs.length; i++) if (labs[i].y - labs[i - 1].y < 14) labs[i].y = labs[i - 1].y + 14;
-      s += labs.map((l) => `<text class="lb" x="${l.x + 6}" y="${l.y + 4}">${esc(D.areas[l.a])}</text>`).join("");
+      s += labs.map((l) => `<text class="lb" x="${l.x + 6}" y="${l.y + 4}">${esc(area(l.a))}</text>`).join("");
     }
     s += `<line class="xh" y1="${m.t}" y2="${H - m.b}" x1="0" x2="0" visibility="hidden"/><g class="hv"></g>`;
     s += `<rect class="hit" x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}"/></svg><div class="wdi-tip" hidden></div>`;
@@ -87,7 +100,7 @@
       xh.setAttribute("x1", X(yr)); xh.setAttribute("x2", X(yr)); xh.setAttribute("visibility", "visible");
       const rows = areas.map((a) => [a, (vis(a).find((p) => p[0] === yr) || [])[1]]).filter((r) => r[1] != null);
       hv.innerHTML = rows.map(([a, v]) => `<circle class="dot" style="--c: var(${STYLE[a]})" cx="${X(yr)}" cy="${Y(v)}" r="4.5"/>`).join("");
-      tip.innerHTML = `<b>${yr}</b>` + rows.map(([a, v]) => `<div><i class="sw ${a === "WLD" ? "ref" : ""}" style="--c: var(${STYLE[a]})"></i>${esc(D.areas[a])}: <b>${fmt(v)}</b></div>`).join("");
+      tip.innerHTML = `<b>${yr}</b>` + rows.map(([a, v]) => `<div><i class="sw ${a === "WLD" ? "ref" : ""}" style="--c: var(${STYLE[a]})"></i>${esc(area(a))}: <b>${fmt(v)}</b></div>`).join("");
       tip.hidden = false;
       const left = X(yr) + 12 + 170 > W ? X(yr) - 12 - tip.offsetWidth : X(yr) + 12;
       tip.style.left = `${Math.max(0, left)}px`; tip.style.top = `${m.t}px`;
