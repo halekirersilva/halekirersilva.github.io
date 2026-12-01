@@ -1,4 +1,4 @@
-/* Dersler A (Türkçe): marjinal analiz, ÜOE, arz ve talep, fiyat denetimleri, vergiler, dışsallıklar.
+/* Dersler A (Türkçe): marjinal analiz, ÜOE, döngüsel akım, arz ve talep, fiyat denetimleri, vergiler, dışsallıklar.
    lessons-a.js'in çevirisidir: hesaplama kodu birebir aynıdır, yalnızca metinler Türkçedir.
    İngilizce dosyada bir hesaplama değişirse burada da aynı değişiklik yapılmalıdır. */
 (function () {
@@ -125,6 +125,75 @@
       { type: "mc", q: "ÜOE neden genellikle dışa doğru bükülmüştür?", o: ["İktisadi büyüme nedeniyle", "Kaynaklar iki malı üretmeye eşit derecede uygun olmadığı için", "Enflasyon nedeniyle", "Tüketiciler bir malı tercih ettiği için"], a: 1, e: "Uzmanlaşmış kaynaklar, üretim bir mala kaydıkça fırsat maliyetinin artmasına yol açar." },
     ],
     summary: ["Kıtlık ödünleşimleri zorunlu kılar; ÜOE ulaşılabilecek en iyi bileşimleri gösterir.", "Fırsat maliyeti = ÜOE'nin eğimi (bir birim daha için vazgeçilen şey).", "Dışa bükük ÜOE ⟹ kaynaklar uzmanlaştığı için artan fırsat maliyeti.", "İçteki noktalar etkin değildir; dıştaki noktalara ulaşılamaz; büyüme ÜOE'yi dışa kaydırır."],
+  });
+
+  /* ================= Döngüsel akım ================= */
+  Sim.add("circular", {
+    title: "Piyasa sistemi ve döngüsel akım",
+    blurb: "Hane halkları ve işletmeler ürün ve kaynak piyasaları aracılığıyla nasıl bağlanır.",
+    minutes: "Tam ders: yaklaşık 20 dakika",
+    concepts: `
+      <p><b>Piyasa sistemi</b> özel mülkiyete, girişim ve seçim özgürlüğüne, kişisel çıkara, rekabete ve fiyatlara dayanır. Piyasalar <b>beş temel soruyu</b> cevaplar: Ne üretilecek? Nasıl? Üretimi kim alacak? Sistem değişime nasıl uyum sağlayacak? İlerlemeyi nasıl destekleyecek?</p>
+      <p><b>Döngüsel akım şeması</b> iki karar alıcı grubu ve iki piyasayı gösterir:</p>
+      <ul><li><b>Hane halkları</b> kaynakların (toprak, emek, sermaye, girişimcilik) sahibidir ve onları <b>kaynak piyasasında</b> satar. Mal ve hizmetleri <b>ürün piyasasında</b> satın alır.</li>
+      <li><b>İşletmeler</b> kaynakları kaynak piyasasında satın alır ve ürettiklerini ürün piyasasında satar.</li>
+      <li><b>Reel akımlar</b> (kaynaklar, mal ve hizmetler) bir yönde, <b>parasal akımlar</b> (gelir ve harcama) diğer yönde akar.</li></ul>`,
+    example: `
+      <p>Bir yılda işletmelerin <b>600</b> ücret, <b>100</b> rant, <b>100</b> faiz ve <b>200</b> kâr ödediğini varsayalım (hepsi milyar TL).</p>
+      <ul><li>Hane halkı geliri = 600 + 100 + 100 + 200 = <b>1.000</b>.</li>
+      <li>Hane halkları gelirin tamamını harcarsa ürün piyasasındaki tüketim harcaması 1.000 olur; bu da tam olarak işletmelerin hasılatıdır.</li>
+      <li>İşletmeler bu hasılatı yeniden kaynaklara ödeme yapmak için kullanır: akım <b>döngüseldir</b>.</li></ul>
+      <p>Harcanan her lira birinin gelirdir: <b>toplam harcama = toplam gelir</b>.</p>`,
+    explore: {
+      params: [
+        { k: "w", label: "Ücretler", min: 0, max: 1500, step: 50, val: 600 },
+        { k: "r", label: "Rant", min: 0, max: 400, step: 25, val: 100 },
+        { k: "i", label: "Faiz", min: 0, max: 400, step: 25, val: 100 },
+        { k: "pr", label: "Kârlar", min: 0, max: 600, step: 25, val: 200 },
+        { k: "sv", label: "Gelirin tasarruf edilen payı", min: 0, max: 30, step: 5, val: 0, show: (v) => "%" + v },
+        { k: "real", type: "check", label: "Reel akımları göster", val: true },
+      ],
+      view(s) {
+        const Y = s.w + s.r + s.i + s.pr, C = Y * (1 - s.sv / 100);
+        const box = (x, y, w, h, t) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" class="box-n"/><text x="${x + w / 2}" y="${y + h / 2 + 5}" class="lb b" text-anchor="middle">${t}</text>`;
+        const arrow = (d, cls, label, lx, ly) => `<path d="${d}" class="arr ${cls}" marker-end="url(#ah-${cls})"/>${label ? `<text x="${lx}" y="${ly}" class="lb" text-anchor="middle">${label}</text>` : ""}`;
+        const mk = (c) => `<marker id="ah-${c}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--${c === "k1" ? "c1" : "c3"})"/></marker>`;
+        let g = `<defs>${mk("k1")}${mk("k3")}</defs>`;
+        g += box(215, 20, 170, 54, "Ürün piyasası") + box(215, 326, 170, 54, "Kaynak piyasası") + box(20, 173, 150, 54, "Hane halkları") + box(430, 173, 150, 54, "İşletmeler");
+        // parasal akımlar (saat yönünün tersine): hane halkları → ürün piyasası → işletmeler → kaynak piyasası → hane halkları
+        g += arrow("M 70 173 C 70 90, 150 52, 213 52", "k1", `Harcama ${fmt(C, 0)}`, 112, 96);
+        g += arrow("M 387 52 C 450 52, 530 90, 530 171", "k1", `Hasılat ${fmt(C, 0)}`, 500, 96);
+        g += arrow("M 530 229 C 530 310, 450 352, 387 352", "k1", `Maliyetler ${fmt(Y, 0)}`, 503, 318);
+        g += arrow("M 213 352 C 150 352, 70 310, 70 229", "k1", `Gelir ${fmt(Y, 0)}`, 108, 318);
+        if (s.real) {
+          g += arrow("M 213 64 C 160 70, 120 110, 112 171", "k3", "mal ve hizmetler", 200, 130);
+          g += arrow("M 470 171 C 460 110, 430 70, 387 64", "k3", "mal ve hizmetler", 410, 130);
+          g += arrow("M 112 229 C 120 290, 160 330, 213 340", "k3", "toprak, emek, sermaye, girişimcilik", 300, 290);
+          g += arrow("M 387 340 C 430 330, 460 290, 470 229", "k3", "", 0, 0);
+        }
+        const svg = `<svg viewBox="0 0 600 400" class="fig" role="img" aria-label="Döngüsel akım şeması"><title>Döngüsel akım şeması</title>${g}</svg>`;
+        return {
+          svg,
+          read: tbl([row("Hane halkı geliri", fmt(Y, 0)), row("Tüketim harcaması", fmt(C, 0)), row("Tasarruf", fmt(Y - C, 0)), row("İşletme hasılatı", fmt(C, 0))]) +
+            `<p class="note"><span class="sw1" style="background:var(--c1)"></span>parasal akımlar &nbsp; <span class="sw1" style="background:var(--c3)"></span>reel akımlar. ${s.sv > 0 ? "Tasarruf varken işletme hasılatı ödenen gelirin altında kalır. Bu fark harcama olarak geri dönmelidir (örneğin tasarrufla finanse edilen yatırım); aksi hâlde üretim daralır." : "Gelirin tamamı harcanır; bu yüzden hasılat gelire eşittir."}</p>`,
+        };
+      },
+      tasks: ["Ücretleri artırın. Hangi parasal akımlar ve ne kadar değişiyor?", "Tasarrufu açın (%10). Hasılat neden artık gelirin altında kalabilir? Akımın sabit kalması için ne olması gerekir?", "Bir liranın hane halkının ücretinden işletmenin hasılatına ve geri dönüşünü izleyin."],
+    },
+    derive: [
+      "İşletmelerin maliyetleri kaynaklara yapılan ödemelerdir: ücretler + rant + faiz + kârlar.",
+      "Bu ödemelerin her biri kaynağın sahibi olan hane halkı için gelirdir: <b>gelir = ücretler + rant + faiz + kârlar</b>.",
+      "Basit modelde hane halkları gelirin tamamını mal ve hizmetlere harcar: harcama = gelir.",
+      "Harcama işletmeler için hasılattır: hasılat = harcama = gelir.",
+      "Dolayısıyla basit modelde parasal akım kapalı bir döngüdür: <span class='math'>toplam harcama = toplam gelir = üretimin toplam değeri</span> Bu özdeşlik makroiktisatta milli gelir hesaplamalarının temelidir.",
+    ],
+    exercises: [
+      { type: "num", q: "Ücretler 700, rant 80, faiz 120, kârlar 300 (milyar TL). Toplam hane halkı geliri nedir?", a: 1200, e: "700 + 80 + 120 + 300 = 1.200." },
+      { type: "mc", q: "Kaynak piyasasında hane halkları…", o: ["alıcıdır", "satıcıdır", "ikisi de değildir", "devlettir"], a: 1, e: "Hane halkları kaynakların sahibidir ve onları işletmelere satar." },
+      { type: "mc", q: "Hangi akım ürün piyasası üzerinden işletmelerden hane halklarına gider?", o: ["Tüketim harcaması", "Mal ve hizmetler", "Emek", "Ücretler"], a: 1, e: "Reel akım: işletmeler hane halklarına mal ve hizmet teslim eder; para ters yönde akar." },
+      { type: "mc", q: "Hangisi piyasa sisteminin bir özelliği <b>değildir</b>?", o: ["Özel mülkiyet", "Üretimin merkezî planlanması", "Rekabet", "Kişisel çıkar"], a: 1, e: "Merkezî planlama komuta sistemini niteler." },
+    ],
+    summary: ["Piyasa sistemi özel mülkiyet, özgürlük, kişisel çıkar, rekabet ve fiyatlar üzerine kuruludur.", "Hane halkları kaynak satar ve ürün alır; işletmeler kaynak alır ve ürün satar.", "Reel akımlar ile parasal akımlar ters yönlerde hareket eder.", "Basit modelde toplam harcama = toplam gelir = üretimin değeri."],
   });
 
   /* ================= Arz ve talep ================= */

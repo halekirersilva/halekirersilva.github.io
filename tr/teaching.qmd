@@ -17,7 +17,7 @@ Bandırma Onyedi Eylül Üniversitesi'ndeki tüm derslerim İngilizce yürütül
 ### [İktisada Giriş I (Introduction to Economics I)](teaching/intro-econ-1.qmd)
 [ECO1101 · Mikroiktisadın ilkeleri]{.code}<br>
 Kıtlık, piyasalar, esneklik, tüketici tercihi, maliyetler, piyasa yapıları ve faktör piyasaları.
-El yazısı ders notları, çalışma soruları, izlence ve [etkileşimli dersler](../sim/intro-econ-1.html).
+El yazısı ders notları, çalışma soruları, izlence ve [etkileşimli dersler](../sim/intro-econ-1.tr.html).
 :::
 
 ::: {.course-card .c-micro}

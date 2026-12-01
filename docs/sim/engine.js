@@ -7,7 +7,8 @@
   const isNum = (x) => typeof x === "number" && isFinite(x);
 
   /* ---------- language (set by Sim.start({ lang })) ---------- */
-  let lang = "en";
+  // Set early (before lesson files run) by <html lang="tr">, so values formatted at load time are localized too.
+  let lang = typeof document !== "undefined" && /^tr/i.test(document.documentElement.lang || "") ? "tr" : "en";
   const UI = {
     en: {
       steps: { concepts: "Concepts", example: "Worked example", explore: "Explore", derive: "Derivation", exercises: "Exercises", summary: "Summary" },
