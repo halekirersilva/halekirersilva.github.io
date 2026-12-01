@@ -403,14 +403,14 @@
     "href": "tr/index.html",
     "title": "Hale Kırer Silva Lecuna",
     "section": "",
-    "text": "Bandırma Onyedi Eylül Üniversitesi İktisat Bölümü’nde doçent olarak çalışıyorum; aynı üniversitede Lisansüstü Eğitim Enstitüsü müdür yardımcılığı görevini de yürütüyorum. İktisat doktoramı 2011’de Yıldız Teknik Üniversitesi’nde tamamladım; doktora sürecinde bir yılı Kiel Üniversitesi’nde değişim öğrencisi olarak geçirdim. 2015–2017 yıllarında New York’ta The New School for Social Research’te misafir araştırmacı, St. John’s University ve Henry George School of Social Science’ta yarı zamanlı öğretim üyesi olarak bulundum.\nAraştırmalarımda uygulamalı panel ve zaman serisi ekonometrisini kompleksite ve ekonofizik yaklaşımlarıyla birleştirerek enerji ve çevre, gelir dağılımı ve eşitsizlik, işgücü piyasaları ve bankacılıkta etkinlik konularını inceliyorum. Son çalışmalarım ekolojik ayak izi, CO₂ emisyonları, enerji yoksulluğu, su kalitesi ve kadınların işgücüne katılımı üzerinedir.\nEkonometri, mikroiktisat, matematiksel iktisat, zaman serisi analizi ve araştırma yöntemleri derslerini İngilizce olarak veriyorum. Ders materyalleri ve özgün etkileşimli dersler Dersler sayfasındadır. Öğrenci görüşme saatleri: Cuma, 13:30–15:30.\nAraştırmacı profilleri: Web of Science · Scopus · YÖK Akademik · ResearchGate · LinkedIn"
+    "text": "Bandırma Onyedi Eylül Üniversitesi İktisat Bölümü’nde doçent olarak görev yapmakta; aynı zamanda Lisansüstü Eğitim Enstitüsü Müdür Yardımcılığı görevini yürütmekteyim. İktisat doktoramı 2011 yılında Yıldız Teknik Üniversitesi’nde tamamladım ve doktora sürecimin bir yılını değişim öğrencisi olarak Kiel Üniversitesi’nde geçirdim. 2015–2017 yılları arasında New York’ta The New School for Social Research’te misafir araştırmacı, St. John’s University ve Henry George School of Social Science’ta ise yarı zamanlı öğretim üyesi olarak görev aldım.\nAraştırmacı profilleri: Web of Science · Scopus · YÖK Akademik · ResearchGate · LinkedIn"
   },
   {
     "objectID": "tr/index.html#araştırma-alanları",
     "href": "tr/index.html#araştırma-alanları",
     "title": "Hale Kırer Silva Lecuna",
-    "section": "Araştırma alanları",
-    "text": "Araştırma alanları\n\nEnerji ve çevre ekonomisi: ekolojik ayak izi, CO₂ emisyonları, enerji yoksulluğu\nGelir dağılımı, eşitsizlik ve yoksulluk\nEkonofizik ve kompleksite iktisadı\nEtkinlik ve verimlilik analizi (VZA, Malmquist endeksleri)\nBankacılık ve finans\nİşgücü piyasaları ve toplumsal cinsiyet"
+    "section": "Araştırma Alanları",
+    "text": "Araştırma Alanları\nAraştırmalarımda uygulamalı panel veri ve zaman serisi ekonometrisini karmaşıklık (kompleksite) ve ekonofizik yaklaşımlarıyla bütünleştirerek enerji ve çevre, gelir dağılımı ve eşitsizlik, işgücü piyasaları ve bankacılıkta etkinlik konularını incelemekteyim. Güncel çalışmalarım özellikle ekolojik ayak izi, CO₂ emisyonları, enerji yoksulluğu, su kalitesi ve kadınların işgücüne katılımı üzerine odaklanmaktadır.\n\nEnerji ve çevre ekonomisi: ekolojik ayak izi, CO₂ emisyonları, enerji yoksulluğu\nGelir dağılımı, eşitsizlik ve yoksulluk\nEkonofizik ve kompleksite iktisadı\nEtkinlik ve verimlilik analizi (VZA, Malmquist endeksleri)\nBankacılık ve finans\nİşgücü piyasaları ve toplumsal cinsiyet"
   },
   {
     "objectID": "tr/index.html#yöntemler-ve-araçlar",
@@ -488,5 +488,12 @@
     "title": "Veri",
     "section": "",
     "text": "Türkiye’ye ait resmî istatistikler; karşılaştırılabilir veri yayımlanan göstergelerde karşılaştırma gruplarıyla birlikte. Sera gazı emisyonları, TÜİK tarafından hazırlanıp UNFCCC’ye sunulan Türkiye ulusal envanterine dayanarak Eurostat tarafından yayımlanır; diğer göstergeler Dünya Bankası’nın Dünya Kalkınma Göstergeleri (WDI) ve Yoksulluk ve Eşitsizlik Platformu (PIP) veri tabanlarından alınmıştır. Her serinin orijinal kaynağı ve lisansı grafiğinin altında belirtilmiştir.\nVerilerin alındığı tarih: . Tüm serileri indir (CSV, İngilizce). CSV dosyası değerleri yayımlandığı biçimde içerir; yalnızca Yoksulluk ve Eşitsizlik Platformu payları kesirden yüzdeye çevrilmiştir (×100). Grafik ve tablolarda değerler yalnızca gösterim amacıyla yuvarlanır. Başka hiçbir değişiklik yapılmamıştır.\n\n\n\n\nEurostat bu veri setinde AB toplamını yayımlamadığı için sera gazı serileri yalnızca Türkiye için gösterilmektedir. Eşitsizlik serileri Türkiye’yi sabit bir kurala göre seçilen Brezilya, Meksika ve Arjantin ile karşılaştırır: eşitsizliği gelir anketiyle ölçen üst-orta gelirli G20 ülkeleri (Dünya Bankası sınıflandırması). Yeniden kullanım: Eurostat verileri Eurostat yeniden kullanım politikası kapsamında (kaynak: Eurostat, DOI 10.2908/SDG_13_10, yukarıdaki alınma tarihinde erişilmiştir); Dünya Bankası verileri, orijinal kaynak aksini belirtmedikçe CC BY 4.0 kapsamındadır."
+  },
+  {
+    "objectID": "tr/index.html#dersler-ve-öğrenci-görüşme-saatleri",
+    "href": "tr/index.html#dersler-ve-öğrenci-görüşme-saatleri",
+    "title": "Hale Kırer Silva Lecuna",
+    "section": "Dersler ve Öğrenci Görüşme Saatleri",
+    "text": "Dersler ve Öğrenci Görüşme Saatleri\nEkonometri, İktisada Giriş, Mikroiktisat, Matematiksel İktisat, Zaman Serisi Analizi ve Araştırma Yöntemleri derslerini İngilizce olarak vermekteyim. Ders materyallerine ve özgün etkileşimli ders içeriklerine Dersler sayfasından ulaşabilirsiniz.\nÖğrenci Görüşme Saatleri: Cuma, 13:30–15:30"
   }
 ]
