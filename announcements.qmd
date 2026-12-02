@@ -7,7 +7,5 @@ listing:
   template: _announcements/en-page.ejs.md
 ---
 
-Course and office-hour announcements. Course-specific details are also shared on Google Classroom.
-
 ::: {#ann}
 :::

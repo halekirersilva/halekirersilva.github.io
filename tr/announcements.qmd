@@ -8,7 +8,5 @@ listing:
   template: ../_announcements/tr-page.ejs.md
 ---
 
-Derslere ve öğrenci görüşme saatlerine ilişkin duyurular. Derse özel ayrıntılar Google Classroom'da da paylaşılır.
-
 ::: {#ann}
 :::
