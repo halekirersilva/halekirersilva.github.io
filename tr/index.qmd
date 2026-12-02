@@ -2,6 +2,11 @@
 title: "Hale Kırer Silva Lecuna"
 subtitle: "Doç. Dr., İktisat"
 lang: tr
+listing:
+  id: ann
+  date-format: "YYYY-MM-DD"
+  contents: ../announcements.yml
+  template: ../_announcements/tr-home.ejs.md
 about:
   template: trestles
   image: ../images/profile.jpg
@@ -24,6 +29,9 @@ about:
 Bandırma Onyedi Eylül Üniversitesi İktisat Bölümü'nde doçent olarak görev yapmakta; aynı zamanda Lisansüstü Eğitim Enstitüsü Müdür Yardımcılığı görevini yürütmekteyim. İktisat doktoramı 2011 yılında Yıldız Teknik Üniversitesi'nde tamamladım ve doktora sürecimin bir yılını değişim öğrencisi olarak Kiel Üniversitesi'nde geçirdim. 2015–2017 yılları arasında New York'ta The New School for Social Research'te misafir araştırmacı, St. John's University ve Henry George School of Social Science'ta ise yarı zamanlı öğretim üyesi olarak görev aldım.
 
 [**Araştırmacı profilleri:** [Web of Science](https://www.webofscience.com/wos/author/record/LIF-0945-2024) · [Scopus](https://www.scopus.com/authid/detail.uri?authorId=60005097800) · [YÖK Akademik](https://akademik.yok.gov.tr/academician-details?authorGuidId=C95BE586F879550F) · [ResearchGate](https://www.researchgate.net/profile/Hale-Kirer-Silva-Lecuna) · [LinkedIn](https://www.linkedin.com/in/hkirer/)]{.profiles}
+
+::: {#ann}
+:::
 
 ## Araştırma Alanları
 

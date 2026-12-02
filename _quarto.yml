@@ -24,6 +24,8 @@ website:
         text: Teaching
       - href: students.qmd
         text: Students
+      - href: announcements.qmd
+        text: Announcements
       - href: cv.qmd
         text: CV
     right:

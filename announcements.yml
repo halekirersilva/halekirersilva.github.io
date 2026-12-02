@@ -1,0 +1,8 @@
+# Announcements — one source for the English and Turkish sites.
+# Newest first is not required: the pages sort by date.
+# Each entry: date (YYYY-MM-DD), en, tr (Markdown allowed, e.g. [link](url)).
+# Example:
+# - date: 2026-12-10
+#   en: "Microeconomics I: the midterm review session is on Friday, 13:30, room B-204."
+#   tr: "Mikroiktisat I: ara sınav tekrar dersi Cuma 13.30'da, B-204'te."
+[]

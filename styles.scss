@@ -133,3 +133,11 @@ body:has(.course-band.c-intro) #quarto-document-content thead th { border-bottom
 #quarto-document-content .wdi-tablewrap table { display: table; font-size: 0.85rem; }
 /* Peer countries on inequality charts (validated with --d1 and grey, --pairs all, light #ffffff) */
 :root { --p2: #ee7fac; --p3: #008a17; }
+
+/* ---------- Announcements (announcements.yml → home box + Announcements page) ---------- */
+.announcements { margin: 0.5rem 0 1rem; }
+.announcements .ann-item { padding: 0.55rem 0 0.55rem 0.9rem; border-left: 3px solid var(--accent); margin-bottom: 0.6rem; }
+.announcements .ann-item p { margin: 0; text-align: left; }
+.announcements .ann-date { display: block; font-size: 0.85rem; color: var(--bs-secondary-color); margin-bottom: 0.15rem; }
+.announcements .ann-empty { color: var(--bs-secondary-color); }
+.ann-all { font-size: 0.95rem; }

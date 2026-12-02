@@ -1,0 +1,13 @@
+---
+title: "Announcements"
+listing:
+  id: ann
+  date-format: "YYYY-MM-DD"
+  contents: announcements.yml
+  template: _announcements/en-page.ejs.md
+---
+
+Course and office-hour announcements. Course-specific details are also shared on Google Classroom.
+
+::: {#ann}
+:::

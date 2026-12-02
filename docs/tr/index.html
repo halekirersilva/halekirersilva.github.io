@@ -36,6 +36,8 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-listing/list.min.js"></script>
+<script src="../site_libs/quarto-listing/quarto-listing.js"></script>
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -47,9 +49,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-ce2f43ecafd82205f78982287e2b6cf1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-82fb54ee286487afb3f9f358c9b628f2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-ce2f43ecafd82205f78982287e2b6cf1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-80bbf76e5c0df0aa3086d8842d644722.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-c7b835792ab48d68cc033bf7038922d8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-80bbf76e5c0df0aa3086d8842d644722.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -77,10 +79,62 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Ara"
   }
 }</script>
+<script>
+
+  window.document.addEventListener("DOMContentLoaded", function (_event) {
+    const listingTargetEl = window.document.querySelector('#listing-ann .list');
+    if (!listingTargetEl) {
+      // No listing discovered, do not attach.
+      return; 
+    }
+
+    const options = {
+      valueNames: [{ data: ['index'] },{ data: ['categories'] }],
+      
+      searchColumns: [],
+    };
+
+    window['quarto-listings'] = window['quarto-listings'] || {};
+    window['quarto-listings']['listing-ann'] = new List('listing-ann', options);
+
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  });
+  </script>
 <style>html{ scroll-behavior: smooth; }</style>
 <meta name="google-site-verification" content="-E9LsUVQGln-4KP1NhuhBqGKp86B-vkd8upRdFwar14">
 <meta name="google-site-verification" content="lhBgfl352vAWRiIsqu9HetOQW9TCszFHK18SM7RXLvs">
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -291,6 +345,10 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Students</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="../announcements.html"> 
+<span class="menu-text">Announcements</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="../cv.html"> 
 <span class="menu-text">CV</span></a>
   </li>  
@@ -364,6 +422,9 @@ ul.task-list li input[type="checkbox"] {
 
 <p>Bandırma Onyedi Eylül Üniversitesi İktisat Bölümü’nde doçent olarak görev yapmakta; aynı zamanda Lisansüstü Eğitim Enstitüsü Müdür Yardımcılığı görevini yürütmekteyim. İktisat doktoramı 2011 yılında Yıldız Teknik Üniversitesi’nde tamamladım ve doktora sürecimin bir yılını değişim öğrencisi olarak Kiel Üniversitesi’nde geçirdim. 2015–2017 yılları arasında New York’ta The New School for Social Research’te misafir araştırmacı, St.&nbsp;John’s University ve Henry George School of Social Science’ta ise yarı zamanlı öğretim üyesi olarak görev aldım.</p>
 <p><span class="profiles"><strong>Araştırmacı profilleri:</strong> <a href="https://www.webofscience.com/wos/author/record/LIF-0945-2024" target="_blank" rel="noopener">Web of Science</a> · <a href="https://www.scopus.com/authid/detail.uri?authorId=60005097800" target="_blank" rel="noopener">Scopus</a> · <a href="https://akademik.yok.gov.tr/academician-details?authorGuidId=C95BE586F879550F" target="_blank" rel="noopener">YÖK Akademik</a> · <a href="https://www.researchgate.net/profile/Hale-Kirer-Silva-Lecuna" target="_blank" rel="noopener">ResearchGate</a> · <a href="https://www.linkedin.com/in/hkirer/" target="_blank" rel="noopener">LinkedIn</a></span></p>
+<div id="listing-ann" class="quarto-listing quarto-listing-container-custom">
+<div class="listing-no-matching d-none">Eşleşen öğe yok</div>
+</div>
 <section id="araştırma-alanları" class="level2">
 <h2 data-anchor-id="araştırma-alanları">Araştırma Alanları</h2>
 <p>Araştırmalarımda uygulamalı panel veri ve zaman serisi ekonometrisini karmaşıklık (kompleksite) ve ekonofizik yaklaşımlarıyla bütünleştirerek enerji ve çevre, gelir dağılımı ve eşitsizlik, işgücü piyasaları ve bankacılıkta etkinlik konularını incelemekteyim. Güncel çalışmalarım özellikle ekolojik ayak izi, CO₂ emisyonları, enerji yoksulluğu, su kalitesi ve kadınların işgücüne katılımı üzerine odaklanmaktadır.</p>
@@ -420,7 +481,7 @@ document.addEventListener("DOMContentLoaded", function () {
   if (rel === "" || rel.slice(-1) === "/") rel += "index.html";
   var isTr = rel.indexOf("tr/") === 0;
   var NAV = { "index.html": "Ana sayfa", "publications.html": "Araştırma", "data.html": "Veri",
-              "teaching.html": "Dersler", "students.html": "Öğrenciler", "cv.html": "Özgeçmiş" };
+              "teaching.html": "Dersler", "students.html": "Öğrenciler", "announcements.html": "Duyurular", "cv.html": "Özgeçmiş" };
 
   // The about-page buttons (e.g. CV) are written root-absolute ("/cv.html") by Quarto: resolve them against the
   // site root and keep Turkish pages on Turkish targets.
