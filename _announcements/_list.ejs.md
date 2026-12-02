@@ -22,13 +22,17 @@ const shown = home ? sorted.slice(0, 3) : sorted;
 <% if (shown.length === 0) { %>
 [<%= L.none %>]{.ann-empty}
 <% } %>
-<% for (const it of shown) { %>
+<% shown.forEach((it, k) => { %>
+<% if (k > 0) { %>
+---
+
+<% } %>
 ::: {.ann-item}
 [<%= fmt(it.date) %>]{.ann-date}
 
 <%= it[lang] %>
 :::
-<% } %>
+<% }) %>
 :::
 <% if (home && sorted.length > 0) { %>
 
