@@ -33,9 +33,6 @@ I teach econometrics, microeconomics, mathematical economics, time series analys
 
 [**Research profiles:** [Web of Science](https://www.webofscience.com/wos/author/record/LIF-0945-2024) · [Scopus](https://www.scopus.com/authid/detail.uri?authorId=60005097800) · [YÖK Akademik](https://akademik.yok.gov.tr/academician-details?authorGuidId=C95BE586F879550F) · [ResearchGate](https://www.researchgate.net/profile/Hale-Kirer-Silva-Lecuna) · [LinkedIn](https://www.linkedin.com/in/hkirer/)]{.profiles}
 
-::: {#ann}
-:::
-
 ## Research interests
 
 - Energy and environmental economics: ecological footprint, CO₂ emissions, energy poverty
@@ -48,3 +45,6 @@ I teach econometrics, microeconomics, mathematical economics, time series analys
 ## Methods and tools
 
 Panel data (ARDL, GMM, fixed effects) · Time series · Data envelopment analysis · R · Python · EViews
+
+::: {#ann}
+:::
