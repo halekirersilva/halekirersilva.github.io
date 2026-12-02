@@ -50,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-80bbf76e5c0df0aa3086d8842d644722.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-c7b835792ab48d68cc033bf7038922d8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-80bbf76e5c0df0aa3086d8842d644722.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-73b6aae3fe616063a166e33421626353.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-847e58abe92f9bbbc4d47e61b94c15d1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-73b6aae3fe616063a166e33421626353.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -90,9 +90,9 @@ ul.task-list li input[type="checkbox"] {
     }
 
     const options = {
-      valueNames: [{ data: ['index'] },{ data: ['categories'] }],
+      valueNames: ['listing-date','listing-tr','listing-en',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] }],
       
-      searchColumns: [],
+      searchColumns: ["listing-date","listing-tr","listing-en"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
@@ -414,7 +414,52 @@ window.Quarto = {
 <p>Derslere ve öğrenci görüşme saatlerine ilişkin duyurular. Derse özel ayrıntılar Google Classroom’da da paylaşılır.</p>
 <div id="listing-ann" class="quarto-listing quarto-listing-container-custom">
 <div class="announcements">
-<p><span class="ann-empty">Henüz duyuru yok.</span></p>
+<div class="ann-item">
+<p><span class="ann-date">2 Aralık 2026</span></p>
+<p><strong>Quiz Sınavları Takvimi</strong></p>
+<p>İktisat ve İşletme bölümleri öğrencilerine yönelik aşağıda belirtilen derslerin quiz sınavları, tablodaki tarih, saat ve dersliklerde gerçekleştirilecektir. Tüm öğrencilerimize başarılar dileriz.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Ders Adı</th>
+<th>İlgili Bölüm</th>
+<th>Tarih</th>
+<th>Saat</th>
+<th>Derslik</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mathematical Economics I</td>
+<td>İktisat</td>
+<td>9 Aralık 2026, Çarşamba</td>
+<td>13.00</td>
+<td>C201</td>
+</tr>
+<tr class="even">
+<td>Introduction to Economics I</td>
+<td>İktisat ve İşletme</td>
+<td>11 Aralık 2026, Cuma</td>
+<td>11.15</td>
+<td>F301, F303</td>
+</tr>
+<tr class="odd">
+<td>Microeconomics I</td>
+<td>İktisat</td>
+<td>16 Aralık 2026, Çarşamba</td>
+<td>13.00</td>
+<td>F304</td>
+</tr>
+</tbody>
+</table>
+</div>
 </div>
 <div class="listing-no-matching d-none">Eşleşen öğe yok</div>
 </div>

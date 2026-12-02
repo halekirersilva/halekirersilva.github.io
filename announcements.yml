@@ -5,4 +5,25 @@
 # - date: 2026-12-10
 #   en: "Microeconomics I: the midterm review session is on Friday, 13:30, room B-204."
 #   tr: "Mikroiktisat I: ara sınav tekrar dersi Cuma 13.30'da, B-204'te."
-[]
+
+- date: 2026-12-02
+  tr: |
+    **Quiz Sınavları Takvimi**
+
+    İktisat ve İşletme bölümleri öğrencilerine yönelik aşağıda belirtilen derslerin quiz sınavları, tablodaki tarih, saat ve dersliklerde gerçekleştirilecektir. Tüm öğrencilerimize başarılar dileriz.
+
+    | Ders Adı | İlgili Bölüm | Tarih | Saat | Derslik |
+    |---|---|---|---|---|
+    | Mathematical Economics I | İktisat | 9 Aralık 2026, Çarşamba | 13.00 | C201 |
+    | Introduction to Economics I | İktisat ve İşletme | 11 Aralık 2026, Cuma | 11.15 | F301, F303 |
+    | Microeconomics I | İktisat | 16 Aralık 2026, Çarşamba | 13.00 | F304 |
+  en: |
+    **Quiz Exam Schedule**
+
+    The quiz exams for the courses listed below, offered to students of the Departments of Economics and Business Administration, will be held on the dates, times, and classrooms specified in the table. We wish all our students the best of luck.
+
+    | Course Name | Department | Date | Time | Classroom |
+    |---|---|---|---|---|
+    | Mathematical Economics I | Economics | Wednesday, December 9, 2026 | 13:00 | C201 |
+    | Introduction to Economics I | Economics & Business Administration | Friday, December 11, 2026 | 11:15 | F301, F303 |
+    | Microeconomics I | Economics | Wednesday, December 16, 2026 | 13:00 | F304 |
