@@ -30,12 +30,29 @@ const shown = home ? sorted.slice(0, 3) : sorted;
 ::: {.ann-item}
 [<%= fmt(it.date) %>]{.ann-date}
 
-<%= it[lang] %>
+<%= home ? String(it[lang]).trim().split(/\n\s*\n/)[0] : it[lang] %>
 :::
 <% }) %>
 :::
 <% if (home && sorted.length > 0) { %>
 
 [<%= L.all %> →](announcements.qmd){.ann-all}
+<% } %>
+<% if (home) { %>
+
+```{=html}
+<script>
+/* Wide screens: show the home announcements under the photo and links (left column). Phones: stay at the bottom. */
+(function () {
+  var box = document.getElementById("listing-ann"), side = document.querySelector(".quarto-about-trestles .about-entity");
+  if (!box || !side) return;
+  var mark = document.createComment("ann"); box.parentNode.insertBefore(mark, box);
+  var mq = window.matchMedia("(min-width: 992px)");
+  function place() { if (mq.matches) { side.appendChild(box); box.classList.add("ann-side"); }
+                     else { mark.parentNode.insertBefore(box, mark.nextSibling); box.classList.remove("ann-side"); } }
+  place(); mq.addEventListener("change", place);
+})();
+</script>
+```
 <% } %>
 <% } %>

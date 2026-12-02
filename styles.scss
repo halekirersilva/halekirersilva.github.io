@@ -147,3 +147,10 @@ body:has(.course-band.c-intro) #quarto-document-content thead th { border-bottom
 .ann-all { font-size: 0.95rem; }
 /* thin rule between announcements */
 .announcements hr { margin: 0.9rem 0; border: 0; border-top: 1px solid var(--bs-border-color); opacity: 1; }
+
+/* Home: announcements in the left column under the photo (moved there by the listing template on wide screens) */
+#listing-ann.ann-side { width: 100%; max-width: 24rem; margin-top: 2.75rem; text-align: left; }
+#listing-ann.ann-side h2 { font-size: 1.35rem; margin-top: 0; }
+#listing-ann.ann-side h2::after { content: ""; display: block; width: 2.5rem; height: 3px; margin-top: 0.35rem; background: var(--accent); border-radius: 2px; }
+#listing-ann.ann-side .ann-item p { font-size: 0.95rem; }
+#listing-ann.ann-side hr { margin: 0.6rem 0; }
